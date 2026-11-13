@@ -183,7 +183,8 @@ export const FAQS_API_FIJA: FaqApi[] = [
   {
     id: 4,
     pregunta: '¿Los títulos del IFTS N.º 12 tienen validez en todo el territorio nacional?',
-    respuesta: 'Sí. Los títulos de Técnico/a Superior cuentan con reconocimiento oficial y validez nacional.',
+    respuesta:
+      'Sí. Los títulos de Técnico/a Superior cuentan con reconocimiento oficial y validez nacional.',
     orden: 4,
     categoria: 'ingresantes',
   },
