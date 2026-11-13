@@ -220,7 +220,7 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
         opciones: TIPOS_DOCUMENTO,
         requerido: true,
       },
-      { clave: 'carrera_id', etiqueta: 'Carrera', referencia: 'carreras' },
+      { clave: 'carrera_id', etiqueta: 'Carrera', referencia: 'carreras', columna: true },
       { clave: 'plan_estudio_id', etiqueta: 'Plan de estudio', referencia: 'planes-estudio' },
       { clave: 'archivo_id', etiqueta: 'Archivo (PDF o imagen)', tipo: 'archivo' },
       {
