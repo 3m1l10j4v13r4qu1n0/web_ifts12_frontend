@@ -141,6 +141,7 @@ describe('mapCarrerasApiACarreras', () => {
       resolucion: 'RS-2023-6336-GCABA-MEDGC',
       planNombre: 'Plan 2023',
       planCodigo: 'AS-2023',
+      apiId: 1,
     });
   });
 

@@ -68,6 +68,23 @@
   --color-acento-700: #1d4ed8;
   --color-acento-800: #1e40af;
 
+  /*
+   * Evolución de paleta (propuesta 13/11/2026, sugerencia de Edith basada en los logos de
+   * UPCN e IFTS 12): se conservan los azules #2563eb/#1d4ed8 y se suman un azul profundo
+   * para superficies oscuras, un celeste para ondas/resplandores y un verde azulado de
+   * apoyo. Solo decorativos: el texto corrido sigue usando los neutros.
+   */
+  --color-marino-900: #0b1b3f;
+  --color-marino-800: #10275a;
+  --color-celeste-300: #7dd3fc;
+  --color-celeste-400: #38bdf8;
+  --color-celeste-500: #0ea5e9;
+  --color-turquesa-400: #2dd4bf;
+  --color-turquesa-600: #0d9488;
+
+  /* Movimiento: duraciones cortas, solo opacity/transform. */
+  --ease-suave: cubic-bezier(0.22, 1, 0.36, 1);
+
   /* Acentos por seccion (solo eyebrow/breadcrumb/indicador/overlay). */
   --color-seccion-rojo: #ba0c2f;
   --color-seccion-verde: #228848;
@@ -101,5 +118,114 @@
     font-family: var(--font-sans);
     color: var(--color-texto);
     background-color: #ffffff;
+  }
+}
+
+/* ==========================================================================
+   Movimiento moderado (referencia visual del artefacto de Claude, integrada
+   sobre los componentes existentes). Solo opacity/transform; sin loaders ni
+   barridos de navegación. Todo se apaga con prefers-reduced-motion.
+   ========================================================================== */
+@keyframes ola-desplazar {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes entrada-suave {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes zoom-lento {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
+  }
+}
+
+@keyframes flotar {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@layer components {
+  .ola-capa {
+    animation: ola-desplazar 18s linear infinite;
+    will-change: transform;
+  }
+  .ola-capa-lenta {
+    animation-duration: 28s;
+    animation-direction: reverse;
+  }
+  .entrada-suave {
+    animation: entrada-suave 0.6s var(--ease-suave) both;
+  }
+  .zoom-lento {
+    animation: zoom-lento 9s ease-out both;
+  }
+  .resplandor-flotante {
+    animation: flotar 9s ease-in-out infinite;
+  }
+  .revelar {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+    transition:
+      opacity 0.6s var(--ease-suave),
+      transform 0.6s var(--ease-suave);
+  }
+  .revelar.revelar-visible {
+    opacity: 1;
+    transform: none;
+  }
+  .tarjeta-elevable {
+    transition:
+      transform 0.25s var(--ease-suave),
+      box-shadow 0.25s var(--ease-suave),
+      border-color 0.25s var(--ease-suave);
+  }
+  .tarjeta-elevable:hover,
+  .tarjeta-elevable:focus-within {
+    transform: translate3d(0, -3px, 0);
+    box-shadow: var(--shadow-elevada);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ola-capa,
+  .entrada-suave,
+  .zoom-lento,
+  .resplandor-flotante {
+    animation: none;
+  }
+  .revelar {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .tarjeta-elevable,
+  .tarjeta-elevable:hover,
+  .tarjeta-elevable:focus-within {
+    transform: none;
+    transition: none;
+  }
+  html:focus-within {
+    scroll-behavior: auto;
   }
 }

@@ -6,11 +6,10 @@ import ModuloNoDisponible from './ModuloNoDisponible';
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
- * Asuntos del select del formulario de Contacto (export `09 · Contacto`). El diseño trae
- * "Seleccionar asunto" como placeholder y la bajada de la página menciona consultas
- * generales, de ingreso y de tutorías (mismo criterio que el CTA de Tutorías, T12).
+ * Asuntos del select del formulario de Contacto (export `09 · Contacto`). "Tutorías" se quitó
+ * por pedido del instituto: esas consultas van solo al correo de la tutora (ver /tutorias).
  */
-const ASUNTOS = ['Consulta general', 'Ingreso', 'Tutorías'];
+const ASUNTOS = ['Consulta general', 'Ingreso'];
 
 interface FormularioConsultaProps {
   titulo?: string;

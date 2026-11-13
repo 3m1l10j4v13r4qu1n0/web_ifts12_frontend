@@ -4,7 +4,13 @@ export type RecursoAdmin =
   | 'materias'
   | 'docentes'
   | 'planes-materias'
-  | 'docentes-materias';
+  | 'docentes-materias'
+  | 'novedades'
+  | 'slider'
+  | 'faqs'
+  | 'documentos'
+  | 'calendario'
+  | 'personas';
 export interface RegistroAdmin {
   id?: number;
   docente_id?: number;
@@ -12,18 +18,46 @@ export interface RegistroAdmin {
   [campo: string]: unknown;
 }
 export type ValoresAdmin = Record<string, string | number | boolean | null>;
+export interface OpcionAdmin {
+  valor: string;
+  etiqueta: string;
+}
 export interface CampoAdmin {
   clave: string;
   etiqueta: string;
-  tipo?: 'text' | 'textarea' | 'number' | 'date' | 'email' | 'url' | 'boolean';
+  /**
+   * `select`: opciones fijas (categorías, secciones). `archivo`: sube un PDF/imagen y guarda
+   * el `id` del archivo. `imagen`: sube una imagen y guarda su URL (o admite una ruta escrita).
+   */
+  tipo?:
+    | 'text'
+    | 'textarea'
+    | 'number'
+    | 'date'
+    | 'email'
+    | 'url'
+    | 'boolean'
+    | 'select'
+    | 'archivo'
+    | 'imagen';
   requerido?: boolean;
   referencia?: RecursoAdmin;
   maxLength?: number;
   max?: number;
+  opciones?: OpcionAdmin[];
+  /** Valor inicial de un registro nuevo (por ejemplo, `publicada: false`). */
+  porDefecto?: string | boolean;
+  /** Ayuda breve bajo el campo. */
+  ayuda?: string;
+  /** Muestra el campo como columna de la tabla. */
+  columna?: boolean;
 }
 export interface SeccionAdmin {
   id: RecursoAdmin;
   etiqueta: string;
   campos: CampoAdmin[];
   estado?: 'activa' | 'activo';
+  /** Agrupa las pestañas del panel. */
+  grupo?: 'academico' | 'contenidos';
+  descripcion?: string;
 }

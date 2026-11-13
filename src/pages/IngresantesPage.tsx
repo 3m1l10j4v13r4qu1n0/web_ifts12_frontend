@@ -1,57 +1,60 @@
-import { Link } from 'react-router-dom';
+import { ExternalLink } from 'lucide-react';
 import EncabezadoPagina from '../components/layout/EncabezadoPagina';
 import AvisoCarga from '../components/ui/AvisoCarga';
 import AvisoError from '../components/ui/AvisoError';
 import Button from '../components/ui/Button';
-import CardCarrera from '../components/ui/CardCarrera';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
+import Revelar from '../components/ui/Revelar';
 import { ENLACES } from '../constants/enlaces';
-import { mockFaqs } from '../constants/mock-data';
-import { useCarreras } from '../hooks/useCarreras';
-
-const faqIngresantes = mockFaqs.filter((item) => item.categoria === 'ingresantes');
+import { useFaqs } from '../hooks/useContenidoPublico';
 
 /**
- * Etapas del proceso de inscripción (export `03 · Ingresantes`, tabla "Fechas clave").
- * Anotación del diseño: "Las etapas listadas son estructura de ejemplo: validar con
- * Análisis Funcional." La fecha de cada etapa queda PENDIENTE hasta confirmación (I5 · RF-02),
- * sin publicar fechas inventadas.
+ * Preguntas guía de "Inscripción a las tecnicaturas" (devolución de Edith, 13/11/2026). Los
+ * textos se leen de la API (`GET /faqs?categoria=ingresantes`); acá solo se fija el orden de
+ * las tres preguntas que el instituto pidió mostrar abiertas, con sus enlaces.
  */
-const ETAPAS_INSCRIPCION = [
-  { etapa: 'Inscripción online', fecha: 'PENDIENTE' },
-  { etapa: 'Presentación de documentación', fecha: 'PENDIENTE' },
-  { etapa: 'Inicio de clases', fecha: 'PENDIENTE' },
+const PREGUNTAS_GUIA = [
+  '¿Cómo puedo inscribirme en una de las tecnicaturas del IFTS N.º 12?',
+  '¿Qué requisitos necesito para preinscribirme?',
+  '¿Dónde puedo realizar la preinscripción?',
 ];
 
-/**
- * Bloques de la sección "Modalidad, horarios y equivalencias" (RF-04 · RF-05). La última
- * línea de cada tarjeta es mensaje de proceso para lo que está pendiente de confirmación
- * institucional ("PENDIENTE INSTITUCIONAL · modalidad por carrera / franja horaria /
- * procedimiento de equivalencias"), no copy renderizado.
- */
-const INFOCARDS_INGRESO = [
-  {
-    titulo: 'Modalidad',
-    descripcion: 'Modalidad de cursada por carrera.',
-    nota: 'La modalidad de cada carrera se muestra en su ficha.',
-  },
-  {
-    titulo: 'Horarios',
-    descripcion: 'Turno exclusivamente nocturno. Franja horaria por carrera.',
-    nota: 'La franja horaria de cada carrera se publica cuando el instituto la confirme.',
-  },
-  {
-    titulo: 'Equivalencias',
-    descripcion: 'Régimen de equivalencias para estudios previos.',
-    nota: 'El procedimiento de equivalencias se publica cuando el instituto lo confirme.',
-  },
-];
+function EnlaceOficial({
+  href,
+  etiqueta,
+  pendiente,
+}: {
+  href: string;
+  etiqueta: string;
+  pendiente: string;
+}) {
+  if (href === '') {
+    return (
+      <p className="mt-4 inline-flex min-h-11 items-center rounded-md border border-dashed border-borde bg-fondo px-4 text-sm text-texto-suave">
+        {pendiente}
+      </p>
+    );
+  }
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-acento-600 px-5 text-sm font-medium text-white transition-colors hover:bg-acento-700"
+    >
+      {etiqueta}
+      <ExternalLink aria-hidden="true" className="h-4 w-4" />
+      <span className="sr-only">(abre el sitio oficial en otra pestaña)</span>
+    </a>
+  );
+}
 
 function IngresantesPage() {
-  const inscripcionDisponible = ENLACES.inscripcion !== '';
-  const { carreras, total, cargando, error, recargar } = useCarreras();
-
-  const hayCarreras = !cargando && error === null && total > 0;
+  const { faqs, cargando, error, recargar } = useFaqs('ingresantes');
+  const guia = PREGUNTAS_GUIA.map((pregunta) =>
+    faqs.find((faq) => faq.pregunta === pregunta),
+  ).filter((faq) => faq !== undefined);
+  const otras = faqs.filter((faq) => !PREGUNTAS_GUIA.includes(faq.pregunta));
 
   return (
     <main className="min-h-screen">
@@ -60,12 +63,13 @@ function IngresantesPage() {
         eyebrow="Ingresantes"
         seccion="verde"
         titulo="Ingresantes"
-        descripcion="Todo lo que necesitás para ingresar al IFTS N.º 12: carreras, requisitos, fechas, modalidad, equivalencias, pases y preguntas frecuentes."
+        descripcion="Cómo inscribirte a las tecnicaturas del IFTS N.º 12: requisitos, preinscripción y preguntas frecuentes."
       />
 
       <div className="mx-auto max-w-contenido space-y-14 px-4 py-12">
         {/*
-          Anotación del diseño (comentario UX/UI, no es copy visible): "(RF-03)".
+          El listado de carreras se quitó de esta sección por pedido del instituto (confundía
+          la navegación). Las carreras siguen en /carreras y en la Home.
         */}
         <aside
           aria-label="Sobre la inscripción"
@@ -77,170 +81,61 @@ function IngresantesPage() {
           </p>
         </aside>
 
-        <section aria-labelledby="titulo-carreras">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <div>
-              {hayCarreras && (
-                <p className="text-sm text-texto-suave">
-                  {total} {total === 1 ? 'carrera' : 'carreras'} · turno nocturno
-                </p>
-              )}
-              <h2 id="titulo-carreras" className="text-2xl font-bold text-texto">
-                Carreras disponibles
-              </h2>
-            </div>
-            <Button variante="fantasma" tamano="sm" href="/carreras">
-              {hayCarreras ? `Ver las ${total} carreras` : 'Ver carreras'}
-            </Button>
-          </div>
-
+        <section aria-labelledby="titulo-inscripcion">
+          <h2 id="titulo-inscripcion" className="text-2xl font-bold text-texto">
+            Inscripción a las tecnicaturas
+          </h2>
           {cargando ? (
-            <AvisoCarga que="las carreras" variante="grilla" />
+            <AvisoCarga que="la información de inscripción" />
           ) : error !== null ? (
-            <AvisoError que="las carreras" mensaje={error} alReintentar={recargar} />
-          ) : carreras.length > 0 ? (
-            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {carreras.map((carrera) => (
-                <li key={carrera.id}>
-                  <Link
-                    to={`/carreras/${carrera.id}`}
-                    className="block h-full rounded-xl transition-transform hover:-translate-y-0.5"
-                  >
-                    <CardCarrera carrera={carrera} />
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          ) : (
+            <AvisoError
+              que="la información de inscripción"
+              mensaje={error}
+              alReintentar={recargar}
+            />
+          ) : guia.length === 0 ? (
             <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
-              No hay carreras publicadas por el momento.
+              La información de inscripción se publica cuando el instituto la cargue.
             </p>
-          )}
-        </section>
-
-        <section aria-labelledby="titulo-requisitos">
-          <h2 id="titulo-requisitos" className="text-2xl font-bold text-texto">
-            Requisitos y fechas de inscripción
-          </h2>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible): la bajada original
-            es "Estructura lista para cargar; no se publican fechas sin confirmación
-            (I5 · RF-02)".
-          */}
-          <p className="mt-2 text-texto-suave">No se publican fechas sin confirmación.</p>
-
-          <div className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-2">
-            <div className="rounded-xl border border-borde-suave bg-white p-6 shadow-suave">
-              <h3 className="text-base font-semibold text-texto">
-                Requisitos de admisión y documentación
-              </h3>
-              {/*
-                Anotación del diseño (comentario UX/UI, no es copy visible):
-                "PENDIENTE INSTITUCIONAL · listado oficial de requisitos y documentación".
-              */}
-              <p className="mt-2 text-sm text-texto-suave">
-                El listado oficial de requisitos y documentación se publica cuando el instituto lo
-                confirme.
-              </p>
-              {/*
-                Anotación del diseño (comentario UX/UI, no es copy visible):
-                "PENDIENTE INSTITUCIONAL · URL oficial de inscripción GCBA".
-              */}
-              {inscripcionDisponible ? (
-                <a
-                  href={ENLACES.inscripcion}
-                  rel="noopener noreferrer"
-                  className="mt-4 inline-flex min-h-11 items-center rounded-md bg-acento-600 px-5 text-sm font-medium text-white transition-colors hover:bg-acento-700"
+          ) : (
+            <ol className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
+              {guia.map((faq, posicion) => (
+                <Revelar
+                  as="li"
+                  key={faq.id}
+                  retraso={posicion * 80}
+                  className="tarjeta-elevable flex flex-col rounded-xl border border-borde-suave bg-white p-6 shadow-suave"
                 >
-                  Inscribirme en el sitio oficial (GCBA)
-                </a>
-              ) : (
-                <p className="mt-4 text-sm text-texto-suave">
-                  El enlace oficial se publica cuando esté disponible.
-                </p>
-              )}
-            </div>
-
-            <div className="rounded-xl border border-borde-suave bg-white p-6 shadow-suave">
-              <h3 className="text-base font-semibold text-texto">Fechas clave</h3>
-              <div className="mt-4 overflow-x-auto">
-                <table className="w-full border-collapse text-left text-sm">
-                  <caption className="sr-only">Etapas y fechas del proceso de inscripción</caption>
-                  <thead className="bg-fondo">
-                    <tr>
-                      <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                        Etapa
-                      </th>
-                      <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                        Fecha
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {ETAPAS_INSCRIPCION.map((etapa) => (
-                      <tr key={etapa.etapa} className="border-t border-borde-suave">
-                        <th scope="row" className="px-4 py-3 align-top font-medium text-texto">
-                          {etapa.etapa}
-                        </th>
-                        <td className="px-4 py-3 align-top text-texto-suave">{etapa.fecha}</td>
-                      </tr>
+                  <span
+                    aria-hidden="true"
+                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-acento-50 text-sm font-semibold text-acento-700"
+                  >
+                    {posicion + 1}
+                  </span>
+                  <h3 className="mt-3 text-base font-semibold text-texto">{faq.pregunta}</h3>
+                  <div className="mt-2 flex-1 space-y-2 text-sm leading-relaxed text-texto-suave">
+                    {faq.respuesta.split('\n').map((parrafo) => (
+                      <p key={parrafo}>{parrafo}</p>
                     ))}
-                  </tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </section>
-
-        <section aria-labelledby="titulo-condiciones">
-          <h2 id="titulo-condiciones" className="text-2xl font-bold text-texto">
-            Modalidad, horarios y equivalencias
-          </h2>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            la bajada original es "Condiciones de cursada e ingreso (RF-04 · RF-05)."
-          */}
-          <p className="mt-2 text-texto-suave">Condiciones de cursada e ingreso.</p>
-          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {INFOCARDS_INGRESO.map((item) => (
-              <li
-                key={item.titulo}
-                className="rounded-xl border border-borde-suave bg-white p-6 shadow-suave"
-              >
-                <h3 className="text-base font-semibold text-texto">{item.titulo}</h3>
-                <p className="mt-2 text-sm text-texto-suave">{item.descripcion}</p>
-                <p className="mt-2 text-sm text-texto-suave">{item.nota}</p>
-              </li>
-            ))}
-          </ul>
-        </section>
-
-        <section
-          aria-labelledby="titulo-pases"
-          className="space-y-4 rounded-xl border border-dashed border-borde bg-white p-6"
-        >
-          <h2 id="titulo-pases" className="text-xl font-semibold text-texto">
-            Pases desde otros institutos
-          </h2>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible): la bajada original
-            es "Información sobre pases y traspasos (RF-05 · RF-32). Informativo en v1: no es
-            un trámite online."
-          */}
-          <p className="text-texto-suave">Información sobre pases y traspasos.</p>
-          <div className="rounded-xl border border-borde-suave bg-fondo p-4">
-            <h3 className="text-base font-semibold text-texto">Cómo pedir un pase</h3>
-            {/*
-              Anotación del diseño (comentario UX/UI, no es copy visible):
-              "PENDIENTE INSTITUCIONAL · procedimiento oficial de pases".
-            */}
-            <p className="mt-2 text-sm text-texto-suave">
-              El procedimiento oficial de pases se publica cuando el instituto lo confirme.
-            </p>
-          </div>
-          <Button variante="secundario" href="/contacto">
-            Consultar por Contacto
-          </Button>
+                  </div>
+                  {posicion === 0 && (
+                    <EnlaceOficial
+                      href={ENLACES.instructivoInscripcion}
+                      etiqueta="Ver el instructivo paso a paso"
+                      pendiente="Instructivo paso a paso: enlace próximamente"
+                    />
+                  )}
+                  {posicion === 2 && (
+                    <EnlaceOficial
+                      href={ENLACES.inscripcion}
+                      etiqueta="Ir a la preinscripción (GCBA)"
+                      pendiente="Enlace a la preinscripción: próximamente"
+                    />
+                  )}
+                </Revelar>
+              ))}
+            </ol>
+          )}
         </section>
 
         <section aria-labelledby="titulo-faq">
@@ -252,14 +147,26 @@ function IngresantesPage() {
               Ver todas las preguntas
             </Button>
           </div>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "FAQ específica (RF-06). Respuestas oficiales PENDIENTES." Las respuestas se
-            muestran como mensaje de proceso desde la T7.
-          */}
           <div className="mt-6">
-            <FaqAcordeon items={faqIngresantes} mostrarCategoria={false} />
+            {!cargando && error === null && <FaqAcordeon items={otras} mostrarCategoria={false} />}
           </div>
+        </section>
+
+        <section
+          aria-labelledby="titulo-mas-info"
+          className="flex flex-col gap-4 rounded-xl border border-borde-suave bg-fondo p-6 sm:flex-row sm:items-center sm:justify-between"
+        >
+          <div>
+            <h2 id="titulo-mas-info" className="text-lg font-semibold text-texto">
+              ¿Querés conocer las carreras?
+            </h2>
+            <p className="mt-1 text-sm text-texto-suave">
+              Plan de estudios, turno, horario y modalidad de cada tecnicatura.
+            </p>
+          </div>
+          <Button variante="secundario" href="/carreras">
+            Ver carreras
+          </Button>
         </section>
       </div>
     </main>

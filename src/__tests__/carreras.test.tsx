@@ -28,7 +28,9 @@ describe('CarrerasPage', () => {
 
     // El número no se fija en el copy: sale de la cantidad publicada (fixture con 2).
     expect(
-      await screen.findByText(/Oferta académica del IFTS N\.º 12: 2 carreras en turno/),
+      await screen.findByText(
+        /Oferta académica del IFTS N\.º 12: 2 carreras\. Ingresá a cada carrera/,
+      ),
     ).toBeInTheDocument();
   });
 });

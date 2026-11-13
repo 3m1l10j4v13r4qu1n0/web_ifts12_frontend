@@ -24,6 +24,8 @@ export interface CarreraPlanSummaryApi {
   resolucion: string | null;
   /** `x-nullable`: duración del plan en años. */
   duracion_anios: number | null;
+  /** Texto libre ("5 cuatrimestres"); ausente en backends sin la migración 0001. */
+  duracion?: string | null;
   /** `format: date` (`YYYY-MM-DD`), no `date-time`. */
   vigente_desde: string | null;
   /** `null` significa que el plan sigue vigente. */
@@ -43,6 +45,10 @@ export interface CarreraApi {
   descripcion: string | null;
   /** `x-nullable`: título oficial que otorga la carrera. */
   titulo_otorgado: string | null;
+  /** Datos de cursada (migración 0001). `null` = a confirmar. */
+  turno?: string | null;
+  horario?: string | null;
+  modalidad?: string | null;
   activa: boolean;
   created_at: string;
   updated_at: string;

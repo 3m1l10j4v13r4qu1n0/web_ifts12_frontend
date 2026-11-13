@@ -2,13 +2,20 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarTodasLasCarreras } from '../api/services/carrera.service';
+import { listarFaqs } from '../api/services/contenido.service';
 import { listarNovedades } from '../api/services/novedad.service';
 import BusquedaPage from '../pages/BusquedaPage';
-import { NOVEDADES_API_FIJA, PAGINA_CARRERAS_API_FIJA, renderConRouter } from '../test-utils';
+import {
+  FAQS_API_FIJA,
+  NOVEDADES_API_FIJA,
+  PAGINA_CARRERAS_API_FIJA,
+  renderConRouter,
+} from '../test-utils';
 import type { NovedadApi } from '../types/api/novedad.types';
 
 vi.mock('../api/services/carrera.service');
 vi.mock('../api/services/novedad.service');
+vi.mock('../api/services/contenido.service');
 
 const listarTodasLasCarrerasMock = vi.mocked(listarTodasLasCarreras);
 const listarNovedadesMock = vi.mocked(listarNovedades);
@@ -23,6 +30,7 @@ describe('BusquedaPage', () => {
     listarTodasLasCarrerasMock.mockResolvedValue(PAGINA_CARRERAS_API_FIJA);
     listarNovedadesMock.mockReset();
     listarNovedadesMock.mockResolvedValue(NOVEDADES_API_FIJA as NovedadApi[]);
+    vi.mocked(listarFaqs).mockReset().mockResolvedValue(FAQS_API_FIJA);
   });
 
   it('muestra breadcrumb y título del diseño', () => {
@@ -41,9 +49,10 @@ describe('BusquedaPage', () => {
   });
 
   it('muestra el resumen y los chips de las secciones con resultados', async () => {
-    renderizar('/buscar?q=carreras');
+    renderizar('/buscar?q=tecnicatura');
 
-    expect(await screen.findByText(/3 resultados para «carreras»/)).toBeInTheDocument();
+    expect(await screen.findByText(/resultados para «tecnicatura»/)).toBeInTheDocument();
+    await screen.findByRole('button', { name: 'Preguntas frecuentes' });
     expect(screen.getByRole('button', { name: 'Todo el sitio' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Carreras' })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Preguntas frecuentes' })).toBeInTheDocument();
@@ -51,12 +60,14 @@ describe('BusquedaPage', () => {
 
   it('filtra los resultados al tocar un chip de sección', async () => {
     const usuario = userEvent.setup();
-    renderizar('/buscar?q=carreras');
+    renderizar('/buscar?q=tecnicatura');
 
     await screen.findByRole('button', { name: 'Preguntas frecuentes' });
     await usuario.click(screen.getByRole('button', { name: 'Preguntas frecuentes' }));
 
-    expect(screen.getByText('¿Qué carreras ofrece el instituto?')).toBeInTheDocument();
+    expect(
+      screen.getByText('¿Cómo puedo inscribirme en una de las tecnicaturas del IFTS N.º 12?'),
+    ).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Carreras' })).not.toBeInTheDocument();
   });
 

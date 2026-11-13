@@ -1,103 +1,66 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { listarTodasLasCarreras } from '../api/services/carrera.service';
+import { listarDocumentos } from '../api/services/contenido.service';
 import DocentesPage from '../pages/DocentesPage';
-import { PAGINA_CARRERAS_API_FIJA, renderConRouter } from '../test-utils';
+import { renderConRouter } from '../test-utils';
 
-vi.mock('../api/services/carrera.service');
+vi.mock('../api/services/contenido.service');
 
-const listarTodasLasCarrerasMock = vi.mocked(listarTodasLasCarreras);
-
-function renderizarPagina() {
-  return renderConRouter(<DocentesPage />, { ruta: '/docentes' });
-}
+const renderizar = () => renderConRouter(<DocentesPage />, { ruta: '/docentes' });
 
 describe('DocentesPage', () => {
   beforeEach(() => {
-    listarTodasLasCarrerasMock.mockReset();
-    listarTodasLasCarrerasMock.mockResolvedValue(PAGINA_CARRERAS_API_FIJA);
+    vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra breadcrumb, título y bajada del diseño', () => {
-    renderizarPagina();
-
-    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
-    expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
+  it('ya no lista el cuerpo docente (queda en cada carrera)', () => {
+    renderizar();
     expect(screen.getByRole('heading', { level: 1, name: 'Docentes' })).toBeInTheDocument();
-    expect(
-      screen.getByText(/Información y accesos de interés para el plantel docente/),
-    ).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Cuerpo docente por carrera' })).toBeNull();
   });
 
-  it('muestra el mensaje de proceso de comunicados', () => {
-    renderizarPagina();
-
-    expect(
-      screen.getByText(
-        'Los comunicados institucionales se publican cuando el instituto los cargue.',
-      ),
-    ).toBeInTheDocument();
-  });
-
-  it('muestra el estado vacío de concursos', () => {
-    renderizarPagina();
-
-    expect(screen.getByText('No hay convocatorias abiertas.')).toBeInTheDocument();
-  });
-
-  it('lista las carreras del backend con la nómina como mensaje de proceso', async () => {
-    renderizarPagina();
-
-    expect(
-      await screen.findByRole('heading', {
-        level: 3,
-        name: 'Tecnicatura Superior en Análisis de Sistemas',
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', {
-        level: 3,
-        name: 'Tecnicatura Superior en Administración Pública',
-      }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getAllByText(
-        'La nómina del cuerpo docente se publica cuando el instituto la confirme.',
-      ),
-    ).toHaveLength(2);
-  });
-
-  it('muestra el repositorio con las descargas deshabilitadas', () => {
-    renderizarPagina();
-
+  it('muestra los cuatro trámites pedidos por el instituto con estado honesto', async () => {
+    renderizar();
     for (const titulo of [
-      'Normativa docente',
-      'Instructivo para docentes',
-      'Documentación académica',
+      'Cronograma de presencialidad y virtualidad',
+      'Declaración jurada (DDJJ)',
+      'Licencias médicas',
+      'Oferta de cargos de IFTS',
     ]) {
-      expect(screen.getByText(titulo)).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: titulo })).toBeInTheDocument();
     }
-    const botones = screen.getAllByRole('button', { name: 'Descargar' });
-    expect(botones).toHaveLength(3);
-    for (const boton of botones) {
-      expect(boton).toBeDisabled();
-    }
+    expect(await screen.findAllByText('Instructivo o enlace oficial: próximamente.')).toHaveLength(
+      4,
+    );
   });
 
-  it('muestra los accesos de interés y enlaza el calendario a Estudiantes', () => {
-    renderizarPagina();
-
-    expect(
-      screen.getByRole('heading', { level: 3, name: 'Campus Virtual Moodle' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 3, name: 'SIU · Autogestión' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ver el calendario' })).toHaveAttribute(
+  it('ubica cada documento cargado en su trámite', async () => {
+    vi.mocked(listarDocumentos).mockResolvedValue([
+      {
+        id: 4,
+        titulo: 'Instructivo DDJJ docente',
+        descripcion: null,
+        seccion: 'docentes',
+        tipo: 'enlace',
+        carrera_id: null,
+        plan_estudio_id: null,
+        url: 'https://example.invalid/ddjj',
+        archivo: null,
+        fecha_actualizacion: '2026-11-10',
+        orden: 1,
+      },
+    ]);
+    renderizar();
+    expect(await screen.findByText('Instructivo DDJJ docente')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Abrir enlace/ })).toHaveAttribute(
       'href',
-      '/estudiantes',
+      'https://example.invalid/ddjj',
     );
-    // Moodle y SIU no tienen URL oficial todavía.
-    expect(screen.getAllByText('Enlace oficial próximamente')).toHaveLength(2);
+    expect(screen.getAllByText('Instructivo o enlace oficial: próximamente.')).toHaveLength(3);
+  });
+
+  it('conserva los accesos de interés', () => {
+    renderizar();
+    expect(screen.getByRole('heading', { name: 'Accesos de interés' })).toBeInTheDocument();
   });
 });

@@ -1,18 +1,66 @@
+import { Check, Copy, Mail } from 'lucide-react';
+import { useState } from 'react';
 import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import Button from '../components/ui/Button';
-import FormularioConsulta from '../components/ui/FormularioConsulta';
+import ListaDocumentos from '../components/ui/ListaDocumentos';
+import Revelar from '../components/ui/Revelar';
+import { TUTORIAS } from '../constants/enlaces';
+import { useDocumentos } from '../hooks/useContenidoPublico';
 
-/**
- * Turnos de atención del export `05 · Tutorías` (tabla Día / Horario / Modalidad). El diseño
- * trae dos filas de estructura con todo PENDIENTE: no hay cronograma oficial publicado y no se
- * inventan días ni horarios.
- */
-const TURNOS_TUTORIAS: { id: string; dia: string; horario: string; modalidad: string }[] = [
-  { id: 'turno-1', dia: 'PENDIENTE', horario: 'PENDIENTE', modalidad: 'PENDIENTE' },
-  { id: 'turno-2', dia: 'PENDIENTE', horario: 'PENDIENTE', modalidad: 'PENDIENTE' },
+/** Texto institucional del Sector de Tutorías (devolución de Edith, 13/11/2026). */
+const PRESENTACION = [
+  'El Sector de Tutorías del IFTS N.º 12 tiene como propósito acompañar a las y los estudiantes a lo largo de su trayectoria académica, brindando orientación, seguimiento y apoyo durante las distintas etapas de su formación.',
+  'A través del trabajo articulado con los equipos docentes y las distintas áreas de la institución, el sector busca identificar necesidades, atender inquietudes y acompañar las situaciones que puedan incidir en la continuidad de los estudios. Para ello, promueve espacios de escucha, orientación y seguimiento, contribuyendo a fortalecer las trayectorias educativas y a favorecer la permanencia y el egreso.',
+  'El Sector de Tutorías constituye así un espacio de acompañamiento y referencia para las y los estudiantes, que busca contribuir a una experiencia educativa integral y a la construcción de una comunidad institucional más cercana e inclusiva.',
 ];
 
+const MAILTO = `mailto:${TUTORIAS.correo}?subject=${encodeURIComponent(TUTORIAS.asunto)}`;
+
+function BotonCopiar() {
+  const [estado, setEstado] = useState<'inicial' | 'copiado' | 'error'>('inicial');
+
+  async function copiar() {
+    try {
+      await navigator.clipboard.writeText(TUTORIAS.correo);
+      setEstado('copiado');
+    } catch {
+      setEstado('error');
+    }
+    window.setTimeout(() => setEstado('inicial'), 2500);
+  }
+
+  return (
+    <>
+      <button
+        type="button"
+        onClick={() => void copiar()}
+        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-borde bg-white px-4 text-sm font-medium text-texto transition-colors hover:border-acento-600 hover:text-acento-700"
+      >
+        {estado === 'copiado' ? (
+          <Check aria-hidden="true" className="h-4 w-4" />
+        ) : (
+          <Copy aria-hidden="true" className="h-4 w-4" />
+        )}
+        {estado === 'copiado' ? 'Correo copiado' : 'Copiar correo'}
+      </button>
+      <span role="status" className="sr-only">
+        {estado === 'copiado'
+          ? 'Correo copiado al portapapeles'
+          : estado === 'error'
+            ? `No se pudo copiar. El correo es ${TUTORIAS.correo}`
+            : ''}
+      </span>
+      {estado === 'error' && (
+        <p className="w-full text-sm text-texto-suave">
+          No se pudo copiar automáticamente. Seleccioná el correo y copialo a mano.
+        </p>
+      )}
+    </>
+  );
+}
+
 function TutoriasPage() {
+  const material = useDocumentos({ seccion: 'tutorias' });
+
   return (
     <main className="min-h-screen">
       <EncabezadoPagina
@@ -20,146 +68,91 @@ function TutoriasPage() {
         eyebrow="Tutorías"
         seccion="ambar"
         titulo="Tutorías"
-        descripcion="Espacio de acompañamiento al estudiante. Información institucional del servicio de tutorías."
+        descripcion="Espacio de acompañamiento a las y los estudiantes del IFTS N.º 12."
       />
 
       <div className="mx-auto max-w-contenido space-y-14 px-4 py-12">
-        {/*
-          Anotación del diseño (comentario UX/UI, no es copy visible): la bajada original agrega
-          "(sin reserva de turnos ni solicitud online · I12)". I12 y las refs del export no se
-          renderizan (guard anti-anotaciones).
-        */}
+        <section
+          aria-labelledby="titulo-presentacion"
+          className="grid grid-cols-1 items-center gap-8 lg:grid-cols-5"
+        >
+          <div className="lg:col-span-3">
+            <h2 id="titulo-presentacion" className="text-2xl font-bold text-texto">
+              Presentación del espacio
+            </h2>
+            <div className="mt-4 space-y-4 leading-relaxed text-texto-suave">
+              {PRESENTACION.map((parrafo) => (
+                <p key={parrafo.slice(0, 24)}>{parrafo}</p>
+              ))}
+            </div>
+          </div>
+          <Revelar className="lg:col-span-2">
+            <figure className="relative mx-auto max-w-sm">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-br from-celeste-300/40 via-acento-100 to-turquesa-400/30 blur-xl"
+              />
+              <img
+                src="/img/tutorias-edith.webp"
+                alt="Una tutora y un estudiante conversan en una mesa con cuadernos y libros"
+                width={306}
+                height={260}
+                loading="lazy"
+                className="w-full rounded-2xl border border-white object-cover shadow-elevada"
+              />
+              <figcaption className="sr-only">Imagen compartida por el instituto</figcaption>
+            </figure>
+          </Revelar>
+        </section>
 
-        <section aria-labelledby="titulo-presentacion">
-          <h2 id="titulo-presentacion" className="text-2xl font-bold text-texto">
-            Presentación del espacio
+        <section aria-labelledby="titulo-correo">
+          <h2 id="titulo-correo" className="text-2xl font-bold text-texto">
+            Correo de tutorías
           </h2>
-          <p className="mt-2 text-texto-suave">Qué es y para quién.</p>
+          <div className="mt-6 rounded-2xl border border-acento-200 bg-gradient-to-br from-acento-50 via-white to-celeste-300/15 p-6 shadow-suave sm:p-8">
+            <p className="leading-relaxed text-texto">
+              Podés enviar tu consulta a {TUTORIAS.nombre}, la tutora del instituto, escribiendo a{' '}
+              <a
+                href={MAILTO}
+                className="font-semibold text-acento-700 underline underline-offset-2"
+              >
+                {TUTORIAS.correo}
+              </a>{' '}
+              e indicando en el asunto: <strong>“{TUTORIAS.asunto}”</strong>. No olvides indicar el
+              año y la carrera a la que pertenecés.
+            </p>
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <a
+                href={MAILTO}
+                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-acento-600 px-5 text-sm font-medium text-white transition-colors hover:bg-acento-700"
+              >
+                <Mail aria-hidden="true" className="h-4 w-4" />
+                Escribir a Tutorías
+              </a>
+              <BotonCopiar />
+            </div>
+            <p className="mt-4 text-sm text-texto-suave">
+              Las consultas de tutorías se reciben solo por este correo, para centralizarlas. El
+              formulario de Contacto es para consultas generales.
+            </p>
+          </div>
+        </section>
 
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "Texto de presentación del espacio de acompañamiento · PENDIENTE INSTITUCIONAL" y
-            "PENDIENTE INSTITUCIONAL · texto oficial del equipo de tutorías". El texto oficial
-            todavía no existe: se muestra como mensaje de proceso (no se inventa contenido).
-          */}
-          <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
-            El equipo de tutorías publica el texto de presentación del espacio cuando esté
-            disponible.
+        <section aria-labelledby="titulo-material">
+          <h2 id="titulo-material" className="text-2xl font-bold text-texto">
+            Material de apoyo
+          </h2>
+          <p className="mt-2 text-texto-suave">
+            Recursos de orientación del Sector de Tutorías, organizados para descargar.
           </p>
-
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "Foto del espacio de tutorías · PENDIENTE (M1)". La imagen todavía no existe.
-          */}
-          <div className="mt-4 rounded-xl border border-dashed border-borde bg-fondo p-6 text-sm text-texto-suave">
-            La foto del espacio de tutorías se publica cuando esté disponible.
-          </div>
+          <ListaDocumentos
+            documentos={material.data ?? []}
+            cargando={material.isPending}
+            error={material.isError}
+            etiqueta="Material de apoyo de Tutorías"
+            mensajeVacio="El material de apoyo se publica cuando el instituto lo cargue desde el panel."
+          />
         </section>
-
-        <section aria-labelledby="titulo-atencion">
-          <h2 id="titulo-atencion" className="text-2xl font-bold text-texto">
-            Días, horarios y modalidades de atención
-          </h2>
-
-          <div className="mt-6 overflow-x-auto rounded-xl border border-borde-suave bg-white">
-            <table className="w-full border-collapse text-left text-sm">
-              <caption className="sr-only">Turnos de atención de tutorías</caption>
-              <thead className="bg-fondo">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Día
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Horario
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Modalidad
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {TURNOS_TUTORIAS.map((fila) => (
-                  <tr key={fila.id} className="border-t border-borde-suave">
-                    <th scope="row" className="px-4 py-3 align-top font-medium text-texto">
-                      {fila.dia}
-                    </th>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.horario}</td>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.modalidad}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section aria-labelledby="titulo-contacto-equipo">
-          <h2 id="titulo-contacto-equipo" className="text-2xl font-bold text-texto">
-            Contacto con el equipo de tutores
-          </h2>
-
-          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            <li className="rounded-xl border border-borde-suave bg-white p-5 shadow-suave">
-              <h3 className="text-base font-semibold text-texto">Correo de tutorías</h3>
-              <p className="mt-1 text-sm text-texto-suave">
-                Canal de contacto directo con el equipo.
-              </p>
-              {/*
-                Anotación del diseño (comentario UX/UI, no es copy visible):
-                "PENDIENTE INSTITUCIONAL · correo oficial (no usar direcciones no confirmadas)".
-                No se muestra ninguna dirección hasta que el instituto confirme la oficial.
-              */}
-              <p className="mt-3 text-sm text-texto-suave">
-                El correo oficial del equipo se publica cuando esté disponible.
-              </p>
-            </li>
-
-            <li className="rounded-xl border border-borde-suave bg-white p-5 shadow-suave">
-              <h3 className="text-base font-semibold text-texto">Dónde</h3>
-              <p className="mt-1 text-sm text-texto-suave">
-                Misiones 26, C1083 ABB, CABA · Atención exclusivamente nocturna.
-              </p>
-            </li>
-
-            <li className="rounded-xl border border-borde-suave bg-white p-5 shadow-suave">
-              <h3 className="text-base font-semibold text-texto">¿Tenés una consulta?</h3>
-              <p className="mt-1 text-sm text-texto-suave">
-                Escribinos desde el formulario de Contacto eligiendo el asunto
-                &ldquo;Tutorías&rdquo;.
-              </p>
-              <div className="mt-4">
-                <Button variante="secundario" tamano="sm" href="/contacto">
-                  Ir a Contacto
-                </Button>
-              </div>
-            </li>
-          </ul>
-
-          {/*
-            Datos institucionales del export. Anotaciones del diseño (comentario UX/UI, no es
-            copy visible): "PENDIENTE INSTITUCIONAL · franja horaria exacta" y
-            "PENDIENTE INSTITUCIONAL · dirección oficial (I10, no inventar)": la dirección y la
-            bajada de "Correo institucional" se publican cuando el instituto las confirme.
-          */}
-          <div className="mt-4 rounded-xl border border-borde-suave bg-white p-5 shadow-suave">
-            <h3 className="text-base font-semibold text-texto">IFTS N.º 12</h3>
-            <p className="mt-1 text-sm text-texto-suave">Misiones 26, C1083 ABB, CABA</p>
-            <p className="mt-1 text-sm text-texto-suave">
-              Horario de atención: exclusivamente nocturno.
-            </p>
-            <p className="mt-3 text-sm text-texto-suave">
-              Correo institucional: se publica cuando esté disponible.
-            </p>
-          </div>
-        </section>
-
-        {/*
-          "Consulta directa" del export: el título lo aporta el propio formulario (mismo patrón
-          que Contacto). Anotación del diseño (comentario UX/UI, no es copy visible):
-          "Campos obligatorios marcados con *. Se valida formato de correo. El mensaje de éxito
-          confirma solo lo que responda la API (I1)." La validación de formato ya la hace el
-          componente; el envío real depende del backend (I1).
-        */}
-        <FormularioConsulta titulo="Consulta directa" />
       </div>
     </main>
   );

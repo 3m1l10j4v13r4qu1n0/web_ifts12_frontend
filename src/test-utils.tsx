@@ -4,6 +4,7 @@ import type { ReactElement, ReactNode } from 'react';
 import { MemoryRouter } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
 import type { CarreraApi } from './types/api/carrera.types';
+import type { FaqApi } from './types/api/contenido.schema';
 import type { PaginaApi } from './types/api/paginacion.types';
 
 /**
@@ -150,3 +151,55 @@ export function renderConRouter(
 
   return render(<Envoltorio>{ui}</Envoltorio>);
 }
+
+/**
+ * FAQ con la forma de `GET /faqs` (textos de la devolución de Edith, 13/11/2026).
+ */
+export const FAQS_API_FIJA: FaqApi[] = [
+  {
+    id: 1,
+    pregunta: '¿Cómo puedo inscribirme en una de las tecnicaturas del IFTS N.º 12?',
+    respuesta:
+      'La inscripción se realiza a través del sitio web del Gobierno de la Ciudad de Buenos Aires, en la sección de Educación Técnica Superior, mediante el sistema de preinscripción de la Agencia de Aprendizaje a lo Largo de la Vida.',
+    orden: 1,
+    categoria: 'ingresantes',
+  },
+  {
+    id: 2,
+    pregunta: '¿Qué requisitos necesito para preinscribirme?',
+    respuesta:
+      'Para realizar la preinscripción, necesitás contar con:\n• Título secundario o certificado de título en trámite vigente.\n• DNI argentino.',
+    orden: 2,
+    categoria: 'ingresantes',
+  },
+  {
+    id: 3,
+    pregunta: '¿Dónde puedo realizar la preinscripción?',
+    respuesta:
+      'La preinscripción se realiza exclusivamente de manera online, a través del portal de inscripciones del Gobierno de la Ciudad de Buenos Aires.',
+    orden: 3,
+    categoria: 'ingresantes',
+  },
+  {
+    id: 4,
+    pregunta: '¿Los títulos del IFTS N.º 12 tienen validez en todo el territorio nacional?',
+    respuesta: 'Sí. Los títulos de Técnico/a Superior cuentan con reconocimiento oficial y validez nacional.',
+    orden: 4,
+    categoria: 'ingresantes',
+  },
+  {
+    id: 5,
+    pregunta: '¿Cuál es el horario de cursada?',
+    respuesta:
+      'El horario depende de la tecnicatura que elijas:\n• Turno mañana: Gestión Parlamentaria, de 9:00 a 13:00 h.\n• Turno vespertino: el resto de las tecnicaturas, de 18:30 a 22:30 h.',
+    orden: 10,
+    categoria: 'estudiantes',
+  },
+  {
+    id: 6,
+    pregunta: '¿Cómo mantengo la condición de regularidad?',
+    respuesta: 'Se exige un mínimo del 75% de asistencia a las clases presenciales y sincrónicas.',
+    orden: 4,
+    categoria: 'estudiantes',
+  },
+];

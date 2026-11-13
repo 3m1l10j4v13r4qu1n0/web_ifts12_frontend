@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import type { RecursoAdmin, RegistroAdmin, ValoresAdmin } from '../../types/api/admin.types';
+import { zArchivoApi } from '../../types/api/contenido.schema';
 import { zRespuestaPaginada } from '../../types/api/paginacion.schema';
 import apiClient from '../client';
 
@@ -18,6 +19,12 @@ const rutas: Record<RecursoAdmin, string> = {
   docentes: '/docentes',
   'planes-materias': '/planes-materias',
   'docentes-materias': '/docentes-materias',
+  novedades: '/novedades',
+  slider: '/slider',
+  faqs: '/faqs',
+  documentos: '/documentos',
+  calendario: '/calendario',
+  personas: '/personas',
 };
 
 export function claveRegistro(recurso: RecursoAdmin, registro: RegistroAdmin): string {
@@ -58,4 +65,18 @@ export async function guardarAdmin(
 
 export async function eliminarAdmin(recurso: RecursoAdmin, registro: RegistroAdmin) {
   await apiClient.delete(`${rutas[recurso]}/${claveRegistro(recurso, registro)}`);
+}
+
+/**
+ * Sube un archivo (PDF, JPG, PNG o WEBP) al almacenamiento persistente del backend.
+ * Devuelve el registro con `id` y `url`; el backend valida tipo, firma y tamaño.
+ */
+export async function subirArchivo(archivo: File) {
+  const datos = new FormData();
+  datos.append('archivo', archivo);
+  const response = await apiClient.post<unknown>('/archivos', datos, {
+    headers: { 'Content-Type': 'multipart/form-data' },
+    timeout: 60000,
+  });
+  return z.object({ data: zArchivoApi }).parse(response.data).data;
 }

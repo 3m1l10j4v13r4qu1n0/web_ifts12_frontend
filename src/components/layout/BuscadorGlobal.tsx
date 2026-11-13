@@ -1,6 +1,7 @@
 import { useId, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useCarreras } from '../../hooks/useCarreras';
+import { useFaqs } from '../../hooks/useContenidoPublico';
 import { useNovedades } from '../../hooks/useNovedades';
 import { buscarContenidoLocal } from '../../utils/busqueda';
 
@@ -19,9 +20,10 @@ function BuscadorGlobal() {
   const { carreras } = useCarreras();
   const { novedades } = useNovedades();
 
+  const { faqs } = useFaqs();
   const resultados = useMemo(
-    () => buscarContenidoLocal(consulta, { carreras, novedades }).slice(0, SUGERENCIAS_MAX),
-    [consulta, carreras, novedades],
+    () => buscarContenidoLocal(consulta, { carreras, novedades, faqs }).slice(0, SUGERENCIAS_MAX),
+    [consulta, carreras, novedades, faqs],
   );
   const mostrarResultados = abierto && consulta.trim() !== '';
 

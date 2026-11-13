@@ -108,4 +108,5 @@ describe('novedades aisladas por contrato', () => {
 
 vi.mock('../api/services/contenido.service', () => ({
   listarSlider: vi.fn().mockResolvedValue([]),
+  listarFaqs: vi.fn().mockResolvedValue([]),
 }));

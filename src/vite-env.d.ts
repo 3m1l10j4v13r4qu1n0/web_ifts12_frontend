@@ -34,6 +34,17 @@ interface ImportMetaEnv {
    * Default: `true` en desarrollo y test, `false` en producción.
    */
   readonly VITE_CONTACTO_HABILITADO?: string;
+
+  /** Muestra el acceso discreto a Administración en el pie (`true` para habilitarlo). */
+  readonly VITE_MOSTRAR_ACCESO_ADMIN?: string;
+
+  /** Reemplazos opcionales de enlaces oficiales (ver `src/constants/enlaces.ts`). */
+  readonly VITE_MOODLE_URL?: string;
+  readonly VITE_SIU_URL?: string;
+  readonly VITE_PREINSCRIPCION_URL?: string;
+  readonly VITE_INSTRUCTIVO_INSCRIPCION_URL?: string;
+  /** Correo institucional de contacto, cuando el instituto lo defina. */
+  readonly VITE_CORREO_INSTITUCIONAL?: string;
 }
 
 interface ImportMeta {

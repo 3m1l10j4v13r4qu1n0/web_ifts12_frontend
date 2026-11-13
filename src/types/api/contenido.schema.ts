@@ -1,10 +1,16 @@
 import { z } from 'zod';
+
+// Contratos de la API de contenidos (Backend feature/edith-integral-20261113).
+// Los campos nuevos se aceptan como opcionales para seguir funcionando contra un backend
+// anterior a la migración 0001.
+
 export const zSlider = z.object({
   id: z.number(),
   titulo: z.string().nullable(),
   subtitulo: z.string().nullable(),
   imagen_url: z.string(),
-  orden: z.number(),
+  imagen_alt: z.string().nullable().optional(),
+  orden: z.number().nullable(),
 });
 export const zMateriaPublica = z.object({
   id: z.number(),
@@ -27,3 +33,66 @@ export const zPlanPublico = z.object({
     z.object({ anio: z.number(), cuatrimestre: z.number().nullable(), materia: zMateriaPublica }),
   ),
 });
+
+export const CATEGORIAS_FAQ = [
+  'ingresantes',
+  'estudiantes',
+  'docentes',
+  'institucional',
+  'contacto',
+] as const;
+
+export const zFaqApi = z.object({
+  id: z.number(),
+  pregunta: z.string().min(1),
+  respuesta: z.string(),
+  orden: z.number().nullable(),
+  categoria: z.enum(CATEGORIAS_FAQ).nullable().optional(),
+});
+
+export const zArchivoApi = z.object({
+  id: z.number(),
+  nombre_original: z.string(),
+  tipo_mime: z.string(),
+  tamano_bytes: z.number(),
+  url: z.string(),
+});
+
+export const zDocumentoApi = z.object({
+  id: z.number(),
+  titulo: z.string(),
+  descripcion: z.string().nullable(),
+  seccion: z.string(),
+  tipo: z.string(),
+  carrera_id: z.number().nullable(),
+  plan_estudio_id: z.number().nullable(),
+  url: z.string().nullable(),
+  archivo: zArchivoApi.nullable(),
+  fecha_actualizacion: z.string().nullable(),
+  orden: z.number(),
+});
+
+export const zEventoCalendarioApi = z.object({
+  id: z.number(),
+  ciclo: z.number(),
+  titulo: z.string(),
+  descripcion: z.string().nullable(),
+  tipo: z.string(),
+  fecha_desde: z.string(),
+  fecha_hasta: z.string().nullable(),
+  destacado: z.boolean(),
+});
+
+export const zPersonaApi = z.object({
+  id: z.number(),
+  nombre: z.string(),
+  cargo: z.string().nullable(),
+  grupo: z.string(),
+  orden: z.number(),
+});
+
+export type FaqApi = z.infer<typeof zFaqApi>;
+export type DocumentoApi = z.infer<typeof zDocumentoApi>;
+export type EventoCalendarioApi = z.infer<typeof zEventoCalendarioApi>;
+export type PersonaApi = z.infer<typeof zPersonaApi>;
+export type ArchivoApi = z.infer<typeof zArchivoApi>;

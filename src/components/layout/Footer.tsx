@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom';
+import { DATOS_CONTACTO } from '../../constants/enlaces';
 import {
   type AccesoExterno,
   type ItemNavegacion,
@@ -7,12 +8,14 @@ import {
   NAV_FOOTER_SERVICIOS,
 } from '../../constants/navegacion';
 import FormularioConsulta from '../ui/FormularioConsulta';
+import Ondas from '../ui/Ondas';
 
 const DATOS_INSTITUCIONALES = {
   nombre: 'IFTS N.º 12',
   organismo: 'Instituto de Formación Técnica Superior N.º 12 · Ministerio de Educación · GCBA',
-  direccion: 'Misiones 26, C1083 ABB, CABA',
-  horario: 'Exclusivamente nocturno · Presencial, Híbrida y a distancia',
+  direccion: DATOS_CONTACTO.direccionPostal,
+  // Horario de atención validado por el instituto (devolución de Edith, 13/11/2026).
+  horario: `Atención: ${DATOS_CONTACTO.horario}`,
 };
 
 function EnlaceColumna({ item }: { item: ItemNavegacion }) {
@@ -77,7 +80,8 @@ const ISOLOGOTIPOS = [
 
 function Footer() {
   return (
-    <footer className="bg-slate-900 text-slate-300">
+    <footer className="bg-marino-900 text-slate-300">
+      <Ondas className="-mt-px rotate-180 text-white" />
       <div className="mx-auto max-w-contenido px-4 py-10">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
           <div>
@@ -121,13 +125,13 @@ function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 border-t border-slate-800 pt-8">
+        <div className="mt-10 border-t border-white/10 pt-8">
           <FormularioConsulta titulo="¿Tenés dudas? Escribinos" />
         </div>
 
         <section
           aria-label="Identidad institucional"
-          className="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8 border-t border-slate-800 py-8"
+          className="mt-10 flex flex-wrap items-center justify-center gap-x-12 gap-y-8 border-t border-white/10 py-8"
         >
           {ISOLOGOTIPOS.map((logo) => (
             <img
@@ -144,7 +148,7 @@ function Footer() {
           ))}
         </section>
 
-        <div className="mt-8 border-t border-slate-800 pt-4 text-center">
+        <div className="mt-8 border-t border-white/10 pt-4 text-center">
           {/* Acceso temporal solicitado por el profesor; se oculta desde la configuración del build. */}
           {import.meta.env.VITE_MOSTRAR_ACCESO_ADMIN === 'true' && (
             <Link
@@ -159,7 +163,7 @@ function Footer() {
             Buenos Aires
           </p>
           <p className="mt-1 text-xs text-slate-400">
-            Sitio en construcción: los contenidos institucionales se validan con el equipo de UX/UI.
+            Sitio en construcción · Los contenidos institucionales son validados por el instituto.
           </p>
         </div>
       </div>

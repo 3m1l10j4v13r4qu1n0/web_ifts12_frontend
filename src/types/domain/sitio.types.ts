@@ -1,4 +1,9 @@
-export type FaqCategoria = 'ingresantes' | 'estudiantes' | 'docentes' | 'institucional';
+export type FaqCategoria =
+  | 'ingresantes'
+  | 'estudiantes'
+  | 'docentes'
+  | 'institucional'
+  | 'contacto';
 
 export interface Carrera {
   id: string;
@@ -14,6 +19,14 @@ export interface Carrera {
   resolucion?: string;
   planNombre?: string;
   planCodigo?: string;
+  /** Duración en texto del plan vigente ("5 cuatrimestres"). */
+  duracion?: string;
+  /** Datos de cursada cargados desde el panel. `undefined` = a confirmar. */
+  turno?: string;
+  horario?: string;
+  modalidad?: string;
+  /** `id` numérico de la API, para pedir documentos de la carrera. */
+  apiId?: number;
 }
 
 export interface Noticia {

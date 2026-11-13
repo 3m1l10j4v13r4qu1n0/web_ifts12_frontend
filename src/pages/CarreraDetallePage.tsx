@@ -3,18 +3,19 @@ import { buscarCarreraPorSlug } from '../api/mappers/carrera.mapper';
 import AvisoCarga from '../components/ui/AvisoCarga';
 import AvisoError from '../components/ui/AvisoError';
 import Breadcrumb from '../components/ui/Breadcrumb';
-import Button from '../components/ui/Button';
 import ContenidoAcademico from '../components/ui/ContenidoAcademico';
 import Eyebrow from '../components/ui/Eyebrow';
+import ListaDocumentos from '../components/ui/ListaDocumentos';
+import Ondas from '../components/ui/Ondas';
 import { DOCUMENTOS_CARRERAS } from '../constants/documentosInstitucionales';
 import { ENLACES } from '../constants/enlaces';
 import { useCarreras } from '../hooks/useCarreras';
+import { useDocumentos } from '../hooks/useContenidoPublico';
+import type { DocumentoApi } from '../types/api/contenido.schema';
 import PaginaNoEncontrada from './PaginaNoEncontrada';
 
 const PENDIENTE = 'PENDIENTE';
-
-/** Turno único del instituto (RF-22 / RN-07), igual que en el footer y en Carreras. */
-const TURNO = 'Exclusivamente nocturno';
+const A_CONFIRMAR = 'A confirmar por el instituto';
 
 /** Índice "En esta carrera" del diseño Desktop 1440 (anclas a los bloques de la ficha). */
 const ANCLAS_ESTA_CARRERA = [
@@ -22,7 +23,6 @@ const ANCLAS_ESTA_CARRERA = [
   { id: 'modalidad-y-horarios', etiqueta: 'Modalidad y horarios' },
   { id: 'plan-de-estudios', etiqueta: 'Plan de estudios' },
   { id: 'materias-y-correlatividades', etiqueta: 'Materias y correlatividades' },
-  { id: 'programas', etiqueta: 'Programas' },
   { id: 'resoluciones', etiqueta: 'Resoluciones' },
   { id: 'cuerpo-docente', etiqueta: 'Cuerpo docente' },
 ] as const;
@@ -46,6 +46,7 @@ function CarreraDetallePage() {
   // consulta que el listado, que TanStack Query cachea: entrar al detalle no dispara un
   // segundo request.
   const carrera = id === undefined ? undefined : buscarCarreraPorSlug(carreras, id);
+  const documentosApi = useDocumentos({ seccion: 'carreras', carrera_id: carrera?.apiId });
 
   if (cargando) {
     return (
@@ -83,18 +84,31 @@ function CarreraDetallePage() {
 
   const documento = DOCUMENTOS_CARRERAS[carrera.id];
   const otrasCarreras = carreras.filter((item) => item.id !== carrera.id);
-  // `modalidad` no existe en el apispec (BE-N02): se muestra PENDIENTE con mensaje de
-  // proceso, sin inventar el dato desde el nombre del plan.
-  const modalidad = PENDIENTE;
+  // Turno, horario y modalidad se administran por carrera (migración 0001). Sin dato, la
+  // ficha dice "a confirmar": no se completa por inferencia.
+  const turno = carrera.turno ?? A_CONFIRMAR;
+  const modalidad = carrera.modalidad ?? A_CONFIRMAR;
+  const horario = carrera.horario ?? A_CONFIRMAR;
   const duracion =
-    carrera.duracionAnios !== undefined
+    carrera.duracion ??
+    (carrera.duracionAnios !== undefined
       ? `${carrera.duracionAnios} ${carrera.duracionAnios === 1 ? 'año' : 'años'}`
-      : (documento?.duracion ?? PENDIENTE);
+      : (documento?.duracion ?? PENDIENTE));
+  // Documentos administrados desde el panel. Si la API no responde o todavía no tiene el
+  // plan cargado, se conserva el PDF que la V1 publicaba en /documentos.
+  const docs: DocumentoApi[] = documentosApi.data ?? [];
+  const planes = docs.filter((item) => item.tipo === 'plan');
+  const resoluciones = docs.filter((item) => item.tipo === 'resolucion');
+  const usarPdfV1 = planes.length === 0 && documento !== undefined && !documentosApi.isPending;
 
   return (
     <main className="min-h-screen">
-      <div className="border-b border-borde-suave bg-fondo">
-        <div className="mx-auto max-w-contenido px-4 py-12">
+      <div className="relative overflow-hidden bg-fondo">
+        <div
+          aria-hidden="true"
+          className="resplandor-flotante pointer-events-none absolute -top-24 right-[-6rem] h-72 w-72 rounded-full bg-celeste-300/30 blur-3xl"
+        />
+        <div className="entrada-suave relative mx-auto max-w-contenido px-4 pt-12 pb-6">
           <Breadcrumb
             items={[
               { etiqueta: 'Inicio', href: '/' },
@@ -112,8 +126,17 @@ function CarreraDetallePage() {
               "Plantilla común para las 6 carreras (B5). Ejemplo con un nombre de ficha
               oficial; el resto del contenido queda PENDIENTE."
             */}
+            {carrera.turno !== undefined && (
+              <p className="mt-3 text-sm font-medium uppercase tracking-wide text-acento-700">
+                Turno {carrera.turno.toLowerCase()}
+                {carrera.horario !== undefined && ` · ${carrera.horario}`}
+                {carrera.modalidad !== undefined &&
+                  ` · Modalidad ${carrera.modalidad.toLowerCase()}`}
+              </p>
+            )}
           </div>
         </div>
+        <Ondas className="text-white" />
       </div>
 
       <div className="mx-auto grid max-w-contenido grid-cols-1 gap-10 px-4 py-12 lg:grid-cols-3">
@@ -171,7 +194,7 @@ function CarreraDetallePage() {
               </div>
               <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-4">
                 <dt className="text-sm font-medium text-texto-suave">Turno</dt>
-                <dd className="text-sm text-texto">{TURNO}</dd>
+                <dd className="text-sm text-texto">{turno}</dd>
               </div>
               <div className="grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-[minmax(0,14rem)_minmax(0,1fr)] sm:gap-4">
                 <dt className="text-sm font-medium text-texto-suave">Modalidad</dt>
@@ -189,21 +212,27 @@ function CarreraDetallePage() {
               Modalidad y horarios
             </h2>
             {/*
-              El turno es el institucional (RF-22 / RN-07). La modalidad y los horarios no
-              existen en el apispec del 22/10/2026 (BE-N02), así que quedan PENDIENTE con
-              mensaje de proceso: no se inventan desde el nombre del plan.
+              Turno vespertino 18:30–22:30 h y matutino 9–13 h (solo Gestión Parlamentaria),
+              según la devolución de Edith. Se leen de la carrera; si falta un dato, se aclara.
             */}
             <ul className="mt-4 flex flex-wrap gap-3">
               <li className="rounded-full border border-borde-suave bg-white px-4 py-2 text-sm text-texto">
-                Turno: exclusivamente nocturno
+                Turno: {turno.toLowerCase()}
               </li>
               <li className="rounded-full border border-borde-suave bg-white px-4 py-2 text-sm text-texto">
-                Modalidad: {modalidad}
+                Horario: {horario}
               </li>
-              <li className="rounded-full border border-borde-suave bg-white px-4 py-2 text-sm text-texto-suave">
-                Horarios: {PENDIENTE}
+              <li className="rounded-full border border-borde-suave bg-white px-4 py-2 text-sm text-texto">
+                Modalidad: {modalidad.toLowerCase()}
               </li>
             </ul>
+            {carrera.modalidad?.toLowerCase() === 'híbrida' && (
+              <p className="mt-3 text-sm leading-relaxed text-texto-suave">
+                La modalidad híbrida combina clases presenciales y virtuales. Las actividades
+                virtuales pueden ser sincrónicas (en tiempo real) o asincrónicas, con materiales
+                disponibles en el campus institucional.
+              </p>
+            )}
           </section>
 
           <section
@@ -220,21 +249,19 @@ function CarreraDetallePage() {
               "Descargar". El apispec expone el plan y su código, pero no un PDF del plan:
               el botón sigue deshabilitado hasta que exista el archivo.
             */}
-            <div className={estilosCajaAccion}>
-              <div>
-                <p className="font-medium text-texto">
-                  {carrera.planNombre ?? 'Plan de estudios vigente'}
-                </p>
-                {carrera.planCodigo !== undefined && (
-                  <p className="mt-1 text-sm text-texto-suave">Código: {carrera.planCodigo}</p>
-                )}
-                <p className="mt-1 text-sm text-texto-suave">
-                  {documento
-                    ? 'Documento compartido por el instituto.'
-                    : 'El archivo oficial se publica cuando esté disponible.'}
-                </p>
-              </div>
-              {documento ? (
+            {usarPdfV1 ? (
+              <div className={estilosCajaAccion}>
+                <div>
+                  <p className="font-medium text-texto">
+                    {carrera.planNombre ?? 'Plan de estudios vigente'}
+                  </p>
+                  {carrera.planCodigo !== undefined && (
+                    <p className="mt-1 text-sm text-texto-suave">Código: {carrera.planCodigo}</p>
+                  )}
+                  <p className="mt-1 text-sm text-texto-suave">
+                    Documento compartido por el instituto.
+                  </p>
+                </div>
                 <a
                   className="inline-flex min-h-11 items-center rounded-md border border-borde px-4 text-sm font-medium text-acento-700"
                   href={documento.archivo}
@@ -243,12 +270,16 @@ function CarreraDetallePage() {
                 >
                   Descargar plan (PDF)
                 </a>
-              ) : (
-                <Button variante="secundario" disabled>
-                  Descargar
-                </Button>
-              )}
-            </div>
+              </div>
+            ) : (
+              <ListaDocumentos
+                documentos={planes}
+                cargando={documentosApi.isPending && carrera.apiId !== undefined}
+                error={documentosApi.isError && documento === undefined}
+                etiqueta="Plan de estudios"
+                mensajeVacio="El archivo oficial del plan se publica cuando esté disponible."
+              />
+            )}
           </section>
 
           <ContenidoAcademico slug={carrera.id} />
@@ -261,21 +292,18 @@ function CarreraDetallePage() {
             <h2 id="titulo-resoluciones" className={estilosTituloSeccion}>
               Resoluciones
             </h2>
-            {/*
-              Anotación del diseño (comentario UX/UI, no es copy visible):
-              "Resolución de aprobación · PENDIENTE / Archivo oficial PENDIENTE · PDF" +
-              botón "Descargar". El número de resolución sale del plan vigente
-              (`CarreraPlanSummary.resolucion`); el PDF todavía no existe.
-            */}
-            <div className={estilosCajaAccion}>
-              <div>
-                <p className="font-medium text-texto">Resolución de aprobación</p>
-                <p className="mt-1 text-sm text-texto-suave">{carrera.resolucion ?? PENDIENTE}</p>
-              </div>
-              <Button variante="secundario" disabled>
-                Descargar
-              </Button>
-            </div>
+            {carrera.resolucion !== undefined && (
+              <p className="mt-3 text-sm text-texto-suave">
+                Resolución registrada: {carrera.resolucion}
+              </p>
+            )}
+            <ListaDocumentos
+              documentos={resoluciones}
+              cargando={documentosApi.isPending && carrera.apiId !== undefined}
+              error={documentosApi.isError}
+              etiqueta="Resoluciones"
+              mensajeVacio="El archivo de la resolución de aprobación se publica cuando esté disponible."
+            />
           </section>
         </div>
 

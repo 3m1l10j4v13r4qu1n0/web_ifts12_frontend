@@ -7,6 +7,7 @@ import FiltroTag from '../components/ui/FiltroTag';
 import { Input } from '../components/ui/FormField';
 import Paginacion from '../components/ui/Paginacion';
 import { useCarreras } from '../hooks/useCarreras';
+import { useFaqs } from '../hooks/useContenidoPublico';
 import { useNovedades } from '../hooks/useNovedades';
 import { buscarContenidoLocal } from '../utils/busqueda';
 
@@ -60,9 +61,10 @@ function BusquedaPage() {
     setPagina(1);
   }, [consulta]);
 
+  const { faqs } = useFaqs();
   const resultados = useMemo(
-    () => buscarContenidoLocal(consulta, { carreras, novedades }),
-    [consulta, carreras, novedades],
+    () => buscarContenidoLocal(consulta, { carreras, novedades, faqs }),
+    [consulta, carreras, novedades, faqs],
   );
 
   const secciones = useMemo(

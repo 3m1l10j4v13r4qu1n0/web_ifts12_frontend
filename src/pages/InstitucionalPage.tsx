@@ -1,5 +1,19 @@
 import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import Button from '../components/ui/Button';
+import ListaDocumentos from '../components/ui/ListaDocumentos';
+import Revelar from '../components/ui/Revelar';
+import { useDocumentos, usePersonas } from '../hooks/useContenidoPublico';
+import type { PersonaApi } from '../types/api/contenido.schema';
+
+/** Grupos de personas del archivo «Nosotros» del instituto, en el orden del documento. */
+const GRUPOS: { id: string; titulo: string }[] = [
+  { id: 'autoridades', titulo: 'Autoridades' },
+  { id: 'consejo_directivo', titulo: 'Consejo Directivo' },
+  { id: 'equipo_pedagogico', titulo: 'Asesoría pedagógica y tutoría' },
+  { id: 'jtp', titulo: 'Jefes de Trabajos Prácticos (JTP)' },
+  { id: 'atp', titulo: 'Ayudantes de Trabajo Práctico (ATP)' },
+  { id: 'bedelia', titulo: 'Equipo de Bedelía' },
+  { id: 'administrativo', titulo: 'Plantel administrativo' },
+];
 
 /**
  * Estructura de autoridades del export `07 · Institucional`. Anotación del diseño (comentario
@@ -7,7 +21,6 @@ import Button from '../components/ui/Button';
  * INSTITUCIONAL · validar con Nosotros/Drive (B7)": los tres bloques son la estructura del
  * diseño, no nombres ni cargos reales.
  */
-const AUTORIDADES = ['autoridad-1', 'autoridad-2', 'autoridad-3'];
 
 /**
  * Filas de la tabla Bedelía del export (RF-29). Anotación del diseño (comentario UX/UI, no es
@@ -49,12 +62,6 @@ const FILAS_BEDELIA: {
  * copy visible): "Archivo oficial PENDIENTE · PDF" + botón "Descargar". Los archivos todavía
  * no existen: se muestran como mensaje de proceso con la descarga deshabilitada (patrón de T4).
  */
-const DOCUMENTOS_NORMATIVA = [
-  { titulo: 'Reglamento orgánico' },
-  { titulo: 'Código de convivencia' },
-  { titulo: 'Otra normativa institucional' },
-];
-
 /**
  * Enlaces de interés institucional del export (RF-33). Anotación del diseño (comentario UX/UI,
  * no es copy visible): "Externo · URL PENDIENTE": las URLs oficiales siguen pendientes y no se
@@ -65,7 +72,19 @@ const ENLACES_INSTITUCIONALES = [
   { id: 'centro-simulacion', titulo: 'Centro de Simulación' },
 ];
 
+function TarjetaPersona({ persona }: { persona: PersonaApi }) {
+  return (
+    <li className="tarjeta-elevable rounded-xl border border-borde-suave bg-white p-5 shadow-suave">
+      <h4 className="text-base font-semibold text-texto">{persona.nombre}</h4>
+      {persona.cargo && <p className="mt-1 text-sm text-texto-suave">{persona.cargo}</p>}
+    </li>
+  );
+}
+
 function InstitucionalPage() {
+  const personas = usePersonas();
+  const normativa = useDocumentos({ seccion: 'institucional' });
+  const lista = personas.data ?? [];
   return (
     <main className="min-h-screen">
       <EncabezadoPagina
@@ -107,24 +126,41 @@ function InstitucionalPage() {
 
         <section aria-labelledby="titulo-autoridades">
           <h2 id="titulo-autoridades" className="text-2xl font-bold text-texto">
-            Autoridades
+            Nosotros
           </h2>
-          <p className="mt-2 text-texto-suave">Cargos y nombres solo con fuente verificable.</p>
-
-          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {AUTORIDADES.map((id) => (
-              <li
-                key={id}
-                className="rounded-xl border border-borde-suave bg-white p-5 shadow-suave"
-              >
-                <h3 className="text-base font-semibold text-texto">Nombre y apellido</h3>
-                <p className="mt-1 text-sm text-texto-suave">Cargo · a validar</p>
-                <p className="mt-3 text-sm text-texto-suave">
-                  El instituto publica los nombres y cargos cuando estén verificados.
-                </p>
-              </li>
-            ))}
-          </ul>
+          <p className="mt-2 text-texto-suave">
+            Autoridades, Consejo Directivo y equipos del instituto.
+          </p>
+          {personas.isPending ? (
+            <p role="status" className="mt-6 text-sm text-texto-suave">
+              Cargando…
+            </p>
+          ) : personas.isError ? (
+            <p role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm">
+              No se pudo consultar la información institucional. Volvé a cargar la página.
+            </p>
+          ) : lista.length === 0 ? (
+            <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
+              El instituto publica los nombres y cargos cuando estén verificados.
+            </p>
+          ) : (
+            <div className="mt-6 space-y-10">
+              {GRUPOS.map((grupo) => {
+                const integrantes = lista.filter((persona) => persona.grupo === grupo.id);
+                if (integrantes.length === 0) return null;
+                return (
+                  <Revelar key={grupo.id}>
+                    <h3 className="text-lg font-semibold text-texto">{grupo.titulo}</h3>
+                    <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                      {integrantes.map((persona) => (
+                        <TarjetaPersona key={persona.id} persona={persona} />
+                      ))}
+                    </ul>
+                  </Revelar>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         <section aria-labelledby="titulo-bedelia">
@@ -173,27 +209,21 @@ function InstitucionalPage() {
             Normativa
           </h2>
           <p className="mt-2 text-texto-suave">
-            Marco normativo, reglamento orgánico y código de convivencia.
+            Régimen de Convivencia: código que rige la relación entre estudiantes, cuerpo docente y
+            bedelía.
           </p>
 
-          <ul className="mt-6 space-y-3">
-            {DOCUMENTOS_NORMATIVA.map((documento) => (
-              <li
-                key={documento.titulo}
-                className="flex flex-col gap-3 rounded-xl border border-borde-suave bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div>
-                  <p className="font-medium text-texto">{documento.titulo}</p>
-                  <p className="mt-1 text-sm text-texto-suave">
-                    El archivo oficial se publica cuando esté disponible.
-                  </p>
-                </div>
-                <Button variante="secundario" disabled>
-                  Descargar
-                </Button>
-              </li>
-            ))}
-          </ul>
+          <ListaDocumentos
+            documentos={normativa.data ?? []}
+            cargando={normativa.isPending}
+            error={normativa.isError}
+            etiqueta="Normativa institucional"
+            mensajeVacio="La normativa institucional se publica cuando esté disponible."
+          />
+          <p className="mt-3 text-sm text-texto-suave">
+            Régimen de Estudios y Enseñanza (asistencias, regularidad, promociones y turnos de
+            exámenes finales): el documento se publica cuando el instituto lo envíe.
+          </p>
         </section>
 
         <section aria-labelledby="titulo-enlaces">

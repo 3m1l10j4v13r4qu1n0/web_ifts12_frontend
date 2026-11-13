@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, useLocation } from 'react-router-dom';
 import Footer from './components/layout/Footer';
+import GestorDeScroll from './components/layout/GestorDeScroll';
 import Header from './components/layout/Header';
 import { AuthProvider } from './contexts/AuthContext';
 import AppRouter from './routes/AppRouter';
@@ -20,6 +21,7 @@ function Contenido() {
 
   return (
     <>
+      <GestorDeScroll />
       <Header />
       <AppRouter />
       <Footer />

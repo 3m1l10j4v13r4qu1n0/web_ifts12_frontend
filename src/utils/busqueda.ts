@@ -1,8 +1,7 @@
 import { slugDesdeNovedad } from '../api/mappers/novedad.mapper';
-import { mockFaqs } from '../constants/mock-data';
 import { MENU_PRINCIPAL } from '../constants/navegacion';
 import type { NovedadApi } from '../types/api/novedad.types';
-import type { Carrera } from '../types/domain/sitio.types';
+import type { Carrera, FaqItem } from '../types/domain/sitio.types';
 
 export interface ResultadoBusqueda {
   id: string;
@@ -18,7 +17,7 @@ export interface ResultadoBusqueda {
 /**
  * Colecciones de contenido buscable.
  *
- * Carreras y novedades llegan del backend; las FAQs siguen en mocks. Antes de que las
+ * Carreras, novedades y FAQs llegan del backend (las FAQs, de `GET /faqs`). Antes de que las
  * páginas consumieran la API, esto usaba `mockCarreras` y `mockNoticias`: el buscador
  * devolvía "Gestión parlamentaria" con un enlace que las páginas ya no mostraban, porque el
  * backend publica otros nombres. Se pasa el contenido real como argumento para que el
@@ -27,6 +26,8 @@ export interface ResultadoBusqueda {
 export interface ContenidoBuscable {
   carreras: Carrera[];
   novedades: NovedadApi[];
+  /** Preguntas frecuentes publicadas. Opcional: sin datos, el buscador no inventa FAQs. */
+  faqs?: FaqItem[];
 }
 
 function normalizar(texto: string): string {
@@ -39,7 +40,7 @@ function normalizar(texto: string): string {
 
 export function buscarContenidoLocal(
   consulta: string,
-  { carreras, novedades }: ContenidoBuscable,
+  { carreras, novedades, faqs = [] }: ContenidoBuscable,
 ): ResultadoBusqueda[] {
   const termino = normalizar(consulta);
 
@@ -90,7 +91,7 @@ export function buscarContenidoLocal(
     }
   }
 
-  for (const faq of mockFaqs) {
+  for (const faq of faqs) {
     if (coincideTexto(faq.pregunta) || coincideTexto(faq.respuesta)) {
       resultados.push({
         id: `faq-${faq.id}`,

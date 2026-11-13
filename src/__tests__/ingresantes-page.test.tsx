@@ -1,63 +1,64 @@
-import { screen, within } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarTodasLasCarreras } from '../api/services/carrera.service';
+import { listarFaqs } from '../api/services/contenido.service';
 import IngresantesPage from '../pages/IngresantesPage';
-import { PAGINA_CARRERAS_API_FIJA, renderConRouter } from '../test-utils';
+import { FAQS_API_FIJA, PAGINA_CARRERAS_API_FIJA, renderConRouter } from '../test-utils';
 
+vi.mock('../api/services/contenido.service');
 vi.mock('../api/services/carrera.service');
 
-const listarTodasLasCarrerasMock = vi.mocked(listarTodasLasCarreras);
+function renderizar() {
+  return renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
+}
 
 describe('IngresantesPage', () => {
   beforeEach(() => {
-    listarTodasLasCarrerasMock.mockReset();
-    listarTodasLasCarrerasMock.mockResolvedValue(PAGINA_CARRERAS_API_FIJA);
+    vi.mocked(listarFaqs).mockReset().mockResolvedValue(FAQS_API_FIJA);
+    vi.mocked(listarTodasLasCarreras).mockReset().mockResolvedValue(PAGINA_CARRERAS_API_FIJA);
   });
 
-  it('muestra breadcrumb, título y bajada del diseño', () => {
-    renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
-
-    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
-    expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
+  it('muestra breadcrumb, título y bajada', () => {
+    renderizar();
     expect(screen.getByRole('heading', { level: 1, name: 'Ingresantes' })).toBeInTheDocument();
+    expect(screen.getByText(/Cómo inscribirte a las tecnicaturas/)).toBeInTheDocument();
+  });
+
+  it('no repite el listado de carreras (pedido del instituto)', async () => {
+    renderizar();
+    await screen.findByText('¿Qué requisitos necesito para preinscribirme?');
+    expect(screen.queryByRole('heading', { name: 'Carreras disponibles' })).toBeNull();
+    expect(screen.queryByRole('link', { name: /Ver carrera: Tecnicatura Superior/ })).toBeNull();
+    expect(listarTodasLasCarreras).not.toHaveBeenCalled();
+  });
+
+  it('muestra las tres preguntas guía con los requisitos', async () => {
+    renderizar();
     expect(
-      screen.getByText(/Todo lo que necesitás para ingresar al IFTS N\.º 12/),
+      await screen.findByText(
+        '¿Cómo puedo inscribirme en una de las tecnicaturas del IFTS N.º 12?',
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByText('¿Dónde puedo realizar la preinscripción?')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Título secundario o certificado de título en trámite/),
     ).toBeInTheDocument();
   });
 
-  it('enlaza a /carreras con la cantidad real de carreras del backend', async () => {
-    renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
-
-    expect(await screen.findByRole('link', { name: 'Ver las 2 carreras' })).toHaveAttribute(
-      'href',
-      '/carreras',
-    );
-    expect(screen.getByText('2 carreras · turno nocturno')).toBeInTheDocument();
+  it('muestra los enlaces pendientes con estado honesto, sin botones falsos', async () => {
+    renderizar();
+    expect(
+      await screen.findByText('Instructivo paso a paso: enlace próximamente'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Enlace a la preinscripción: próximamente')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Ir a la preinscripción/ })).toBeNull();
   });
 
-  it('lista las etapas de inscripción con fecha pendiente sin inventar fechas', () => {
-    renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
-
-    const tabla = screen.getByRole('table', { name: /etapas y fechas/i });
-    expect(within(tabla).getByText('Inscripción online')).toBeInTheDocument();
-    expect(within(tabla).getByText('Presentación de documentación')).toBeInTheDocument();
-    expect(within(tabla).getByText('Inicio de clases')).toBeInTheDocument();
-    expect(within(tabla).getAllByText('PENDIENTE')).toHaveLength(3);
-  });
-
-  it('ofrece consultar por contacto desde el bloque de pases', () => {
-    renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
-
-    expect(screen.getByRole('link', { name: 'Consultar por Contacto' })).toHaveAttribute(
-      'href',
-      '/contacto',
-    );
-  });
-
-  it('muestra las FAQ de ingresantes sin etiqueta de categoría y el enlace a /faq', () => {
-    renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
-
-    expect(screen.getByText('¿Qué carreras ofrece el instituto?')).toBeInTheDocument();
+  it('lista el resto de las FAQ de ingresantes y enlaza a /faq', async () => {
+    renderizar();
+    expect(
+      await screen.findByRole('button', { name: /validez en todo el territorio/ }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ver todas las preguntas' })).toHaveAttribute(
       'href',
       '/faq',

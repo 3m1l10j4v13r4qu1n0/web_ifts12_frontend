@@ -3,93 +3,44 @@ import { describe, expect, it } from 'vitest';
 import ContactoPage from '../pages/ContactoPage';
 import { renderConRouter } from '../test-utils';
 
-function renderizarPagina() {
-  return renderConRouter(<ContactoPage />, { ruta: '/contacto' });
-}
+const renderizar = () => renderConRouter(<ContactoPage />, { ruta: '/contacto' });
 
 describe('ContactoPage', () => {
-  it('muestra breadcrumb, título y bajada del diseño', () => {
-    renderizarPagina();
-
-    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
-    expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
-    expect(within(nav).getByText('Contacto')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Contacto' })).toBeInTheDocument();
+  it('muestra domicilio y horario validados por el instituto', () => {
+    renderizar();
+    const datos = screen.getByRole('region', { name: 'Datos institucionales' });
+    expect(within(datos).getByText('Misiones 26, Ciudad de Buenos Aires')).toBeInTheDocument();
     expect(
-      screen.getByText(
-        /Consultas generales, de ingreso y de tutorías\. También podés usar la consulta directa/,
-      ),
+      within(datos).getByText(/Lunes a viernes de 9:00 a 13:00 h y de 18:30 a 22:30 h/),
     ).toBeInTheDocument();
+    expect(screen.queryByText(/nocturn/i)).toBeNull();
   });
 
-  it('muestra el formulario Escribinos con asunto y privacidad', () => {
-    renderizarPagina();
-
-    const formulario = screen.getByRole('region', { name: 'Escribinos' });
-    expect(within(formulario).getByText('Campos obligatorios marcados con *.')).toBeInTheDocument();
-    expect(within(formulario).getByLabelText('Nombre y apellido')).toBeInTheDocument();
-    expect(within(formulario).getByLabelText('Correo electrónico')).toBeInTheDocument();
-    expect(within(formulario).getByLabelText('Asunto')).toBeInTheDocument();
-    expect(within(formulario).getByLabelText('Mensaje')).toBeInTheDocument();
-    expect(
-      within(formulario).getByRole('checkbox', { name: /política de privacidad/i }),
-    ).toBeInTheDocument();
-    expect(within(formulario).getByRole('button', { name: 'Enviar consulta' })).toBeInTheDocument();
-    expect(within(formulario).getByRole('button', { name: 'Limpiar' })).toBeInTheDocument();
-
-    const opciones = within(formulario).getByLabelText('Asunto').querySelectorAll('option');
-    expect(Array.from(opciones).map((opcion) => opcion.textContent)).toEqual([
-      'Seleccionar asunto',
-      'Consulta general',
-      'Ingreso',
-      'Tutorías',
-    ]);
+  it('mantiene el formulario con asunto y privacidad, sin la opción Tutorías', () => {
+    renderizar();
+    expect(screen.getByRole('heading', { name: 'Escribinos' })).toBeInTheDocument();
+    const asunto = screen.getByLabelText('Asunto');
+    expect(within(asunto).queryByRole('option', { name: 'Tutorías' })).toBeNull();
+    expect(screen.getByLabelText('Acepto la política de privacidad')).toBeInTheDocument();
   });
 
-  it('muestra los datos institucionales con correo y teléfono como mensajes de proceso', () => {
-    renderizarPagina();
-
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Datos institucionales' }),
-    ).toBeInTheDocument();
-    expect(screen.getByText('Misiones 26, C1083 ABB, CABA')).toBeInTheDocument();
-    expect(screen.getByText('Horario de atención: exclusivamente nocturno.')).toBeInTheDocument();
-    expect(
-      screen.getByText('El correo institucional se publica cuando esté disponible.'),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('El teléfono de contacto se publica cuando esté disponible.'),
-    ).toBeInTheDocument();
+  it('muestra el mapa de la zona y el transporte cercano', () => {
+    renderizar();
+    expect(screen.getByTitle(/Mapa de referencia de la zona de Once/)).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute('target', '_blank');
+    const colectivos = screen.getByRole('list', { name: 'Líneas de colectivo cercanas' });
+    expect(within(colectivos).getAllByRole('listitem')).toHaveLength(36);
+    expect(screen.getByText('Línea H: estación Plaza Once')).toBeInTheDocument();
   });
 
-  it('muestra la ubicación con el mapa y el enlace como pendientes', () => {
-    renderizarPagina();
-
-    expect(screen.getByRole('heading', { level: 2, name: 'Ubicación' })).toBeInTheDocument();
+  it('responde cómo contactar a tutorías con el correo de la tutora', () => {
+    renderizar();
     expect(
-      screen.getByText('El mapa de ubicación se publica cuando esté disponible.'),
+      screen.getByRole('button', { name: '¿Cómo contacto al equipo de tutorías?' }),
     ).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Cómo llegar' })).toBeDisabled();
-    expect(
-      screen.getByText('El enlace al mapa externo se publica cuando esté disponible.'),
-    ).toBeInTheDocument();
-  });
-
-  it('muestra las tres preguntas frecuentes de contacto', () => {
-    renderizarPagina();
-
-    expect(
-      screen.getByRole('heading', { level: 2, name: 'Preguntas frecuentes de contacto' }),
-    ).toBeInTheDocument();
-
-    const botones = screen.getAllByRole('button');
-    const preguntas = [
-      '¿A qué correo escribo para consultas de ingreso?',
-      '¿Dónde pido constancias o certificados?',
-      '¿Cómo contacto al equipo de tutorías?',
-    ];
-    for (const pregunta of preguntas) {
-      expect(botones.some((boton) => boton.textContent?.includes(pregunta))).toBe(true);
-    }
+    expect(screen.getByRole('link', { name: 'Escribí a la tutora' })).toHaveAttribute(
+      'href',
+      '/tutorias',
+    );
   });
 });

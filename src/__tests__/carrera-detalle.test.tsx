@@ -2,6 +2,8 @@ import { screen, within } from '@testing-library/react';
 import { Route, Routes } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarTodasLasCarreras } from '../api/services/carrera.service';
+import { listarDocumentos } from '../api/services/contenido.service';
+import { TEXTO_MATERIAS } from '../components/ui/ContenidoAcademico';
 import CarreraDetallePage from '../pages/CarreraDetallePage';
 import { PAGINA_CARRERAS_API_FIJA, renderConRouter } from '../test-utils';
 
@@ -9,9 +11,12 @@ vi.mock('../api/services/carrera.service');
 vi.mock('../api/services/contenido.service', () => ({
   listarMateriasPublicas: vi.fn().mockResolvedValue([]),
   obtenerPlanPublico: vi.fn().mockResolvedValue({ id: 1, materias: [] }),
+  listarDocumentos: vi.fn().mockResolvedValue([]),
 }));
 
 const listarTodasLasCarrerasMock = vi.mocked(listarTodasLasCarreras);
+const listarDocumentosMock = vi.mocked(listarDocumentos);
+const A_CONFIRMAR = 'A confirmar por el instituto';
 
 /** El slug sale del nombre real de la fila 1: `Tecnicatura Superior en Análisis de Sistemas`. */
 const SLUG_ANALISIS = 'analisis-de-sistemas';
@@ -31,6 +36,8 @@ describe('CarreraDetallePage', () => {
   beforeEach(() => {
     listarTodasLasCarrerasMock.mockReset();
     listarTodasLasCarrerasMock.mockResolvedValue(PAGINA_CARRERAS_API_FIJA);
+    listarDocumentosMock.mockReset();
+    listarDocumentosMock.mockResolvedValue([]);
   });
 
   it('muestra la ficha de la carrera solicitada', async () => {
@@ -42,9 +49,9 @@ describe('CarreraDetallePage', () => {
         name: 'Tecnicatura Superior en Administración Pública',
       }),
     ).toBeInTheDocument();
-    // La modalidad viene del backend, no de una etiqueta fija: la fila 2 tiene `modalidad`
-    // en `null`, así que se muestra PENDIENTE, sin inventar el dato.
-    expect(screen.getByText('Modalidad: PENDIENTE')).toBeInTheDocument();
+    // La modalidad viene del backend, no de una etiqueta fija: sin dato se aclara que la
+    // confirma el instituto, sin inventarla.
+    expect(screen.getByText(`Modalidad: ${A_CONFIRMAR.toLowerCase()}`)).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Plan de estudios' })).toBeInTheDocument();
   });
 
@@ -54,11 +61,21 @@ describe('CarreraDetallePage', () => {
     expect(await screen.findByText(/desarrollo de software/)).toBeInTheDocument();
   });
 
-  it('muestra modalidad PENDIENTE porque no existe en el contrato', async () => {
+  it('muestra turno, horario y modalidad cargados en la carrera', async () => {
+    const [primera, ...resto] = PAGINA_CARRERAS_API_FIJA.items;
+    listarTodasLasCarrerasMock.mockResolvedValue({
+      ...PAGINA_CARRERAS_API_FIJA,
+      items: [
+        { ...primera, turno: 'Vespertino', horario: '18:30 a 22:30 h', modalidad: 'Híbrida' },
+        ...resto,
+      ],
+    });
     renderizarConRuta(`/carreras/${SLUG_ANALISIS}`);
 
-    // El apispec del 22/10/2026 no expone `modalidad`: se muestra PENDIENTE sin inventar.
-    expect(await screen.findByText('Modalidad: PENDIENTE')).toBeInTheDocument();
+    expect(await screen.findByText('Turno: vespertino')).toBeInTheDocument();
+    expect(screen.getByText('Horario: 18:30 a 22:30 h')).toBeInTheDocument();
+    expect(screen.getByText('Modalidad: híbrida')).toBeInTheDocument();
+    expect(screen.queryByText(/nocturn/i)).not.toBeInTheDocument();
   });
 
   it('muestra los datos oficiales reales del backend', async () => {
@@ -68,16 +85,17 @@ describe('CarreraDetallePage', () => {
     expect(within(datos).getByText('Técnico Superior en Análisis de Sistemas')).toBeInTheDocument();
     expect(within(datos).getByText('3 años')).toBeInTheDocument();
     expect(within(datos).getByText('RS-2023-6336-GCABA-MEDGC')).toBeInTheDocument();
-    expect(within(datos).getByText('Exclusivamente nocturno')).toBeInTheDocument();
+    expect(within(datos).getAllByText(A_CONFIRMAR)).toHaveLength(2);
   });
 
   it('marca PENDIENTE en los datos oficiales que el backend trae en null', async () => {
     renderizarConRuta(`/carreras/${SLOG_ADMINISTRACION}`);
 
     const datos = await screen.findByRole('region', { name: 'Datos oficiales' });
-    // Sin título, duración, resolución ni modalidad no se inventa ningún valor oficial:
-    // los cuatro campos quedan en PENDIENTE (el turno es institucional y siempre sale).
-    expect(within(datos).getAllByText('PENDIENTE')).toHaveLength(3);
+    // Sin título ni resolución no se inventa ningún valor oficial; turno y modalidad sin
+    // cargar se aclaran como "a confirmar".
+    expect(within(datos).getAllByText('PENDIENTE')).toHaveLength(2);
+    expect(within(datos).getAllByText(A_CONFIRMAR)).toHaveLength(2);
     expect(within(datos).getByText('5 cuatrimestres')).toBeInTheDocument();
   });
 
@@ -92,14 +110,18 @@ describe('CarreraDetallePage', () => {
     expect(
       within(indice).getByRole('link', { name: 'Materias y correlatividades' }),
     ).toHaveAttribute('href', '#materias-y-correlatividades');
-    expect(within(indice).getAllByRole('link')).toHaveLength(7);
+    // "Programas" se quitó por pedido del instituto.
+    expect(within(indice).getAllByRole('link')).toHaveLength(6);
+    expect(within(indice).queryByRole('link', { name: 'Programas' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Programas' })).not.toBeInTheDocument();
   });
 
   it('informa un plan sin materias cargadas sin inventar filas', async () => {
     renderizarConRuta(`/carreras/${SLUG_ANALISIS}`);
     expect(
-      await screen.findByText(/Las materias se publican cuando estén cargadas/),
+      await screen.findByText(/El listado de asignaturas de esta carrera todavía no está cargado/),
     ).toBeInTheDocument();
+    expect(screen.getByText(TEXTO_MATERIAS)).toBeInTheDocument();
   });
 
   it('permite descargar el plan oficial incorporado y conserva pendientes no recibidos', async () => {
@@ -108,7 +130,52 @@ describe('CarreraDetallePage', () => {
       'href',
       '/documentos/plan-as.pdf',
     );
-    expect(screen.getByRole('button', { name: 'Descargar' })).toBeDisabled();
+    expect(
+      await screen.findByText(
+        'El archivo de la resolución de aprobación se publica cuando esté disponible.',
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it('usa los documentos administrados desde el panel', async () => {
+    const base = {
+      descripcion: null,
+      seccion: 'carreras',
+      carrera_id: 1,
+      plan_estudio_id: null,
+      fecha_actualizacion: null,
+      archivo: {
+        id: 7,
+        nombre_original: 'resolucion.pdf',
+        tipo_mime: 'application/pdf',
+        tamano_bytes: 2048,
+        url: '/api/v1/archivos/7/resolucion.pdf',
+      },
+    };
+    listarDocumentosMock.mockResolvedValue([
+      {
+        ...base,
+        id: 1,
+        titulo: 'Plan de estudios',
+        tipo: 'plan',
+        orden: 1,
+        url: '/api/v1/archivos/7/resolucion.pdf',
+      },
+      {
+        ...base,
+        id: 2,
+        titulo: 'Resolución de aprobación del plan',
+        tipo: 'resolucion',
+        orden: 2,
+        url: '/api/v1/archivos/7/resolucion.pdf',
+      },
+    ]);
+    renderizarConRuta(`/carreras/${SLUG_ANALISIS}`);
+
+    expect(await screen.findByText('Resolución de aprobación del plan')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Descargar plan (PDF)' })).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: /Descargar/ })).toHaveLength(2);
+    expect(listarDocumentosMock).toHaveBeenCalledWith({ seccion: 'carreras', carrera_id: 1 });
   });
 
   it('enlaza a la inscripción oficial atenuada mientras no haya URL', async () => {

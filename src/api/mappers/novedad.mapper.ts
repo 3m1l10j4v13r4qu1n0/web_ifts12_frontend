@@ -1,5 +1,6 @@
 import type { NovedadApi } from '../../types/api/novedad.types';
 import type { Noticia } from '../../types/domain/sitio.types';
+import { urlPublica } from '../endpoints';
 
 /**
  * Traduce los DTO de novedades a los tipos de dominio que consume la UI.
@@ -72,7 +73,7 @@ export function mapNovedadApiANoticia(novedad: NovedadApi): Noticia {
     resumen: novedad.copete ?? '',
     fecha: fechaNovedadAIso(novedad.fecha_publicacion) ?? '',
     categoria: novedad.categoria ?? undefined,
-    imagenUrl: novedad.imagen_url ?? undefined,
+    imagenUrl: novedad.imagen_url ? urlPublica(novedad.imagen_url) : undefined,
     enlace: undefined,
   };
 }

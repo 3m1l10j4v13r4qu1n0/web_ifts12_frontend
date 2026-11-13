@@ -91,6 +91,11 @@ export function mapCarreraApiACarrera(carrera: CarreraApi): Carrera {
     resolucion: plan?.resolucion ?? undefined,
     planNombre: plan?.nombre ?? undefined,
     planCodigo: plan?.codigo ?? undefined,
+    duracion: plan?.duracion ?? undefined,
+    turno: carrera.turno ?? undefined,
+    horario: carrera.horario ?? undefined,
+    modalidad: carrera.modalidad ?? undefined,
+    apiId: carrera.id,
   };
 }
 

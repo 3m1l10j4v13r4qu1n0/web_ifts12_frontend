@@ -1,80 +1,98 @@
 import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { listarCalendario, listarDocumentos, listarFaqs } from '../api/services/contenido.service';
 import EstudiantesPage from '../pages/EstudiantesPage';
-import { renderConRouter } from '../test-utils';
+import { FAQS_API_FIJA, renderConRouter } from '../test-utils';
+
+vi.mock('../api/services/contenido.service');
 
 function renderizarPagina() {
   return renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
 }
 
 describe('EstudiantesPage', () => {
-  it('muestra breadcrumb, título y bajada del diseño', () => {
-    renderizarPagina();
+  beforeEach(() => {
+    vi.mocked(listarFaqs).mockReset().mockResolvedValue(FAQS_API_FIJA);
+    vi.mocked(listarCalendario).mockReset().mockResolvedValue([]);
+    vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
+  });
 
+  it('muestra breadcrumb, título y bajada', () => {
+    renderizarPagina();
     const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
     expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('heading', { level: 1, name: 'Estudiantes' })).toBeInTheDocument();
+  });
+
+  it('ubica el calendario primero y las preguntas después (orden pedido por el instituto)', async () => {
+    renderizarPagina();
+    const titulos = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
+    expect(titulos[0]).toMatch(/^Calendario académico/);
+    expect(titulos[1]).toBe('Preguntas frecuentes de estudiantes');
+    // Ya no hay tarjetas con viñetas ni tabla de mesas duplicada.
+    expect(screen.queryByRole('heading', { name: 'Trámites e información' })).toBeNull();
+    expect(screen.queryByRole('heading', { name: 'Mesas de examen final' })).toBeNull();
     expect(
-      screen.getByText(/Información y trámites para estudiantes actuales/),
+      await screen.findByText(
+        'El calendario oficial del ciclo se publica cuando el instituto lo cargue.',
+      ),
     ).toBeInTheDocument();
   });
 
-  it('lista los ocho trámites del diseño', () => {
+  it('resalta en negrita las mesas de examen dentro del calendario', async () => {
+    vi.mocked(listarCalendario).mockResolvedValue([
+      {
+        id: 1,
+        ciclo: 2026,
+        titulo: 'Inicio de clases',
+        descripcion: null,
+        tipo: 'cursada',
+        fecha_desde: '2026-03-16',
+        fecha_hasta: null,
+        destacado: false,
+      },
+      {
+        id: 2,
+        ciclo: 2026,
+        titulo: 'Mesas de examen de diciembre',
+        descripcion: null,
+        tipo: 'mesa_examen',
+        fecha_desde: '2026-12-01',
+        fecha_hasta: '2026-12-12',
+        destacado: true,
+      },
+    ]);
     renderizarPagina();
+    const mesa = await screen.findByText('Mesas de examen de diciembre');
+    expect(mesa.tagName).toBe('STRONG');
+    expect(screen.getByText('1 dic 2026 al 12 dic 2026')).toBeInTheDocument();
+    expect(screen.getByText('Inicio de clases').tagName).not.toBe('STRONG');
+  });
 
-    const titulos = [
-      'Regularidad',
-      'Constancias',
-      'Mesas de examen',
-      'Becas',
-      'Boleto estudiantil',
-      'Trámite de títulos',
-      'Traspasos entre IFTS',
-      'Campus Virtual Moodle',
-    ];
+  it('muestra las preguntas de estudiantes de la API en acordeones', async () => {
+    const usuario = userEvent.setup();
+    renderizarPagina();
+    const pregunta = await screen.findByRole('button', { name: '¿Cuál es el horario de cursada?' });
+    expect(
+      screen.queryByRole('button', { name: /inscribirme en una de las tecnicaturas/ }),
+    ).toBeNull();
+    await usuario.click(pregunta);
+    expect(screen.getByText(/de 18:30 a 22:30 h/)).toBeInTheDocument();
+  });
 
-    for (const titulo of titulos) {
-      expect(screen.getByRole('heading', { level: 3, name: titulo })).toBeInTheDocument();
+  it('conserva Becas, Boleto y Títulos con estado honesto hasta la decisión', () => {
+    renderizarPagina();
+    for (const tema of ['Becas', 'Boleto estudiantil', 'Trámite de títulos']) {
+      expect(screen.getByRole('button', { name: tema })).toBeInTheDocument();
     }
   });
 
-  it('el CTA de mesas baja a la sección de la propia página', () => {
+  it('distingue el error de red del estado vacío', async () => {
+    vi.mocked(listarFaqs).mockRejectedValue({ status: 0, mensaje: 'Sin conexión' });
     renderizarPagina();
-
-    expect(screen.getByRole('link', { name: 'Ver mesas' })).toHaveAttribute(
-      'href',
-      '#mesas-de-examen-final',
-    );
-  });
-
-  it('muestra el calendario como tabla con fechas pendientes', () => {
-    renderizarPagina();
-
-    const tabla = screen.getByRole('table', { name: /estructura del ciclo lectivo/i });
-    expect(within(tabla).getByText('1.er cuatrimestre')).toBeInTheDocument();
-    expect(within(tabla).getByText('Receso')).toBeInTheDocument();
-    expect(within(tabla).getByText('2.º cuatrimestre')).toBeInTheDocument();
-    expect(within(tabla).getAllByText('PENDIENTE')).toHaveLength(6);
-  });
-
-  it('muestra las mesas de examen como tabla con fecha y modalidad pendientes', () => {
-    renderizarPagina();
-
-    const tabla = screen.getByRole('table', { name: /cronograma de mesas de examen final/i });
-    expect(within(tabla).getAllByText('Turno de examen')).toHaveLength(2);
-    expect(within(tabla).getAllByText('Todas')).toHaveLength(2);
-    expect(within(tabla).getAllByText('PENDIENTE')).toHaveLength(4);
-  });
-
-  it('muestra las FAQ de estudiantes sin etiqueta de categoría y el enlace a /faq', () => {
-    renderizarPagina();
-
     expect(
-      screen.getByRole('button', { name: '¿Cómo mantengo la condición de regularidad?' }),
+      await screen.findByText('No pudimos cargar las preguntas frecuentes.'),
     ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ver todas las preguntas' })).toHaveAttribute(
-      'href',
-      '/faq',
-    );
   });
 });

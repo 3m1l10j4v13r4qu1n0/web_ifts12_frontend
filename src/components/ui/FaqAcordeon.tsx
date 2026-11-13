@@ -7,6 +7,7 @@ const etiquetasCategoria: Record<FaqItem['categoria'], string> = {
   estudiantes: 'Estudiantes',
   docentes: 'Docentes',
   institucional: 'Institucional',
+  contacto: 'Contacto',
 };
 
 interface FaqAcordeonProps {
@@ -65,7 +66,12 @@ function FaqAcordeon({ items, mostrarCategoria = true }: FaqAcordeonProps) {
             </h3>
             {abierto && (
               <section id={panelId} aria-labelledby={botonId}>
-                <p className="px-6 pb-4 text-sm text-texto-suave">{item.respuesta}</p>
+                <div className="space-y-2 px-6 pb-4 text-sm leading-relaxed text-texto-suave">
+                  {item.respuesta.split('\n').map((parrafo, posicion) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: párrafos estáticos del texto
+                    <p key={posicion}>{parrafo}</p>
+                  ))}
+                </div>
               </section>
             )}
           </div>

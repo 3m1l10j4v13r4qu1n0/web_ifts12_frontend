@@ -1,119 +1,60 @@
 import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import Button, { type VarianteBoton } from '../components/ui/Button';
+import AvisoCarga from '../components/ui/AvisoCarga';
+import AvisoError from '../components/ui/AvisoError';
+import Button from '../components/ui/Button';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
+import ListaDocumentos from '../components/ui/ListaDocumentos';
 import { ENLACES } from '../constants/enlaces';
-import { mockFaqs } from '../constants/mock-data';
+import { useCalendario, useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
+import type { EventoCalendarioApi } from '../types/api/contenido.schema';
+import type { FaqItem } from '../types/domain/sitio.types';
 
-const faqEstudiantes = mockFaqs.filter((item) => item.categoria === 'estudiantes');
+/**
+ * Temas cuya continuidad el instituto todavía no decidió (Becas, Boleto estudiantil y Trámite
+ * de títulos no aparecen en la devolución de Edith). Se conservan como preguntas con estado
+ * honesto hasta la decisión, en lugar de borrarlos o completarlos por inferencia.
+ */
+const TEMAS_A_CONFIRMAR: FaqItem[] = [
+  {
+    id: 'pendiente-becas',
+    categoria: 'estudiantes',
+    pregunta: 'Becas',
+    respuesta: 'La información sobre becas está en revisión por el instituto.',
+  },
+  {
+    id: 'pendiente-boleto',
+    categoria: 'estudiantes',
+    pregunta: 'Boleto estudiantil',
+    respuesta: 'La información sobre el boleto estudiantil está en revisión por el instituto.',
+  },
+  {
+    id: 'pendiente-titulos',
+    categoria: 'estudiantes',
+    pregunta: 'Trámite de títulos',
+    respuesta: 'El procedimiento del trámite de títulos está en revisión por el instituto.',
+  },
+];
 
-interface Tramite {
-  id: string;
-  titulo: string;
-  descripcion: string;
-  cta: string;
-  /** Ruta interna (`/…`) o ancla (`#…`) del CTA; `undefined` deja el botón deshabilitado. */
-  href?: string;
-  variante?: VarianteBoton;
+const MESES = ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'];
+
+function fechaCorta(iso: string): string {
+  const [anio, mes, dia] = iso.split('-').map(Number);
+  return `${dia} ${MESES[mes - 1]} ${anio}`;
 }
 
-/**
- * Trámites e información del export `04 · Estudiantes`. Las descripciones son las del diseño
- * sin las refs de requisitos (RF-07…RF-31), que quedan como anotación de código. Los destinos de
- * cada trámite todavía no existen como página: el CTA se muestra deshabilitado salvo el de mesas,
- * que baja a la tabla de la propia página, y el de Moodle, que es un servicio externo.
- */
-const TRAMITES: Tramite[] = [
-  {
-    id: 'regularidad',
-    titulo: 'Regularidad',
-    descripcion: 'Condiciones para mantener la regularidad.',
-    cta: 'Ver condiciones',
-  },
-  {
-    id: 'constancias',
-    titulo: 'Constancias',
-    descripcion: 'Cómo se solicitan.',
-    cta: 'Ver procedimiento',
-  },
-  {
-    id: 'mesas-examen',
-    titulo: 'Mesas de examen',
-    descripcion: 'Fechas y modalidad.',
-    cta: 'Ver mesas',
-    href: '#mesas-de-examen-final',
-  },
-  {
-    id: 'becas',
-    titulo: 'Becas',
-    descripcion: 'Tipos, requisitos y procedimiento.',
-    cta: 'Ver becas',
-  },
-  {
-    id: 'boleto-estudiantil',
-    titulo: 'Boleto estudiantil',
-    descripcion: 'Información del boleto.',
-    cta: 'Cómo tramitar',
-  },
-  {
-    id: 'titulos',
-    titulo: 'Trámite de títulos',
-    descripcion: 'Procedimiento de solicitud. Informativo en v1.',
-    cta: 'Ver procedimiento',
-  },
-  {
-    id: 'traspasos',
-    titulo: 'Traspasos entre IFTS',
-    descripcion: 'Procedimiento de traspaso. Informativo en v1.',
-    cta: 'Ver requisitos',
-  },
-  {
-    id: 'campus-virtual',
-    titulo: 'Campus Virtual Moodle',
-    descripcion: 'Aulas virtuales. Servicio externo.',
-    cta: 'Ingresar a Moodle',
-    variante: 'secundario',
-  },
-];
-
-/**
- * Estructura del ciclo lectivo del export `04 · Estudiantes`. Las fechas quedan PENDIENTE hasta
- * que el instituto publique el calendario oficial: no se inventan fechas (I8 · RF-11).
- */
-const CALENDARIO: { periodo: string; actividad: string; desde: string; hasta: string }[] = [
-  { periodo: '1.er cuatrimestre', actividad: 'Cursada', desde: 'PENDIENTE', hasta: 'PENDIENTE' },
-  { periodo: 'Receso', actividad: '—', desde: 'PENDIENTE', hasta: 'PENDIENTE' },
-  { periodo: '2.º cuatrimestre', actividad: 'Cursada', desde: 'PENDIENTE', hasta: 'PENDIENTE' },
-];
-
-/**
- * Mesas de examen final del export: cronograma por turno (RF-09). La estructura de ejemplo del
- * diseño se repite con todos los datos PENDIENTE.
- */
-const MESAS_EXAMEN: {
-  id: string;
-  turno: string;
-  carrera: string;
-  fecha: string;
-  modalidad: string;
-}[] = [
-  {
-    id: 'mesa-1',
-    turno: 'Turno de examen',
-    carrera: 'Todas',
-    fecha: 'PENDIENTE',
-    modalidad: 'PENDIENTE',
-  },
-  {
-    id: 'mesa-2',
-    turno: 'Turno de examen',
-    carrera: 'Todas',
-    fecha: 'PENDIENTE',
-    modalidad: 'PENDIENTE',
-  },
-];
+function rango(evento: EventoCalendarioApi): string {
+  return evento.fecha_hasta && evento.fecha_hasta !== evento.fecha_desde
+    ? `${fechaCorta(evento.fecha_desde)} al ${fechaCorta(evento.fecha_hasta)}`
+    : fechaCorta(evento.fecha_desde);
+}
 
 function EstudiantesPage() {
-  const campusDisponible = ENLACES.moodle !== '';
+  const calendario = useCalendario();
+  const documentosCalendario = useDocumentos({ seccion: 'estudiantes', tipo: 'calendario' });
+  const { faqs, cargando, error, recargar } = useFaqs('estudiantes');
+  const eventos = calendario.data ?? [];
+  const ciclo = eventos.length > 0 ? Math.max(...eventos.map((evento) => evento.ciclo)) : undefined;
+  const delCiclo = eventos.filter((evento) => evento.ciclo === ciclo);
 
   return (
     <main className="min-h-screen">
@@ -122,172 +63,90 @@ function EstudiantesPage() {
         eyebrow="Estudiantes"
         seccion="cian"
         titulo="Estudiantes"
-        descripcion="Información y trámites para estudiantes actuales: regularidad, constancias, mesas, calendario, becas, boleto y títulos/traspasos."
+        descripcion="Calendario académico y respuestas sobre inscripciones, exámenes, constancias y trámites."
       />
 
       <div className="mx-auto max-w-contenido space-y-14 px-4 py-12">
-        {/*
-          Anotación del diseño (comentario UX/UI, no es copy visible): la bajada original agrega
-          "Reemplaza la propuesta 'Comunidad de alumnos' (B3)" y la nota "Información del propio
-          sitio vs. trámites externos: los enlaces con ↗ abren servicios externos (Moodle, SIU,
-          GCBA). No hay cuentas ni perfiles de estudiantes en este sitio."
-        */}
-
-        <section aria-labelledby="titulo-tramites">
-          <h2 id="titulo-tramites" className="text-2xl font-bold text-texto">
-            Trámites e información
-          </h2>
-          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TRAMITES.map((tramite) => {
-              const esMoodle = tramite.id === 'campus-virtual';
-
-              return (
-                <li
-                  key={tramite.id}
-                  className="flex flex-col rounded-xl border border-borde-suave bg-white p-5 shadow-suave"
-                >
-                  <h3 className="text-base font-semibold text-texto">{tramite.titulo}</h3>
-                  <p className="mt-1 flex-1 text-sm text-texto-suave">{tramite.descripcion}</p>
-                  <div className="mt-4">
-                    {esMoodle ? (
-                      campusDisponible ? (
-                        <Button variante="secundario" tamano="sm" href={ENLACES.moodle}>
-                          {tramite.cta}
-                        </Button>
-                      ) : (
-                        <span
-                          aria-disabled="true"
-                          className="inline-flex min-h-11 items-center rounded-md border border-borde bg-fondo px-3 text-sm font-medium text-texto-suave"
-                        >
-                          Enlace oficial próximamente
-                        </span>
-                      )
-                    ) : (
-                      <Button
-                        variante={tramite.variante ?? 'fantasma'}
-                        tamano="sm"
-                        href={tramite.href}
-                        disabled={tramite.href === undefined}
-                      >
-                        {tramite.cta}
-                      </Button>
-                    )}
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </section>
-
-        <section aria-labelledby="titulo-calendario">
+        {/* 1) Calendario académico primero (orden pedido por el instituto). */}
+        <section
+          id="calendario-academico"
+          aria-labelledby="titulo-calendario"
+          className="scroll-mt-52"
+        >
           <h2 id="titulo-calendario" className="text-2xl font-bold text-texto">
-            Calendario académico
+            Calendario académico{ciclo !== undefined ? ` ${ciclo}` : ''}
           </h2>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "Estructura del ciclo lectivo (RF-11). Sin fechas inventadas (I8)."
-          */}
-          <p className="mt-2 text-texto-suave">Estructura del ciclo lectivo.</p>
+          <p className="mt-2 text-texto-suave">
+            Fechas oficiales del ciclo lectivo. Las mesas de examen y los eventos clave se destacan
+            en negrita.
+          </p>
 
-          <div className="mt-6 overflow-x-auto rounded-xl border border-borde-suave bg-white">
-            <table className="w-full border-collapse text-left text-sm">
-              <caption className="sr-only">Estructura del ciclo lectivo</caption>
-              <thead className="bg-fondo">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Período
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Actividad
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Desde
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Hasta
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {CALENDARIO.map((fila) => (
-                  <tr key={fila.periodo} className="border-t border-borde-suave">
-                    <th scope="row" className="px-4 py-3 align-top font-medium text-texto">
-                      {fila.periodo}
+          {calendario.isPending ? (
+            <AvisoCarga que="el calendario académico" />
+          ) : calendario.isError ? (
+            <AvisoError
+              que="el calendario académico"
+              mensaje="No se pudo consultar el calendario."
+              alReintentar={() => void calendario.refetch()}
+            />
+          ) : delCiclo.length === 0 ? (
+            <p className="mt-6 rounded-xl border border-dashed border-borde bg-white p-6 text-texto-suave">
+              El calendario oficial del ciclo se publica cuando el instituto lo cargue.
+            </p>
+          ) : (
+            <div className="mt-6 overflow-x-auto rounded-xl border border-borde-suave bg-white">
+              <table className="w-full border-collapse text-left text-sm">
+                <caption className="sr-only">Calendario académico del ciclo {ciclo}</caption>
+                <thead className="bg-fondo">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold text-texto">
+                      Fecha
                     </th>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.actividad}</td>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.desde}</td>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.hasta}</td>
+                    <th scope="col" className="px-4 py-3 font-semibold text-texto">
+                      Actividad
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "Calendario académico completo · Archivo oficial PENDIENTE · PDF" + botón "Descargar".
-            El PDF todavía no existe en el backend ni en el Drive validado.
-          */}
-          <div className="mt-4 flex flex-col gap-3 rounded-xl border border-borde-suave bg-white p-5 sm:flex-row sm:items-center sm:justify-between">
-            <div>
-              <p className="font-medium text-texto">Calendario académico completo</p>
-              <p className="mt-1 text-sm text-texto-suave">
-                El archivo oficial se publica cuando esté disponible.
-              </p>
+                </thead>
+                <tbody>
+                  {delCiclo.map((evento) => (
+                    <tr
+                      key={evento.id}
+                      className={`border-t border-borde-suave ${evento.destacado ? 'bg-acento-50/60' : ''}`}
+                    >
+                      <th
+                        scope="row"
+                        className={`whitespace-nowrap px-4 py-3 align-top text-texto ${evento.destacado ? 'font-bold' : 'font-medium'}`}
+                      >
+                        {rango(evento)}
+                      </th>
+                      <td className="px-4 py-3 align-top text-texto-suave">
+                        {evento.destacado ? (
+                          <strong className="text-texto">{evento.titulo}</strong>
+                        ) : (
+                          evento.titulo
+                        )}
+                        {evento.descripcion && (
+                          <span className="mt-1 block text-xs">{evento.descripcion}</span>
+                        )}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
             </div>
-            <Button variante="secundario" disabled>
-              Descargar
-            </Button>
-          </div>
+          )}
+
+          <ListaDocumentos
+            documentos={documentosCalendario.data ?? []}
+            cargando={documentosCalendario.isPending}
+            error={documentosCalendario.isError}
+            etiqueta="Calendario académico completo"
+            mensajeVacio="El calendario académico completo (PDF) se publica cuando esté disponible."
+          />
         </section>
 
-        <section id="mesas-de-examen-final" aria-labelledby="titulo-mesas">
-          <h2 id="titulo-mesas" className="text-2xl font-bold text-texto">
-            Mesas de examen final
-          </h2>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "Cronograma por turno (RF-09)." La estructura de ejemplo se publica con datos
-            PENDIENTE hasta que el instituto confirme el cronograma.
-          */}
-          <p className="mt-2 text-texto-suave">Cronograma por turno.</p>
-
-          <div className="mt-6 overflow-x-auto rounded-xl border border-borde-suave bg-white">
-            <table className="w-full border-collapse text-left text-sm">
-              <caption className="sr-only">Cronograma de mesas de examen final</caption>
-              <thead className="bg-fondo">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Turno
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Carrera
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Fecha
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Modalidad
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {MESAS_EXAMEN.map((fila) => (
-                  <tr key={fila.id} className="border-t border-borde-suave">
-                    <th scope="row" className="px-4 py-3 align-top font-medium text-texto">
-                      {fila.turno}
-                    </th>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.carrera}</td>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.fecha}</td>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.modalidad}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section aria-labelledby="titulo-faq">
+        {/* 2) Preguntas frecuentes: reemplazan las tarjetas con viñetas de la V1. */}
+        <section id="preguntas-estudiantes" aria-labelledby="titulo-faq" className="scroll-mt-52">
           <div className="flex flex-wrap items-baseline justify-between gap-3">
             <h2 id="titulo-faq" className="text-2xl font-bold text-texto">
               Preguntas frecuentes de estudiantes
@@ -296,13 +155,40 @@ function EstudiantesPage() {
               Ver todas las preguntas
             </Button>
           </div>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "FAQ específica (RF-14). Respuestas oficiales PENDIENTES." Las respuestas se muestran
-            como mensaje de proceso desde la T7.
-          */}
+          <p className="mt-2 text-texto-suave">
+            Inscripciones a materias y exámenes finales, constancias, trámites, cursada y contacto.
+          </p>
           <div className="mt-6">
-            <FaqAcordeon items={faqEstudiantes} mostrarCategoria={false} />
+            {cargando ? (
+              <AvisoCarga que="las preguntas frecuentes" />
+            ) : error !== null ? (
+              <AvisoError que="las preguntas frecuentes" mensaje={error} alReintentar={recargar} />
+            ) : (
+              <FaqAcordeon items={faqs} mostrarCategoria={false} />
+            )}
+          </div>
+        </section>
+
+        <section aria-labelledby="titulo-otros-tramites">
+          <h2 id="titulo-otros-tramites" className="text-xl font-semibold text-texto">
+            Otros trámites
+          </h2>
+          <div className="mt-4">
+            <FaqAcordeon items={TEMAS_A_CONFIRMAR} mostrarCategoria={false} />
+          </div>
+        </section>
+
+        <section aria-labelledby="titulo-plataformas">
+          <h2 id="titulo-plataformas" className="text-xl font-semibold text-texto">
+            Plataformas
+          </h2>
+          <div className="mt-4 flex flex-wrap gap-3">
+            <Button variante="secundario" href={ENLACES.moodle}>
+              Campus Virtual Moodle
+            </Button>
+            <Button variante="secundario" href={ENLACES.siu}>
+              SIU · Autogestión
+            </Button>
           </div>
         </section>
       </div>

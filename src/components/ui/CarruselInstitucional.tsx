@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight, Pause, Play } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { type KeyboardEvent, useEffect, useState } from 'react';
 import { cn } from '../../utils/cn';
 import Button from './Button';
+import Ondas from './Ondas';
 import Skeleton from './Skeleton';
 
 /** Proporciones de recorte admitidas por el carrusel. */
@@ -155,6 +156,8 @@ function CarruselInstitucional({
 }: CarruselInstitucionalProps) {
   const [indice, setIndice] = useState(0);
   const [pausado, setPausado] = useState(prefiereReducirMovimiento);
+  // La rotación se detiene mientras el puntero o el foco están sobre el carrusel.
+  const [enInteraccion, setEnInteraccion] = useState(false);
 
   const haySlides = slides.length > 0;
   const indiceActual = haySlides ? (indice + slides.length) % slides.length : 0;
@@ -164,7 +167,13 @@ function CarruselInstitucional({
   const autoAvanceActivo = autoAvanceMs !== undefined && autoAvanceMs > 0 && slides.length > 1;
 
   useEffect(() => {
-    if (autoAvanceMs === undefined || autoAvanceMs <= 0 || pausado || slides.length <= 1) {
+    if (
+      autoAvanceMs === undefined ||
+      autoAvanceMs <= 0 ||
+      pausado ||
+      enInteraccion ||
+      slides.length <= 1
+    ) {
       return;
     }
 
@@ -173,15 +182,30 @@ function CarruselInstitucional({
     }, autoAvanceMs);
 
     return () => window.clearInterval(intervalo);
-  }, [autoAvanceMs, pausado, slides.length]);
+  }, [autoAvanceMs, pausado, enInteraccion, slides.length]);
+
+  function alTeclear(evento: KeyboardEvent<HTMLElement>) {
+    if (evento.key === 'ArrowRight' && !esSiguiente) {
+      evento.preventDefault();
+      setIndice(indiceActual + 1);
+    } else if (evento.key === 'ArrowLeft' && !esAnterior) {
+      evento.preventDefault();
+      setIndice(indiceActual - 1);
+    }
+  }
 
   return (
     <section
       aria-label="Novedades destacadas"
-      className="bg-gradient-to-br from-slate-900 via-slate-800 to-acento-800"
+      className="relative overflow-hidden bg-gradient-to-br from-marino-900 via-marino-800 to-acento-800"
     >
-      <div className="mx-auto flex min-h-[75vh] max-w-contenido flex-col justify-center px-4 py-20">
-        <div className="max-w-3xl">
+      {/* Resplandores decorativos azul/celeste/verde azulado (referencia del artefacto). */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+        <div className="resplandor-flotante absolute -left-24 top-10 h-80 w-80 rounded-full bg-celeste-500/25 blur-3xl" />
+        <div className="resplandor-flotante absolute right-[-5rem] bottom-24 h-96 w-96 rounded-full bg-turquesa-400/15 blur-3xl [animation-delay:-4s]" />
+      </div>
+      <div className="relative mx-auto flex min-h-[75vh] max-w-contenido flex-col justify-center px-4 pt-20 pb-12">
+        <div className="entrada-suave max-w-3xl">
           <h1 className="text-3xl font-bold tracking-tight text-white md:text-4xl lg:text-5xl">
             {titulo}
           </h1>
@@ -189,34 +213,50 @@ function CarruselInstitucional({
         </div>
 
         {slide !== undefined ? (
-          <>
+          // biome-ignore lint/a11y/noStaticElementInteractions: delega flechas y pausa de los controles internos
+          <div
+            onKeyDown={alTeclear}
+            onMouseEnter={() => setEnInteraccion(true)}
+            onMouseLeave={() => setEnInteraccion(false)}
+            onFocus={() => setEnInteraccion(true)}
+            onBlur={(evento) => {
+              if (!evento.currentTarget.contains(evento.relatedTarget as Node | null)) {
+                setEnInteraccion(false);
+              }
+            }}
+          >
             <section
               aria-label="Set de novedades"
               aria-roledescription="carrusel"
-              className="mt-10 rounded-2xl border border-slate-600 bg-white/10 p-8 backdrop-blur sm:p-12"
+              aria-keyshortcuts="ArrowLeft ArrowRight"
+              className="mt-10 rounded-2xl border border-white/15 bg-white/10 p-6 shadow-elevada backdrop-blur sm:p-10"
             >
-              <div aria-live="polite">
-                {slide.imagen !== undefined && (
-                  <img
-                    src={slide.imagen.src}
-                    alt={slide.imagen.alt}
-                    className={cn('mb-6', clasesImagen(slide.imagen))}
-                  />
-                )}
-                <p className="text-sm font-medium uppercase tracking-wide text-acento-200">
-                  {slide.fecha !== undefined && slide.fecha !== ''
-                    ? slide.fecha
-                    : etiquetaContenido}
-                </p>
-                <h2 className="mt-2 text-2xl font-semibold text-white">{slide.titulo}</h2>
-                <p className="mt-3 max-w-2xl text-base text-slate-200">{slide.resumen}</p>
-                {slide.enlace !== undefined && (
-                  <div className="mt-6">
-                    <Button href={slide.enlace} variante="secundario" tamano="lg">
-                      {etiquetaAccion}
-                    </Button>
-                  </div>
-                )}
+              <div aria-live={autoAvanceActivo && !pausado ? 'off' : 'polite'}>
+                <div key={slide.id} className="entrada-suave">
+                  {slide.imagen !== undefined && (
+                    <div className="mb-6 overflow-hidden rounded-xl">
+                      <img
+                        src={slide.imagen.src}
+                        alt={slide.imagen.alt}
+                        className={cn('zoom-lento', clasesImagen(slide.imagen))}
+                      />
+                    </div>
+                  )}
+                  <p className="text-sm font-medium uppercase tracking-wide text-acento-200">
+                    {slide.fecha !== undefined && slide.fecha !== ''
+                      ? slide.fecha
+                      : etiquetaContenido}
+                  </p>
+                  <h2 className="mt-2 text-2xl font-semibold text-white">{slide.titulo}</h2>
+                  <p className="mt-3 max-w-2xl text-base text-slate-200">{slide.resumen}</p>
+                  {slide.enlace !== undefined && (
+                    <div className="mt-6">
+                      <Button href={slide.enlace} variante="secundario" tamano="lg">
+                        {etiquetaAccion}
+                      </Button>
+                    </div>
+                  )}
+                </div>
               </div>
             </section>
 
@@ -271,10 +311,18 @@ function CarruselInstitucional({
                       aria-current={activa ? 'true' : undefined}
                       aria-label={`Ir a la novedad ${posicion + 1} de ${slides.length}`}
                       onClick={() => setIndice(posicion)}
-                      className={`h-11 w-11 min-h-[44px] min-w-[44px] flex items-center justify-center ${
-                        activa ? '' : ''
-                      }`}
-                    />
+                      className="group flex h-11 w-11 min-h-[44px] min-w-[44px] items-center justify-center"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className={cn(
+                          'block h-2.5 rounded-full transition-all duration-300',
+                          activa
+                            ? 'w-8 bg-celeste-300'
+                            : 'w-2.5 bg-white/50 group-hover:bg-white/80',
+                        )}
+                      />
+                    </button>
                   );
                 })}
               </fieldset>
@@ -283,7 +331,7 @@ function CarruselInstitucional({
                 Slide {indiceActual + 1} de {slides.length}
               </p>
             </div>
-          </>
+          </div>
         ) : cargando ? (
           <section
             aria-busy="true"
@@ -303,6 +351,7 @@ function CarruselInstitucional({
           </p>
         ) : null}
       </div>
+      <Ondas className="text-white" animada />
     </section>
   );
 }

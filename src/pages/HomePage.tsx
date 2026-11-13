@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import { urlPublica } from '../api/endpoints';
 import { mapNovedadesApiANoticias } from '../api/mappers/novedad.mapper';
 import AccesosDestacados from '../components/ui/AccesosDestacados';
 import AccesosRapidos from '../components/ui/AccesosRapidos';
@@ -11,22 +12,36 @@ import type { SlideCarrusel } from '../components/ui/CarruselInstitucional';
 import CarruselInstitucional from '../components/ui/CarruselInstitucional';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
 import ModuloNoDisponible from '../components/ui/ModuloNoDisponible';
+import Revelar from '../components/ui/Revelar';
 import { ENLACES } from '../constants/enlaces';
-import { mockAccesosDestacados, mockAccesosRapidos, mockFaqs } from '../constants/mock-data';
+import { mockAccesosDestacados, mockAccesosRapidos } from '../constants/mock-data';
 import { useCarreras } from '../hooks/useCarreras';
-import { useSliderInstitucional } from '../hooks/useContenidoPublico';
+import { useFaqs, useSliderInstitucional } from '../hooks/useContenidoPublico';
 import { useNovedades } from '../hooks/useNovedades';
+import type { FaqItem } from '../types/domain/sitio.types';
 
-// FAQ destacadas de la Home: el diseño muestra 4 destacadas + "Ver todas".
-const FAQ_DESTACADAS = mockFaqs.slice(0, 4);
+/** Rotación de las fotos institucionales: pausable, se detiene con foco/hover. */
+const AUTO_AVANCE_FOTOS_MS = 7000;
+
+/** El diseño muestra 4 FAQ destacadas: dos de ingreso y dos de cursada/trámites. */
+function faqsDestacadas(faqs: FaqItem[]): FaqItem[] {
+  const ingreso = faqs.filter((faq) => faq.categoria === 'ingresantes').slice(0, 2);
+  const cursada = faqs.filter((faq) => faq.categoria === 'estudiantes').slice(0, 2);
+  const elegidas = [...ingreso, ...cursada];
+  return elegidas.length >= 4 ? elegidas : faqs.slice(0, 4);
+}
 
 function HomePage() {
   const slider = useSliderInstitucional();
+  const faqs = useFaqs();
   const slidesInstitucionales = (slider.data ?? []).map((item) => ({
     id: `slider-${item.id}`,
     titulo: item.titulo ?? '',
     resumen: item.subtitulo ?? '',
-    imagen: { src: item.imagen_url, alt: item.titulo ?? 'Actividad del instituto' },
+    imagen: {
+      src: urlPublica(item.imagen_url),
+      alt: item.imagen_alt ?? item.titulo ?? 'Actividad del instituto',
+    },
   }));
   // Carreras y novedades vienen del backend; el resto de la Home sigue en mocks. Las dos
   // consultas comparten cache con `/carreras` y `/noticias`, así que navegar a esas rutas
@@ -84,6 +99,7 @@ function HomePage() {
         subtitulo="Formación técnica superior, pública y de calidad."
         slides={slidesInstitucionales.length ? slidesInstitucionales : slidesNovedades}
         etiquetaContenido={slidesInstitucionales.length ? 'Actividad institucional' : 'Novedad'}
+        autoAvanceMs={slidesInstitucionales.length > 1 ? AUTO_AVANCE_FOTOS_MS : undefined}
         cargando={cargandoNovedades}
         mensajeVacio={
           novedadesDisponibles
@@ -95,7 +111,7 @@ function HomePage() {
       {ENLACES.moodle !== '' && (
         <section
           aria-label="Acceso al campus virtual"
-          className="border-b border-borde-suave bg-acento-100"
+          className="border-b border-borde-suave bg-gradient-to-r from-acento-50 via-white to-celeste-300/20"
         >
           <div className="mx-auto flex max-w-contenido flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row">
             <p className="text-center text-texto sm:text-left">
@@ -116,9 +132,9 @@ function HomePage() {
         <h2 id="titulo-destacados" className="text-2xl font-bold text-texto">
           Accesos destacados
         </h2>
-        <div className="mt-6">
+        <Revelar className="mt-6">
           <AccesosDestacados items={mockAccesosDestacados} />
-        </div>
+        </Revelar>
       </section>
 
       <section aria-labelledby="titulo-novedades" className="mx-auto max-w-contenido px-4 py-16">
@@ -186,7 +202,7 @@ function HomePage() {
           </div>
           {/*
             Anotación del diseño (comentario UX/UI, no es copy visible):
-            "Todas en turno exclusivamente nocturno. Modalidad y horarios por carrera: PENDIENTE."
+            Turno, horario y modalidad salen de cada carrera (panel de administración).
           */}
           {cargandoCarreras ? (
             <AvisoCarga que="las carreras" variante="grilla" />
@@ -198,10 +214,10 @@ function HomePage() {
             />
           ) : carreras.length > 0 ? (
             <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {carreras.map((carrera) => (
-                <li key={carrera.id}>
+              {carreras.map((carrera, posicion) => (
+                <Revelar as="li" key={carrera.id} retraso={Math.min(posicion, 5) * 70}>
                   <CardCarrera carrera={carrera} />
-                </li>
+                </Revelar>
               ))}
             </ul>
           ) : (
@@ -214,9 +230,9 @@ function HomePage() {
         <h2 id="titulo-accesos" className="text-2xl font-bold text-texto">
           Accesos rápidos
         </h2>
-        <div className="mt-6">
+        <Revelar className="mt-6">
           <AccesosRapidos items={mockAccesosRapidos} />
-        </div>
+        </Revelar>
       </section>
 
       <section aria-labelledby="titulo-faq" className="mx-auto max-w-3xl px-4 pb-16">
@@ -225,7 +241,17 @@ function HomePage() {
         </h2>
         <p className="mt-2 text-texto-suave">Respuestas sobre ingreso, cursada y trámites.</p>
         <div className="mt-6">
-          <FaqAcordeon items={FAQ_DESTACADAS} />
+          {faqs.cargando ? (
+            <AvisoCarga que="las preguntas frecuentes" />
+          ) : faqs.error !== null ? (
+            <AvisoError
+              que="las preguntas frecuentes"
+              mensaje={faqs.error}
+              alReintentar={faqs.recargar}
+            />
+          ) : (
+            <FaqAcordeon items={faqsDestacadas(faqs.faqs)} />
+          )}
         </div>
         <div className="mt-8">
           <Link

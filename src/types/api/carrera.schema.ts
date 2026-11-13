@@ -16,6 +16,8 @@ export const zCarreraPlanSummaryApi = z.object({
   codigo: z.string().nullable(),
   resolucion: z.string().nullable(),
   duracion_anios: z.number().int().nonnegative().nullable(),
+  // Texto libre ("5 cuatrimestres"). Opcional para tolerar un backend sin la migración 0001.
+  duracion: z.string().nullable().optional(),
   // `format: date`: se valida como string para no reinterpretar la fecha con zona horaria.
   vigente_desde: z.string().nullable(),
   vigente_hasta: z.string().nullable(),
@@ -30,6 +32,10 @@ export const zCarreraApi = z.object({
   nombre: z.string().min(1),
   descripcion: z.string().nullable(),
   titulo_otorgado: z.string().nullable(),
+  // Datos de cursada administrables (migración 0001). `null` = a confirmar.
+  turno: z.string().nullable().optional(),
+  horario: z.string().nullable().optional(),
+  modalidad: z.string().nullable().optional(),
   activa: z.boolean(),
   created_at: z.string(),
   updated_at: z.string(),

@@ -1,20 +1,39 @@
 import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import AvisoCarga from '../components/ui/AvisoCarga';
-import AvisoError from '../components/ui/AvisoError';
 import Button from '../components/ui/Button';
+import ListaDocumentos from '../components/ui/ListaDocumentos';
 import { ENLACES } from '../constants/enlaces';
-import { useCarreras } from '../hooks/useCarreras';
+import { useDocumentos } from '../hooks/useContenidoPublico';
+import type { DocumentoApi } from '../types/api/contenido.schema';
 
 /**
- * Repositorio de normativas y documentación del export `06 · Docentes`. Los tres archivos del
- * diseño ("Archivo oficial PENDIENTE · PDF") todavía no existen: se muestran como mensaje de
- * proceso con la descarga deshabilitada (patrón de T4).
+ * Contenido pedido por el instituto para Docentes (devolución de Edith, 13/11/2026). Cada
+ * ítem muestra los documentos o enlaces que el panel cargue en la sección "docentes" con
+ * esas palabras en el título; sin carga, queda "próximamente" (no se reemplaza por una
+ * página genérica).
  */
-const DOCUMENTOS_DOCENTES = [
-  { titulo: 'Normativa docente' },
-  { titulo: 'Instructivo para docentes' },
-  { titulo: 'Documentación académica' },
+const TRAMITES_DOCENTES = [
+  {
+    id: 'cronograma',
+    titulo: 'Cronograma de presencialidad y virtualidad',
+    claves: ['cronograma'],
+  },
+  {
+    id: 'ddjj',
+    titulo: 'Declaración jurada (DDJJ)',
+    claves: ['ddjj', 'declaración jurada', 'declaracion jurada'],
+  },
+  {
+    id: 'licencias',
+    titulo: 'Licencias médicas',
+    claves: ['licencia', 'apto médico', 'apto medico'],
+  },
+  { id: 'cargos', titulo: 'Oferta de cargos de IFTS', claves: ['oferta de cargos', 'cargos'] },
 ];
+
+function coincide(documento: DocumentoApi, claves: string[]): boolean {
+  const titulo = documento.titulo.toLowerCase();
+  return claves.some((clave) => titulo.includes(clave));
+}
 
 /**
  * Accesos de interés del export. Moodle y SIU son servicios externos (RF-12/RF-17) cuyas URL
@@ -42,7 +61,15 @@ const ACCESOS_DOCENTES = [
 ];
 
 function DocentesPage() {
-  const { carreras, cargando, error, recargar } = useCarreras();
+  const documentos = useDocumentos({ seccion: 'docentes' });
+  const todos = documentos.data ?? [];
+  const usados = new Set<number>();
+  const porTramite = TRAMITES_DOCENTES.map((tramite) => {
+    const propios = todos.filter((documento) => coincide(documento, tramite.claves));
+    for (const documento of propios) usados.add(documento.id);
+    return { ...tramite, documentos: propios };
+  });
+  const otros = todos.filter((documento) => !usados.has(documento.id));
 
   const urlPorAcceso: Record<string, string> = {
     moodle: ENLACES.moodle,
@@ -57,7 +84,7 @@ function DocentesPage() {
         eyebrow="Docentes"
         seccion="verde"
         titulo="Docentes"
-        descripcion="Información y accesos de interés para el plantel docente. Las autoridades se publican en Institucional."
+        descripcion="Trámites, documentación y accesos de interés para el plantel docente. El cuerpo docente se publica en cada carrera."
       />
 
       <div className="mx-auto max-w-contenido space-y-14 px-4 py-12">
@@ -95,41 +122,28 @@ function DocentesPage() {
           </p>
         </section>
 
-        <section aria-labelledby="titulo-cuerpo-docente">
-          <h2 id="titulo-cuerpo-docente" className="text-2xl font-bold text-texto">
-            Cuerpo docente por carrera
+        <section aria-labelledby="titulo-tramites-docentes">
+          <h2 id="titulo-tramites-docentes" className="text-2xl font-bold text-texto">
+            Trámites y documentación docente
           </h2>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible): "Organizado por carrera
-            (RF-16). Nómina oficial PENDIENTE." La nómina no existe todavía; se listan las carreras
-            reales del backend con su nómina como mensaje de proceso (no se inventan nombres ni
-            docentes).
-          */}
-          <p className="mt-2 text-texto-suave">Organizado por carrera.</p>
-
-          {cargando ? (
-            <AvisoCarga que="el cuerpo docente" variante="docentes" />
-          ) : error !== null ? (
-            <AvisoError que="el cuerpo docente" mensaje={error} alReintentar={recargar} />
-          ) : carreras.length > 0 ? (
-            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {carreras.map((carrera) => (
-                <li
-                  key={carrera.id}
-                  className="rounded-xl border border-borde-suave bg-white p-5 shadow-suave"
-                >
-                  <h3 className="text-base font-semibold text-texto">{carrera.nombre}</h3>
-                  <p className="mt-2 text-sm text-texto-suave">
-                    La nómina del cuerpo docente se publica cuando el instituto la confirme.
-                  </p>
-                </li>
-              ))}
-            </ul>
-          ) : (
-            <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
-              No hay carreras publicadas por el momento.
-            </p>
-          )}
+          {/* El cuerpo docente se quitó de esta sección: queda solo en cada carrera. */}
+          <ul className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2">
+            {porTramite.map((tramite) => (
+              <li
+                key={tramite.id}
+                className="rounded-xl border border-borde-suave bg-white p-5 shadow-suave"
+              >
+                <h3 className="text-base font-semibold text-texto">{tramite.titulo}</h3>
+                <ListaDocumentos
+                  documentos={tramite.documentos}
+                  cargando={documentos.isPending}
+                  error={documentos.isError}
+                  etiqueta={tramite.titulo}
+                  mensajeVacio="Instructivo o enlace oficial: próximamente."
+                />
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section aria-labelledby="titulo-repositorio">
@@ -140,24 +154,13 @@ function DocentesPage() {
             Anotación del diseño (comentario UX/UI, no es copy visible): "Archivo oficial
             PENDIENTE · PDF" + botón "Descargar". Los archivos todavía no existen.
           */}
-          <ul className="mt-6 space-y-3">
-            {DOCUMENTOS_DOCENTES.map((documento) => (
-              <li
-                key={documento.titulo}
-                className="flex flex-col gap-3 rounded-xl border border-borde-suave bg-white p-5 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div>
-                  <p className="font-medium text-texto">{documento.titulo}</p>
-                  <p className="mt-1 text-sm text-texto-suave">
-                    El archivo oficial se publica cuando esté disponible.
-                  </p>
-                </div>
-                <Button variante="secundario" disabled>
-                  Descargar
-                </Button>
-              </li>
-            ))}
-          </ul>
+          <ListaDocumentos
+            documentos={otros}
+            cargando={documentos.isPending}
+            error={documentos.isError}
+            etiqueta="Repositorio docente"
+            mensajeVacio="La normativa y la documentación docente se publican cuando el instituto las cargue."
+          />
         </section>
 
         <section aria-labelledby="titulo-accesos">

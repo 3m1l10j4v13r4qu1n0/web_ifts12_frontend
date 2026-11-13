@@ -1,90 +1,69 @@
-import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { screen } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { listarDocumentos } from '../api/services/contenido.service';
 import TutoriasPage from '../pages/TutoriasPage';
 import { renderConRouter } from '../test-utils';
 
-function renderizarPagina() {
+vi.mock('../api/services/contenido.service');
+
+function renderizar() {
   return renderConRouter(<TutoriasPage />, { ruta: '/tutorias' });
 }
 
 describe('TutoriasPage', () => {
-  it('muestra breadcrumb, título y bajada del diseño', () => {
-    renderizarPagina();
-
-    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
-    expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
-    expect(within(nav).getByText('Tutorías')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 1, name: 'Tutorías' })).toBeInTheDocument();
-    expect(screen.getByText(/Espacio de acompañamiento al estudiante/)).toBeInTheDocument();
+  beforeEach(() => {
+    vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra la presentación y la foto como mensajes de proceso', () => {
-    renderizarPagina();
-
+  it('muestra los tres párrafos institucionales y la imagen', () => {
+    renderizar();
+    expect(screen.getByRole('heading', { level: 1, name: 'Tutorías' })).toBeInTheDocument();
     expect(
-      screen.getByText(
-        'El equipo de tutorías publica el texto de presentación del espacio cuando esté disponible.',
+      screen.getByText(/tiene como propósito acompañar a las y los estudiantes/),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/favorecer la permanencia y el egreso/)).toBeInTheDocument();
+    expect(screen.getByText(/comunidad institucional más cercana e inclusiva/)).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: /tutora y un estudiante/ })).toBeInTheDocument();
+  });
+
+  it('ofrece solo el correo de la tutora con el asunto indicado', () => {
+    renderizar();
+    const enlace = screen.getByRole('link', { name: 'Escribir a Tutorías' });
+    expect(enlace).toHaveAttribute(
+      'href',
+      `mailto:clara.moroni@bue.edu.ar?subject=${encodeURIComponent('Sitio Web - Tutorías - Tu Nombre y Apellido')}`,
+    );
+    expect(screen.getByText(/“Sitio Web - Tutorías - Tu Nombre y Apellido”/)).toBeInTheDocument();
+    expect(screen.getByText(/año y la carrera/)).toBeInTheDocument();
+  });
+
+  it('no publica días ni horarios ni formulario de consulta', () => {
+    renderizar();
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(screen.queryByText(/horario/i)).toBeNull();
+    expect(screen.queryByRole('textbox')).toBeNull();
+  });
+
+  it('copia el correo al portapapeles', async () => {
+    const usuario = userEvent.setup();
+    const escribir = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, 'clipboard', {
+      value: { writeText: escribir },
+      configurable: true,
+    });
+    renderizar();
+    await usuario.click(screen.getByRole('button', { name: 'Copiar correo' }));
+    expect(escribir).toHaveBeenCalledWith('clara.moroni@bue.edu.ar');
+    expect(await screen.findByText('Correo copiado')).toBeInTheDocument();
+  });
+
+  it('muestra el material de apoyo vacío sin contenido falso', async () => {
+    renderizar();
+    expect(
+      await screen.findByText(
+        'El material de apoyo se publica cuando el instituto lo cargue desde el panel.',
       ),
     ).toBeInTheDocument();
-    expect(
-      screen.getByText('La foto del espacio de tutorías se publica cuando esté disponible.'),
-    ).toBeInTheDocument();
-  });
-
-  it('muestra la tabla de atención con las filas PENDIENTE del diseño', () => {
-    renderizarPagina();
-
-    const tabla = screen.getByRole('table', { name: 'Turnos de atención de tutorías' });
-    const encabezados = within(tabla).getAllByRole('columnheader');
-    expect(encabezados.map((th) => th.textContent)).toEqual(['Día', 'Horario', 'Modalidad']);
-
-    const filas = within(tabla).getAllByRole('row').slice(1);
-    expect(filas).toHaveLength(2);
-    for (const fila of filas) {
-      expect(within(fila).getAllByText('PENDIENTE')).toHaveLength(3);
-    }
-  });
-
-  it('muestra las tres tarjetas de contacto y enlaza a Contacto', () => {
-    renderizarPagina();
-
-    expect(
-      screen.getByRole('heading', { level: 3, name: 'Correo de tutorías' }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByText('El correo oficial del equipo se publica cuando esté disponible.'),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 3, name: 'Dónde' })).toBeInTheDocument();
-    expect(
-      screen.getByText(/Misiones 26, C1083 ABB, CABA · Atención exclusivamente nocturna/),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole('heading', { level: 3, name: '¿Tenés una consulta?' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ir a Contacto' })).toHaveAttribute(
-      'href',
-      '/contacto',
-    );
-  });
-
-  it('muestra los datos del instituto con el correo como mensaje de proceso', () => {
-    renderizarPagina();
-
-    expect(screen.getByRole('heading', { level: 3, name: 'IFTS N.º 12' })).toBeInTheDocument();
-    expect(screen.getByText('Horario de atención: exclusivamente nocturno.')).toBeInTheDocument();
-    expect(
-      screen.getByText('Correo institucional: se publica cuando esté disponible.'),
-    ).toBeInTheDocument();
-  });
-
-  it('muestra el formulario de consulta directa', () => {
-    renderizarPagina();
-
-    const formulario = screen.getByRole('region', { name: 'Consulta directa' });
-    expect(within(formulario).getByLabelText('Nombre y apellido')).toBeInTheDocument();
-    expect(within(formulario).getByLabelText('Correo electrónico')).toBeInTheDocument();
-    expect(within(formulario).getByLabelText('Consulta')).toBeInTheDocument();
-    expect(within(formulario).getByRole('button', { name: 'Enviar consulta' })).toBeInTheDocument();
-    expect(within(formulario).getByRole('button', { name: 'Limpiar' })).toBeInTheDocument();
   });
 });

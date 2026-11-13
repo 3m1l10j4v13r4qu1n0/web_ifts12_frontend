@@ -1,11 +1,13 @@
 import { useMemo, useState } from 'react';
 import EncabezadoPagina from '../components/layout/EncabezadoPagina';
+import AvisoCarga from '../components/ui/AvisoCarga';
+import AvisoError from '../components/ui/AvisoError';
 import Button from '../components/ui/Button';
 import Estado from '../components/ui/Estado';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
 import { FormField, Input } from '../components/ui/FormField';
 import Tabs from '../components/ui/Tabs';
-import { mockFaqs } from '../constants/mock-data';
+import { useFaqs } from '../hooks/useContenidoPublico';
 
 /**
  * Segmentos del export `10 · Preguntas frecuentes (segmentada)`. El diseño muestra tres
@@ -28,10 +30,12 @@ function normalizar(texto: string) {
 function FaqPage() {
   const [segmento, setSegmento] = useState<string>('ingresantes');
   const [consulta, setConsulta] = useState('');
+  // Respuestas desde la API (`GET /faqs`), cargadas y ordenadas desde el panel.
+  const { faqs, cargando, error, recargar } = useFaqs();
 
   const faqsDelSegmento = useMemo(
-    () => mockFaqs.filter((faq) => faq.categoria === segmento),
-    [segmento],
+    () => faqs.filter((faq) => faq.categoria === segmento),
+    [faqs, segmento],
   );
 
   // Buscador interno: filtra dentro del segmento activo por pregunta o respuesta.
@@ -81,7 +85,11 @@ function FaqPage() {
         </div>
 
         <div className="mt-6">
-          {faqsFiltradas.length > 0 ? (
+          {cargando ? (
+            <AvisoCarga que="las preguntas frecuentes" />
+          ) : error !== null ? (
+            <AvisoError que="las preguntas frecuentes" mensaje={error} alReintentar={recargar} />
+          ) : faqsFiltradas.length > 0 ? (
             <FaqAcordeon items={faqsFiltradas} mostrarCategoria={false} />
           ) : (
             <Estado

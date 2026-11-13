@@ -171,8 +171,8 @@ export const mockAccesosDestacados: AccesoRapido[] = [
   },
   {
     id: 'inscripcion',
-    titulo: 'Inscripción oficial',
-    descripcion: 'Inscripción a carreras a través del GCBA.',
+    titulo: 'Preinscripción',
+    descripcion: 'Inscripción a las tecnicaturas a través del GCBA.',
     href: ENLACES.inscripcion,
   },
   {
@@ -202,8 +202,8 @@ export const mockAccesosRapidos: AccesoRapido[] = [
   },
   {
     id: 'inscripcion',
-    titulo: 'Inscripción GCBA',
-    descripcion: 'Externo · URL PENDIENTE',
+    titulo: 'Preinscripción GCBA',
+    descripcion: 'Agencia de Aprendizaje a lo Largo de la Vida',
     href: ENLACES.inscripcion,
   },
   {
@@ -215,13 +215,13 @@ export const mockAccesosRapidos: AccesoRapido[] = [
   {
     id: 'constancias',
     titulo: 'Constancias',
-    descripcion: 'Estudiantes › Constancias',
-    href: ENLACES.constancias,
+    descripcion: 'Estudiantes › Preguntas frecuentes',
+    href: '/estudiantes#preguntas-estudiantes',
   },
   {
     id: 'mesas-examen',
     titulo: 'Mesas de examen',
-    descripcion: 'Estudiantes › Mesas',
+    descripcion: 'Destacadas en el calendario académico',
     href: ENLACES.mesasExamen,
   },
   {
