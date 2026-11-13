@@ -1,3 +1,7 @@
+# Archivos binarios: evitar que git los trate como texto en diffs y parches
 *.pdf binary
 *.jpg binary
 *.jpeg binary
+*.png binary
+*.webp binary
+*.sqlite binary
