@@ -58,7 +58,9 @@ function EstudiantesPage() {
         lateral={{
           eyebrow: 'Calendario académico',
           titulo: ciclo ? `Ciclo lectivo ${ciclo}` : 'Ciclo lectivo',
-          texto: 'Fechas oficiales del ciclo. Las mesas de examen están resaltadas.',
+          texto: eventos.length
+            ? 'Fechas del calendario académico cargadas por el instituto. Las mesas de examen están resaltadas.'
+            : 'Fechas del ciclo lectivo pendientes de confirmación por el instituto.',
           color: '#1e8a7e',
         }}
       >
