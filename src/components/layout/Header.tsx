@@ -95,7 +95,13 @@ function Header() {
             <a className="k" href={ENLACES.siu} target="_blank" rel="noopener noreferrer">
               SIU Guaraní
             </a>
-            <Link to="/ingresantes">Preinscripción GCBA</Link>
+            {ENLACES.inscripcion ? (
+              <a className="k" href={ENLACES.inscripcion} target="_blank" rel="noopener noreferrer">
+                Preinscripción GCBA
+              </a>
+            ) : (
+              <Link to="/ingresantes">Preinscripción GCBA</Link>
+            )}
             <Link to="/faq">Preguntas frecuentes</Link>
           </nav>
         </div>

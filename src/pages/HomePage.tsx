@@ -68,7 +68,7 @@ const ACCESOS: DatosAcceso[] = [
   {
     titulo: 'Preinscripción GCBA',
     detalle: ENLACES.inscripcion ? 'Portal oficial de la Ciudad' : 'Enlace oficial a confirmar',
-    href: '/ingresantes',
+    href: ENLACES.inscripcion || '/ingresantes',
     icono: 'clip',
     color: '#1e8a7e',
   },

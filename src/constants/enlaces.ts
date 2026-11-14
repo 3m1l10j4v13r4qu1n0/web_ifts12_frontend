@@ -6,7 +6,10 @@ export const ENLACES = {
   moodle: import.meta.env.VITE_MOODLE_URL ?? 'https://ifts12online.com.ar/login/index.php',
   siu: import.meta.env.VITE_SIU_URL ?? 'https://guarani-autogestionagencia.bue.edu.ar/',
   /** Preinscripción de la Agencia de Aprendizaje a lo Largo de la Vida (pendiente). */
-  inscripcion: import.meta.env.VITE_PREINSCRIPCION_URL ?? '',
+  // Confirmado por el profesor (14/11/2026): portal de preinscripción de la Agencia.
+  inscripcion:
+    import.meta.env.VITE_PREINSCRIPCION_URL ??
+    'https://guarani-autogestionagencia.bue.edu.ar/preinscripcion/',
   /** Instructivo paso a paso de la preinscripción (pendiente). */
   instructivoInscripcion: import.meta.env.VITE_INSTRUCTIVO_INSCRIPCION_URL ?? '',
   constancias: '',

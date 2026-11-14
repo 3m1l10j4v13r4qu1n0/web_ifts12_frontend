@@ -12,13 +12,18 @@ describe('IngresantesPage', () => {
     vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra requisitos y la preinscripción con estado honesto si no hay enlace oficial', () => {
+  it('muestra requisitos y el enlace oficial de preinscripción confirmado', () => {
     renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
     expect(screen.getByRole('heading', { level: 1, name: 'Ingresantes' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Título secundario' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Documento de identidad' })).toBeInTheDocument();
-    expect(screen.getByText('Enlace oficial a confirmar por el instituto')).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Link de preinscripción/ })).toBeNull();
+    const enlace = screen.getByRole('link', { name: /Link de preinscripción/ });
+    expect(enlace).toHaveAttribute(
+      'href',
+      'https://guarani-autogestionagencia.bue.edu.ar/preinscripcion/',
+    );
+    expect(enlace).toHaveAttribute('target', '_blank');
+    expect(screen.queryByText('Enlace oficial a confirmar por el instituto')).toBeNull();
   });
 
   it('lista las preguntas de ingreso de la API', async () => {
