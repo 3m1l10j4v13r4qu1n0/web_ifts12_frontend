@@ -1,139 +1,86 @@
 import { Link } from 'react-router-dom';
-import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import AvisoCarga from '../components/ui/AvisoCarga';
-import AvisoError from '../components/ui/AvisoError';
-import CardCarrera from '../components/ui/CardCarrera';
+import Icono from '../components/diseno/Icono';
+import {
+  Cargando,
+  EncabezadoDiseno,
+  ErrorCarga,
+  type Estilo,
+  Pendiente,
+  TituloSeccion,
+  Vacio,
+} from '../components/diseno/Kit';
+import { TarjetaCarrera } from '../components/diseno/Tarjetas';
+import { identidadCarrera } from '../constants/identidadCarreras';
 import { useCarreras } from '../hooks/useCarreras';
 
+/** Listado de carreras (diseño aprobado): tarjetas + resumen de turno, modalidad y horario. */
 function CarrerasPage() {
   const { carreras, total, cargando, error, recargar } = useCarreras();
-
-  // Bajada del diseño (`02 · Carreras`). El número de carreras sale del backend, no se
-  // fija en el copy: el export muestra 5, pero la cantidad real la manda la API.
-  const descripcion =
-    !cargando && error === null && total > 0
-      ? `Oferta académica del IFTS N.º 12: ${total} ${
-          total === 1 ? 'carrera' : 'carreras'
-        }. Ingresá a cada carrera para ver turno, modalidad, plan de estudios, materias, resoluciones y cuerpo docente.`
-      : undefined;
-
   return (
-    <main className="min-h-screen">
-      <EncabezadoPagina
-        breadcrumb={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Carreras' }]}
-        eyebrow="Carreras"
-        seccion="cian"
+    <main>
+      <EncabezadoDiseno
+        migas={[{ etiqueta: 'Carreras' }]}
+        eyebrow="Oferta académica"
         titulo="Carreras"
-        descripcion={descripcion}
+        color="#1d7aa3"
+        bajada={`Oferta académica del IFTS N.º 12${total ? `: ${total} tecnicaturas superiores` : ''}. Ingresá a cada carrera para ver turno, modalidad, plan de estudios, materias, resoluciones y cuerpo docente.`}
       />
-
-      <section aria-labelledby="titulo-carreras" className="mx-auto max-w-contenido px-4 py-14">
-        <h2 id="titulo-carreras" className="text-2xl font-bold text-texto">
-          Nuestras carreras
-        </h2>
-        {/*
-          Anotación del diseño (comentario UX/UI, no es copy visible):
-          "Listado completo con turno y modalidad (RF-01). Nombres según fichas oficiales."
-        */}
-
-        {cargando ? (
-          <AvisoCarga que="las carreras" variante="grilla" />
-        ) : error !== null ? (
-          <AvisoError que="las carreras" mensaje={error} alReintentar={recargar} />
-        ) : carreras.length === 0 ? (
-          <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
-            No hay carreras publicadas por el momento.
-          </p>
-        ) : (
-          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-            {carreras.map((carrera) => (
-              <li key={carrera.id}>
-                <Link
-                  to={`/carreras/${carrera.id}`}
-                  className="block h-full rounded-xl transition-transform hover:-translate-y-0.5"
-                >
-                  <CardCarrera carrera={carrera} />
-                </Link>
-              </li>
-            ))}
-          </ul>
-        )}
-      </section>
-
-      {/*
-        Resumen por carrera (diseño Desktop 1440). Turno, modalidad y horario se administran
-        por carrera desde el panel; si un dato falta, se muestra "A confirmar" sin inventarlo.
-      */}
-      <section aria-labelledby="titulo-turnos" className="border-y border-borde-suave bg-fondo">
-        <div className="mx-auto max-w-contenido px-4 py-14">
-          <h2 id="titulo-turnos" className="text-2xl font-bold text-texto">
-            Turno, modalidad y horarios (resumen)
-          </h2>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "Estructura informativa por carrera (RF-04). Sin datos inventados: horarios y
-            modalidad quedan PENDIENTES hasta confirmación institucional."
-          */}
-
+      <section className="sec" style={{ paddingTop: 30 }}>
+        <div className="wrap">
           {cargando ? (
-            <AvisoCarga que="el resumen de carreras" variante="tabla" />
-          ) : error !== null ? (
-            <AvisoError que="el resumen de carreras" mensaje={error} alReintentar={recargar} />
+            <Cargando que="las carreras" />
+          ) : error ? (
+            <ErrorCarga que="las carreras" alReintentar={recargar} />
           ) : carreras.length === 0 ? (
-            <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
-              No hay carreras publicadas por el momento.
-            </p>
+            <Vacio icono="cap" titulo="Aún no hay carreras publicadas." />
           ) : (
-            <div className="mt-6 overflow-x-auto rounded-lg border border-borde-suave bg-white">
-              <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-                <caption className="sr-only">Turno, modalidad y horarios por carrera</caption>
-                <thead className="bg-fondo">
-                  <tr>
-                    <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                      Carrera
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                      Turno
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                      Modalidad
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                      Horarios
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                      Ficha
-                    </th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {carreras.map((carrera) => (
-                    <tr key={carrera.id} className="border-t border-borde-suave">
-                      <th scope="row" className="px-4 py-3 align-top font-medium text-texto">
-                        {carrera.nombre}
-                      </th>
-                      <td className="px-4 py-3 align-top text-texto-suave">
-                        {carrera.turno ?? 'A confirmar'}
-                      </td>
-                      <td className="px-4 py-3 align-top text-texto-suave">
-                        {carrera.modalidad ?? 'A confirmar'}
-                      </td>
-                      <td className="px-4 py-3 align-top text-texto-suave">
-                        {carrera.horario ?? 'A confirmar'}
-                      </td>
-                      <td className="px-4 py-3 align-top">
-                        <Link
-                          to={`/carreras/${carrera.id}`}
-                          className="font-medium text-acento-700 hover:underline"
-                        >
-                          Ver ficha
-                        </Link>
-                      </td>
+            <>
+              <div className="cgrid">
+                {carreras.map((carrera, i) => (
+                  <TarjetaCarrera key={carrera.id} carrera={carrera} indice={i} />
+                ))}
+              </div>
+              <div style={{ margin: '70px 0 24px' }}>
+                <TituloSeccion eyebrow="Resumen" texto="Turno, modalidad" enfasis="y horarios" />
+              </div>
+              <div className="rtable" data-r="">
+                <table>
+                  <caption className="sr">Turno, modalidad y horario por carrera</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col">Carrera</th>
+                      <th scope="col">Turno</th>
+                      <th scope="col">Modalidad</th>
+                      <th scope="col">Horario</th>
+                      <th scope="col">Ficha</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+                  <tbody>
+                    {carreras.map((carrera) => {
+                      const id = identidadCarrera(carrera.id, carrera.nombre);
+                      return (
+                        <tr key={carrera.id}>
+                          <th scope="row">{carrera.nombre}</th>
+                          <td>{carrera.turno ?? <Pendiente />}</td>
+                          <td>{carrera.modalidad ?? <Pendiente />}</td>
+                          <td>{carrera.horario ?? <Pendiente />}</td>
+                          <td>
+                            <Link
+                              className="lnk"
+                              style={{ '--c': id.color } as Estilo}
+                              to={`/carreras/${carrera.id}`}
+                            >
+                              Ver ficha <Icono nombre="arrow" tamano={14} grosor={2.2} />
+                              <span className="sr"> de {carrera.nombre}</span>
+                            </Link>
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
       </section>

@@ -6,61 +6,57 @@ import { renderConRouter } from '../test-utils';
 
 vi.mock('../api/services/contenido.service');
 
-const renderizar = () => renderConRouter(<DocentesPage />, { ruta: '/docentes' });
-
 describe('DocentesPage', () => {
   beforeEach(() => {
     vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('ya no lista el cuerpo docente (queda en cada carrera)', () => {
-    renderizar();
-    expect(screen.getByRole('heading', { level: 1, name: 'Docentes' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Cuerpo docente por carrera' })).toBeNull();
-  });
-
-  it('muestra los cuatro trámites pedidos por el instituto con estado honesto', async () => {
-    renderizar();
-    for (const titulo of [
-      'Cronograma de presencialidad y virtualidad',
+  it('muestra los cuatro trámites con estado honesto y los accesos externos', () => {
+    renderConRouter(<DocentesPage />, { ruta: '/docentes' });
+    for (const t of [
+      'Cronograma presencialidad / virtualidad',
       'Declaración jurada (DDJJ)',
       'Licencias médicas',
       'Oferta de cargos de IFTS',
     ]) {
-      expect(screen.getByRole('heading', { name: titulo })).toBeInTheDocument();
+      expect(screen.getByRole('heading', { name: t })).toBeInTheDocument();
     }
-    expect(await screen.findAllByText('Instructivo o enlace oficial: próximamente.')).toHaveLength(
-      4,
+    expect(screen.getAllByText('A confirmar')).toHaveLength(4);
+    expect(screen.getByRole('link', { name: /Campus virtual/ })).toHaveAttribute(
+      'target',
+      '_blank',
     );
+    expect(screen.getByRole('link', { name: /SIU Guaraní/ })).toHaveAttribute('target', '_blank');
   });
 
-  it('ubica cada documento cargado en su trámite', async () => {
+  it('lista los documentos para docentes de la API', async () => {
     vi.mocked(listarDocumentos).mockResolvedValue([
       {
-        id: 4,
-        titulo: 'Instructivo DDJJ docente',
+        id: 7,
+        titulo: 'Instructivo DDJJ',
         descripcion: null,
         seccion: 'docentes',
-        tipo: 'enlace',
+        tipo: 'instructivo',
         carrera_id: null,
         plan_estudio_id: null,
         url: 'https://example.invalid/ddjj',
         archivo: null,
-        fecha_actualizacion: '2026-11-10',
+        fecha_actualizacion: null,
         orden: 1,
       },
     ]);
-    renderizar();
-    expect(await screen.findByText('Instructivo DDJJ docente')).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Abrir enlace/ })).toHaveAttribute(
+    renderConRouter(<DocentesPage />, { ruta: '/docentes' });
+    expect(await screen.findByRole('link', { name: /Instructivo DDJJ/ })).toHaveAttribute(
       'href',
       'https://example.invalid/ddjj',
     );
-    expect(screen.getAllByText('Instructivo o enlace oficial: próximamente.')).toHaveLength(3);
+    expect(listarDocumentos).toHaveBeenCalledWith({ seccion: 'docentes' });
   });
 
-  it('conserva los accesos de interés', () => {
-    renderizar();
-    expect(screen.getByRole('heading', { name: 'Accesos de interés' })).toBeInTheDocument();
+  it('sin documentos lo informa', async () => {
+    renderConRouter(<DocentesPage />, { ruta: '/docentes' });
+    expect(
+      await screen.findByText('Todavía no hay documentos para docentes publicados.'),
+    ).toBeInTheDocument();
   });
 });

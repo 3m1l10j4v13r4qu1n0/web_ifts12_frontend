@@ -1,113 +1,103 @@
 import { useMemo, useState } from 'react';
-import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import AvisoCarga from '../components/ui/AvisoCarga';
-import AvisoError from '../components/ui/AvisoError';
-import Button from '../components/ui/Button';
-import Estado from '../components/ui/Estado';
+import { Link } from 'react-router-dom';
+import { Cargando, EncabezadoDiseno, ErrorCarga, Flecha } from '../components/diseno/Kit';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
-import { FormField, Input } from '../components/ui/FormField';
-import Tabs from '../components/ui/Tabs';
 import { useFaqs } from '../hooks/useContenidoPublico';
+import type { FaqCategoria } from '../types/domain/sitio.types';
 
-/**
- * Segmentos del export `10 · Preguntas frecuentes (segmentada)`. El diseño muestra tres
- * pestañas (Ingresantes / Estudiantes / Docentes); las FAQ institucionales no tienen pestaña y
- * quedan accesibles solo desde el buscador global del header.
- */
-const SEGMENTOS = [
-  { id: 'ingresantes', etiqueta: 'Ingresantes' },
-  { id: 'estudiantes', etiqueta: 'Estudiantes' },
-  { id: 'docentes', etiqueta: 'Docentes' },
-] as const;
+const ETIQUETAS: Record<string, string> = {
+  ingresantes: 'Ingresantes',
+  estudiantes: 'Estudiantes',
+  docentes: 'Docentes',
+  institucional: 'Institucional',
+  contacto: 'Contacto',
+};
+const normalizar = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-function normalizar(texto: string) {
-  return texto
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[\u0300-\u036f]/g, '');
-}
-
+/** Todas las preguntas frecuentes (misma fuente que Inicio y las secciones): pestañas y búsqueda. */
 function FaqPage() {
-  const [segmento, setSegmento] = useState<string>('ingresantes');
-  const [consulta, setConsulta] = useState('');
-  // Respuestas desde la API (`GET /faqs`), cargadas y ordenadas desde el panel.
   const { faqs, cargando, error, recargar } = useFaqs();
-
-  const faqsDelSegmento = useMemo(
-    () => faqs.filter((faq) => faq.categoria === segmento),
-    [faqs, segmento],
+  const [categoria, setCategoria] = useState<FaqCategoria | ''>('');
+  const [consulta, setConsulta] = useState('');
+  const categorias = useMemo(() => [...new Set(faqs.map((f) => f.categoria))], [faqs]);
+  const termino = normalizar(consulta.trim());
+  const visibles = faqs.filter(
+    (f) =>
+      (!categoria || f.categoria === categoria) &&
+      (!termino || normalizar(`${f.pregunta} ${f.respuesta}`).includes(termino)),
   );
-
-  // Buscador interno: filtra dentro del segmento activo por pregunta o respuesta.
-  const faqsFiltradas = useMemo(() => {
-    const termino = normalizar(consulta.trim());
-    if (termino === '') return faqsDelSegmento;
-    return faqsDelSegmento.filter(
-      (faq) =>
-        normalizar(faq.pregunta).includes(termino) || normalizar(faq.respuesta).includes(termino),
-    );
-  }, [faqsDelSegmento, consulta]);
-
-  const hayBusqueda = consulta.trim() !== '';
-
   return (
-    <main className="min-h-screen">
-      {/*
-        Anotación del diseño (no renderizar): la bajada original es "Respuestas por perfil:
-        ingresantes, estudiantes y docentes (RF-06 · RF-14 · I3). Accesible desde Home, pie de
-        página y cada sección." Las refs y la nota de dónde se enlaza son de UX/UI.
-      */}
-      <EncabezadoPagina
-        breadcrumb={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Preguntas frecuentes' }]}
-        eyebrow="Preguntas frecuentes"
-        seccion="ambar"
+    <main>
+      <EncabezadoDiseno
+        migas={[{ etiqueta: 'Preguntas frecuentes' }]}
+        eyebrow="FAQ"
         titulo="Preguntas frecuentes"
-        descripcion="Respuestas por perfil: ingresantes, estudiantes y docentes."
+        color="#2f61d6"
+        bajada="Todas las respuestas sobre inscripción, cursada, trámites y contacto en un solo lugar."
       />
-
-      <section aria-labelledby="titulo-faq" className="mx-auto max-w-3xl px-4 py-12">
-        <h2 id="titulo-faq" className="sr-only">
-          Listado de preguntas frecuentes
-        </h2>
-
-        <Tabs tabs={SEGMENTOS} activa={segmento} onChange={setSegmento} />
-
-        <div className="mt-6">
-          <FormField etiqueta="Buscar en preguntas frecuentes" htmlFor="buscar-faq">
-            <Input
-              id="buscar-faq"
-              type="search"
-              placeholder="Escribí una palabra clave"
-              value={consulta}
-              onChange={(evento) => setConsulta(evento.target.value)}
-            />
-          </FormField>
-        </div>
-
-        <div className="mt-6">
+      <section className="bloque" style={{ border: 0 }} aria-label="Preguntas frecuentes">
+        <div className="wrap">
           {cargando ? (
-            <AvisoCarga que="las preguntas frecuentes" />
-          ) : error !== null ? (
-            <AvisoError que="las preguntas frecuentes" mensaje={error} alReintentar={recargar} />
-          ) : faqsFiltradas.length > 0 ? (
-            <FaqAcordeon items={faqsFiltradas} mostrarCategoria={false} />
+            <Cargando que="las preguntas frecuentes" />
+          ) : error ? (
+            <ErrorCarga que="las preguntas frecuentes" alReintentar={recargar} />
           ) : (
-            <Estado
-              tipo="empty"
-              mensaje={
-                hayBusqueda
-                  ? 'No encontramos preguntas que coincidan con tu búsqueda.'
-                  : 'Todavía no hay preguntas en este segmento.'
-              }
-            />
+            <>
+              <fieldset className="ftabs" data-r="">
+                <legend className="sr">Filtrar por categoría</legend>
+                {(['', ...categorias] as (FaqCategoria | '')[]).map((c) => (
+                  <button
+                    key={c || 'todas'}
+                    type="button"
+                    className={categoria === c ? 'on' : ''}
+                    aria-pressed={categoria === c}
+                    onClick={() => setCategoria(c)}
+                  >
+                    {c ? (ETIQUETAS[c] ?? c) : 'Todas'}
+                  </button>
+                ))}
+                <div className="fsearch">
+                  <input
+                    type="search"
+                    aria-label="Buscar en las preguntas frecuentes"
+                    placeholder="Escribí una palabra clave…"
+                    value={consulta}
+                    onChange={(e) => setConsulta(e.target.value)}
+                  />
+                </div>
+              </fieldset>
+              <p className="sr" role="status">
+                {visibles.length} {visibles.length === 1 ? 'pregunta' : 'preguntas'}
+              </p>
+              <FaqAcordeon
+                items={visibles}
+                mostrarCategoria={categoria === ''}
+                mensajeVacio="No encontramos preguntas que coincidan con tu búsqueda."
+              />
+            </>
           )}
-        </div>
-
-        <div className="mt-8 flex flex-col gap-4 rounded-xl border border-borde-suave bg-fondo p-6 sm:flex-row sm:items-center sm:justify-between">
-          <p className="text-sm font-medium text-texto">¿No encontraste lo que buscabas?</p>
-          <Button href="/contacto" variante="primario">
-            Ir a Contacto
-          </Button>
+          <div
+            data-r=""
+            style={{
+              marginTop: 40,
+              borderRadius: 26,
+              padding: 30,
+              background: 'var(--ice)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 20,
+              flexWrap: 'wrap',
+            }}
+          >
+            <div>
+              <h2 style={{ fontSize: 26, fontWeight: 800 }}>¿No encontraste lo que buscabas?</h2>
+              <p className="muted">Escribinos desde el formulario de contacto.</p>
+            </div>
+            <Link to="/contacto" className="btn">
+              Ir a Contacto <Flecha />
+            </Link>
+          </div>
         </div>
       </section>
     </main>

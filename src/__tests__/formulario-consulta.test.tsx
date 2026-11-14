@@ -1,144 +1,147 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { registrarConsulta } from '../api/services/contacto.service';
 import FormularioConsulta from '../components/ui/FormularioConsulta';
 
 vi.mock('../api/services/contacto.service');
 
+function renderizar(props: Parameters<typeof FormularioConsulta>[0] = {}) {
+  return render(
+    <MemoryRouter>
+      <FormularioConsulta {...props} />
+    </MemoryRouter>,
+  );
+}
+
+const nombre = () => screen.getByLabelText(/Nombre y apellido/);
+const correo = () => screen.getByLabelText(/Correo electrónico/);
+const mensaje = () => screen.getByLabelText(/Consulta \*/);
+const enviar = () => fireEvent.click(screen.getByRole('button', { name: /Enviar consulta/ }));
+
+function completar() {
+  fireEvent.change(nombre(), { target: { value: 'Ana Prueba' } });
+  fireEvent.change(correo(), { target: { value: 'ana@example.invalid' } });
+  fireEvent.change(mensaje(), { target: { value: 'Consulta de prueba' } });
+}
+
 describe('FormularioConsulta', () => {
   beforeEach(() => {
     vi.stubEnv('VITE_CONTACTO_HABILITADO', 'true');
     vi.mocked(registrarConsulta).mockReset().mockResolvedValue();
   });
+  afterEach(() => vi.unstubAllEnvs());
 
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-  it('muestra errores al enviar el formulario vacío', () => {
-    render(<FormularioConsulta />);
-
-    fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
-
+  it('valida los obligatorios, marca aria-invalid y lleva el foco al primer error', () => {
+    renderizar();
+    enviar();
     expect(screen.getByText('Completá tu nombre')).toBeInTheDocument();
     expect(screen.getByText('Completá tu correo electrónico')).toBeInTheDocument();
     expect(screen.getByText('Escribí tu consulta')).toBeInTheDocument();
+    expect(nombre()).toHaveAttribute('aria-invalid', 'true');
+    expect(nombre()).toHaveAttribute('aria-describedby');
+    expect(nombre()).toHaveFocus();
+    expect(registrarConsulta).not.toHaveBeenCalled();
   });
 
   it('rechaza un correo electrónico inválido', () => {
-    render(<FormularioConsulta />);
-
-    fireEvent.change(screen.getByLabelText('Correo electrónico'), {
-      target: { value: 'correo-invalido' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
-
+    renderizar();
+    fireEvent.change(correo(), { target: { value: 'correo-invalido' } });
+    enviar();
     expect(screen.getByText('Ingresá un correo electrónico válido')).toBeInTheDocument();
   });
 
-  it('confirma el registro cuando la API acepta los campos válidos', async () => {
-    render(<FormularioConsulta />);
-
-    fireEvent.change(screen.getByLabelText('Nombre y apellido'), { target: { value: 'Ana' } });
-    fireEvent.change(screen.getByLabelText('Correo electrónico'), {
-      target: { value: 'ana@example.com' },
-    });
-    fireEvent.change(screen.getByLabelText('Consulta'), {
-      target: { value: '¿Cuándo abre la inscripción?' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
-
-    expect(await screen.findByText(/consulta registrada/i)).toBeInTheDocument();
+  it('limpia los campos solo después de que la API confirma y deja visible el aviso', async () => {
+    let resolver: () => void = () => undefined;
+    vi.mocked(registrarConsulta).mockImplementation(() => new Promise<void>((r) => (resolver = r)));
+    renderizar();
+    completar();
+    enviar();
+    // Mientras espera, los datos siguen y el envío queda bloqueado.
+    expect(nombre()).toHaveValue('Ana Prueba');
+    expect(screen.getByRole('button', { name: /Enviando/ })).toBeDisabled();
+    await act(async () => resolver());
+    const aviso = await screen.findByText(/Consulta registrada/);
+    expect(aviso).toHaveTextContent('no implica el envío de un correo');
+    expect(aviso).toHaveAttribute('role', 'status');
+    expect(nombre()).toHaveValue('');
+    expect(mensaje()).toHaveValue('');
     expect(registrarConsulta).toHaveBeenCalledWith({
-      nombre: 'Ana',
-      email: 'ana@example.com',
-      mensaje: '¿Cuándo abre la inscripción?',
+      nombre: 'Ana Prueba',
+      email: 'ana@example.invalid',
+      mensaje: 'Consulta de prueba',
     });
   });
 
-  it('valida asunto y privacidad cuando están habilitados (Contacto)', () => {
-    render(<FormularioConsulta conAsunto conPrivacidad etiquetaMensaje="Mensaje" />);
+  it('no registra dos veces con doble clic', async () => {
+    renderizar();
+    completar();
+    const boton = screen.getByRole('button', { name: /Enviar consulta/ });
+    fireEvent.click(boton);
+    fireEvent.click(boton);
+    await screen.findByText(/Consulta registrada/);
+    expect(registrarConsulta).toHaveBeenCalledTimes(1);
+  });
 
-    fireEvent.change(screen.getByLabelText('Nombre y apellido'), { target: { value: 'Ana' } });
-    fireEvent.change(screen.getByLabelText('Correo electrónico'), {
-      target: { value: 'ana@example.com' },
-    });
-    fireEvent.change(screen.getByLabelText('Mensaje'), {
-      target: { value: 'Quiero consultar por la inscripción.' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
+  it('si la API falla conserva lo escrito y muestra el error real', async () => {
+    vi.mocked(registrarConsulta).mockRejectedValue(new Error('El servidor no respondió.'));
+    renderizar();
+    completar();
+    enviar();
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('No pudimos registrar tu consulta');
+    expect(alerta).toHaveTextContent('Tus datos siguen en el formulario');
+    expect(nombre()).toHaveValue('Ana Prueba');
+    expect(mensaje()).toHaveValue('Consulta de prueba');
+    expect(screen.queryByText(/Consulta registrada/)).toBeNull();
+  });
 
+  it('Limpiar vacía los campos y retira aria-invalid', () => {
+    renderizar({ conAsunto: true, conPrivacidad: true, etiquetaMensaje: 'Mensaje' });
+    enviar();
+    expect(nombre()).toHaveAttribute('aria-invalid', 'true');
+    fireEvent.change(nombre(), { target: { value: 'Algo' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Limpiar' }));
+    expect(nombre()).toHaveValue('');
+    expect(nombre()).not.toHaveAttribute('aria-invalid');
+    expect(screen.queryByText('Completá tu nombre')).toBeNull();
+  });
+
+  it('en Contacto valida asunto y privacidad, sin opción Tutorías y con enlace a la política', async () => {
+    renderizar({ conAsunto: true, conPrivacidad: true, etiquetaMensaje: 'Mensaje' });
+    const asunto = screen.getByLabelText(/Asunto/);
+    expect(screen.queryByRole('option', { name: /Tutor/ })).toBeNull();
+    expect(screen.getByRole('link', { name: 'política de privacidad' })).toHaveAttribute(
+      'href',
+      '/privacidad',
+    );
+    enviar();
     expect(screen.getByText('Seleccioná un asunto')).toBeInTheDocument();
     expect(screen.getByText('Aceptá la política de privacidad')).toBeInTheDocument();
-  });
-
-  it('acepta asunto elegido y privacidad aceptada (Contacto)', async () => {
-    render(<FormularioConsulta conAsunto conPrivacidad etiquetaMensaje="Mensaje" />);
-
-    fireEvent.change(screen.getByLabelText('Nombre y apellido'), { target: { value: 'Ana' } });
-    fireEvent.change(screen.getByLabelText('Correo electrónico'), {
-      target: { value: 'ana@example.com' },
-    });
-    fireEvent.change(screen.getByLabelText('Asunto'), { target: { value: 'Ingreso' } });
-    fireEvent.change(screen.getByLabelText('Mensaje'), {
-      target: { value: '¿Cómo contacto con tutorías?' },
-    });
-    fireEvent.click(screen.getByRole('checkbox', { name: /política de privacidad/i }));
-    fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
-
-    expect(await screen.findByText(/consulta registrada/i)).toBeInTheDocument();
-    expect(registrarConsulta).toHaveBeenCalledWith({
-      nombre: 'Ana',
-      email: 'ana@example.com',
-      mensaje: 'Ingreso\n\n¿Cómo contacto con tutorías?',
-    });
-  });
-
-  it('limpia todos los campos, incluidos asunto y privacidad', () => {
-    render(<FormularioConsulta conAsunto conPrivacidad etiquetaMensaje="Mensaje" />);
-
-    fireEvent.change(screen.getByLabelText('Nombre y apellido'), { target: { value: 'Ana' } });
-    fireEvent.change(screen.getByLabelText('Asunto'), { target: { value: 'Ingreso' } });
-    fireEvent.click(screen.getByRole('checkbox', { name: /política de privacidad/i }));
-    fireEvent.click(screen.getByRole('button', { name: 'Limpiar' }));
-
-    expect(screen.getByLabelText('Nombre y apellido')).toHaveValue('');
-    expect(screen.getByLabelText('Asunto')).toHaveValue('');
-    expect(screen.getByRole('checkbox', { name: /política de privacidad/i })).not.toBeChecked();
-  });
-
-  it('muestra el fallo real y no confirma una consulta rechazada', async () => {
-    vi.mocked(registrarConsulta).mockRejectedValueOnce({ status: 500, mensaje: 'Error de prueba' });
-    render(<FormularioConsulta />);
-    fireEvent.change(screen.getByLabelText('Nombre y apellido'), { target: { value: 'TEST' } });
-    fireEvent.change(screen.getByLabelText('Correo electrónico'), {
-      target: { value: 'test@example.invalid' },
-    });
-    fireEvent.change(screen.getByLabelText('Consulta'), { target: { value: 'TEST' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
-    expect(await screen.findByText('Error de prueba')).toBeInTheDocument();
-    expect(screen.queryByText(/consulta registrada/i)).not.toBeInTheDocument();
+    fireEvent.change(nombre(), { target: { value: 'Ana' } });
+    fireEvent.change(correo(), { target: { value: 'ana@example.invalid' } });
+    fireEvent.change(asunto, { target: { value: 'Ingreso' } });
+    fireEvent.change(screen.getByLabelText(/Mensaje \*/), { target: { value: 'Hola' } });
+    fireEvent.click(screen.getByLabelText(/Acepto la/));
+    enviar();
+    await waitFor(() =>
+      expect(registrarConsulta).toHaveBeenCalledWith({
+        nombre: 'Ana',
+        email: 'ana@example.invalid',
+        mensaje: 'Ingreso\n\nHola',
+      }),
+    );
   });
 });
 
 describe('FormularioConsulta sin contrato de contacto', () => {
-  beforeEach(() => {
+  beforeEach(() => vi.mocked(registrarConsulta).mockReset());
+  afterEach(() => vi.unstubAllEnvs());
+  it('avisa, deshabilita los campos y no envía', () => {
     vi.stubEnv('VITE_CONTACTO_HABILITADO', 'false');
-  });
-
-  afterEach(() => {
-    vi.unstubAllEnvs();
-  });
-
-  it('muestra el aviso de proceso, deshabilita los campos y no confirma envío', () => {
-    render(<FormularioConsulta />);
-
-    expect(screen.getByText('Contenido en preparación')).toBeInTheDocument();
-    expect(screen.getByLabelText('Nombre y apellido')).toBeDisabled();
-    expect(screen.getByLabelText('Correo electrónico')).toBeDisabled();
-    expect(screen.getByRole('button', { name: 'Enviar consulta' })).toBeDisabled();
-    expect(screen.queryByText(/consulta registrada/i)).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Enviar consulta' }));
-    expect(screen.queryByRole('alert')).not.toBeInTheDocument();
+    renderizar();
+    expect(nombre()).toBeDisabled();
+    fireEvent.submit(nombre().closest('form') as HTMLFormElement);
+    expect(registrarConsulta).not.toHaveBeenCalled();
   });
 });

@@ -1,5 +1,4 @@
-import { ChevronDown } from 'lucide-react';
-import { useId, useState } from 'react';
+import { Fragment, type ReactNode, useId, useState } from 'react';
 import type { FaqItem } from '../../types/domain/sitio.types';
 
 const etiquetasCategoria: Record<FaqItem['categoria'], string> = {
@@ -10,70 +9,113 @@ const etiquetasCategoria: Record<FaqItem['categoria'], string> = {
   contacto: 'Contacto',
 };
 
-interface FaqAcordeonProps {
-  items: FaqItem[];
-  /**
-   * Muestra la etiqueta de categoría sobre cada pregunta. Se oculta en `/faq`, donde el
-   * segmento activo ya la indica (diseño `10 · Preguntas frecuentes`).
-   */
-  mostrarCategoria?: boolean;
+const colorCategoria: Record<FaqItem['categoria'], string> = {
+  ingresantes: '#2f61d6',
+  estudiantes: '#1e8a7e',
+  docentes: '#0b2c5e',
+  institucional: '#1d7aa3',
+  contacto: '#4aa3d4',
+};
+
+/** Convierte las URL del texto plano de la API en enlaces (sin interpretar HTML). */
+function conEnlaces(texto: string): ReactNode {
+  const partes = texto.split(/(https?:\/\/[^\s)]+)/g);
+  return partes.map((parte, i) =>
+    /^https?:\/\//.test(parte) ? (
+      // biome-ignore lint/suspicious/noArrayIndexKey: fragmentos estáticos del texto
+      <a key={i} className="lnk" href={parte} target="_blank" rel="noopener noreferrer">
+        {parte}
+      </a>
+    ) : (
+      // biome-ignore lint/suspicious/noArrayIndexKey: fragmentos estáticos del texto
+      <Fragment key={i}>{parte}</Fragment>
+    ),
+  );
 }
 
-function FaqAcordeon({ items, mostrarCategoria = true }: FaqAcordeonProps) {
+interface FaqAcordeonProps {
+  items: FaqItem[];
+  /** Muestra la categoría sobre cada pregunta (en Inicio y en “Todas”). */
+  mostrarCategoria?: boolean;
+  /** Texto cuando no hay preguntas para el filtro actual. */
+  mensajeVacio?: string;
+}
+
+/**
+ * Acordeón de preguntas frecuentes con el diseño aprobado (.faq/.fq). Una sola fuente:
+ * las preguntas llegan de `GET /api/v1/faqs` y se reutilizan en Inicio, Ingresantes,
+ * Estudiantes y `/faq`.
+ */
+function FaqAcordeon({
+  items,
+  mostrarCategoria = true,
+  mensajeVacio = 'No hay preguntas para este segmento por ahora.',
+}: FaqAcordeonProps) {
   const [abiertoId, setAbiertoId] = useState<string | null>(null);
   const baseId = useId();
 
-  function toggle(itemId: string) {
-    setAbiertoId((actual) => (actual === itemId ? null : itemId));
+  if (items.length === 0) {
+    return (
+      <p className="muted" role="status" style={{ padding: '20px 0' }}>
+        {mensajeVacio}
+      </p>
+    );
   }
 
   return (
-    <div className="divide-y divide-borde-suave rounded-xl border border-borde-suave bg-white">
-      {items.length === 0 && (
-        <p className="px-6 py-4 text-sm text-texto-suave">
-          No hay preguntas para este segmento por ahora.
-        </p>
-      )}
-      {items.map((item) => {
+    <div className="faq">
+      {items.map((item, i) => {
         const abierto = abiertoId === item.id;
         const panelId = `${baseId}-panel-${item.id}`;
         const botonId = `${baseId}-boton-${item.id}`;
-
         return (
-          <div key={item.id}>
-            <h3>
+          <div
+            key={item.id}
+            className={`fq ${abierto ? 'open' : ''}`}
+            data-r
+            style={
+              {
+                '--d': `${(Math.min(i, 10) * 0.04).toFixed(2)}s`,
+                '--c': colorCategoria[item.categoria],
+              } as React.CSSProperties
+            }
+          >
+            <h3 style={{ margin: 0, font: 'inherit' }}>
               <button
                 type="button"
                 id={botonId}
                 aria-expanded={abierto}
                 aria-controls={panelId}
-                onClick={() => toggle(item.id)}
-                className="flex w-full items-center justify-between gap-4 px-6 py-4 text-left"
+                onClick={() => setAbiertoId(abierto ? null : item.id)}
               >
-                <span className="flex flex-col gap-1">
+                <span>
                   {mostrarCategoria && (
-                    <span className="text-xs font-medium uppercase tracking-wide text-acento-700">
-                      {etiquetasCategoria[item.categoria]}
-                    </span>
+                    <span className="cat">{etiquetasCategoria[item.categoria]}</span>
                   )}
-                  <span className="font-medium text-texto">{item.pregunta}</span>
+                  {item.pregunta}
                 </span>
-                <ChevronDown
-                  aria-hidden="true"
-                  className={`h-5 w-5 text-texto-suave transition-transform ${abierto ? 'rotate-180' : ''}`}
-                />
+                <span className="pm" aria-hidden="true" />
               </button>
             </h3>
-            {abierto && (
-              <section id={panelId} aria-labelledby={botonId}>
-                <div className="space-y-2 px-6 pb-4 text-sm leading-relaxed text-texto-suave">
-                  {item.respuesta.split('\n').map((parrafo, posicion) => (
-                    // biome-ignore lint/suspicious/noArrayIndexKey: párrafos estáticos del texto
-                    <p key={posicion}>{parrafo}</p>
-                  ))}
+            <section
+              className="ans"
+              id={panelId}
+              aria-labelledby={botonId}
+              hidden={!abierto}
+              style={abierto ? undefined : { display: 'none' }}
+            >
+              <div>
+                <div className="in">
+                  {item.respuesta
+                    .split('\n')
+                    .filter((parrafo) => parrafo.trim() !== '')
+                    .map((parrafo, posicion) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: párrafos estáticos del texto
+                      <p key={posicion}>{conEnlaces(parrafo)}</p>
+                    ))}
                 </div>
-              </section>
-            )}
+              </div>
+            </section>
           </div>
         );
       })}

@@ -3,6 +3,7 @@ import { planVigente, slugDesdeCarrera } from '../api/mappers/carrera.mapper';
 import { listarTodasLasCarreras } from '../api/services/carrera.service';
 import {
   listarCalendario,
+  listarCuerpoDocente,
   listarDocumentos,
   listarFaqs,
   listarMateriasPublicas,
@@ -83,4 +84,13 @@ export function useCalendario() {
 
 export function usePersonas() {
   return useQuery({ queryKey: ['personas'], queryFn: listarPersonas, staleTime: CINCO_MINUTOS });
+}
+
+export function useCuerpoDocente(carreraId: number | undefined) {
+  return useQuery({
+    queryKey: ['cuerpo-docente', carreraId],
+    queryFn: () => listarCuerpoDocente(carreraId ?? 0),
+    enabled: carreraId !== undefined,
+    staleTime: CINCO_MINUTOS,
+  });
 }

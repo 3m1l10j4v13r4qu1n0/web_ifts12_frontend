@@ -2,26 +2,37 @@ import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { urlPublica } from '../api/endpoints';
 import { mapNovedadesApiANoticias } from '../api/mappers/novedad.mapper';
-import AccesosDestacados from '../components/ui/AccesosDestacados';
-import AccesosRapidos from '../components/ui/AccesosRapidos';
-import AvisoCarga from '../components/ui/AvisoCarga';
-import AvisoError from '../components/ui/AvisoError';
-import CardCarrera from '../components/ui/CardCarrera';
-import CardNoticia from '../components/ui/CardNoticia';
-import type { SlideCarrusel } from '../components/ui/CarruselInstitucional';
-import CarruselInstitucional from '../components/ui/CarruselInstitucional';
+import CarruselFotos, { type FotoCarrusel } from '../components/diseno/CarruselFotos';
+import Icono from '../components/diseno/Icono';
+import {
+  Cargando,
+  Chip,
+  Enlace,
+  ErrorCarga,
+  type Estilo,
+  Flecha,
+  Nota,
+  Ondas,
+  Partido,
+  Tarjeta,
+  TituloSeccion,
+  Vacio,
+} from '../components/diseno/Kit';
+import {
+  AccesoRapido,
+  type DatosAcceso,
+  TarjetaCarrera,
+  TarjetaNovedad,
+} from '../components/diseno/Tarjetas';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
-import ModuloNoDisponible from '../components/ui/ModuloNoDisponible';
-import Revelar from '../components/ui/Revelar';
 import { ENLACES } from '../constants/enlaces';
-import { mockAccesosDestacados, mockAccesosRapidos } from '../constants/mock-data';
 import { useCarreras } from '../hooks/useCarreras';
 import { useFaqs, useSliderInstitucional } from '../hooks/useContenidoPublico';
 import { useNovedades } from '../hooks/useNovedades';
 import type { FaqItem } from '../types/domain/sitio.types';
 
-/** Rotación de las fotos institucionales: pausable, se detiene con foco/hover. */
-const AUTO_AVANCE_FOTOS_MS = 7000;
+/** Novedades que entran en la Home (la sección se titula “del último mes”). */
+const NOVEDADES_HOME = 3;
 
 /** El diseño muestra 4 FAQ destacadas: dos de ingreso y dos de cursada/trámites. */
 function faqsDestacadas(faqs: FaqItem[]): FaqItem[] {
@@ -31,235 +42,334 @@ function faqsDestacadas(faqs: FaqItem[]): FaqItem[] {
   return elegidas.length >= 4 ? elegidas : faqs.slice(0, 4);
 }
 
+const ACCESOS: DatosAcceso[] = [
+  ...(ENLACES.moodle
+    ? [
+        {
+          titulo: 'Campus Virtual Moodle',
+          detalle: 'Aula virtual del instituto',
+          href: ENLACES.moodle,
+          icono: 'laptop',
+          color: '#2f61d6',
+        },
+      ]
+    : []),
+  ...(ENLACES.siu
+    ? [
+        {
+          titulo: 'SIU · Autogestión',
+          detalle: 'Sistema de autogestión académica',
+          href: ENLACES.siu,
+          icono: 'key',
+          color: '#1d7aa3',
+        },
+      ]
+    : []),
+  {
+    titulo: 'Preinscripción GCBA',
+    detalle: ENLACES.inscripcion ? 'Portal oficial de la Ciudad' : 'Enlace oficial a confirmar',
+    href: '/ingresantes',
+    icono: 'clip',
+    color: '#1e8a7e',
+  },
+  {
+    titulo: 'Becas',
+    detalle: 'Información a confirmar',
+    href: '/estudiantes#b-otros',
+    icono: 'award',
+    color: '#4aa3d4',
+  },
+  {
+    titulo: 'Constancias',
+    detalle: 'Estudiantes › Preguntas frecuentes',
+    href: '/estudiantes#b-faq',
+    icono: 'doc',
+    color: '#22a650',
+  },
+  {
+    titulo: 'Mesas de examen',
+    detalle: 'En el calendario académico',
+    href: '/estudiantes#b-cal',
+    icono: 'check',
+    color: '#0b2c5e',
+  },
+  {
+    titulo: 'Calendario académico',
+    detalle: 'Estudiantes › Calendario',
+    href: '/estudiantes#b-cal',
+    icono: 'cal',
+    color: '#1d7aa3',
+  },
+];
+
 function HomePage() {
   const slider = useSliderInstitucional();
   const faqs = useFaqs();
-  const slidesInstitucionales = (slider.data ?? []).map((item) => ({
-    id: `slider-${item.id}`,
-    titulo: item.titulo ?? '',
-    resumen: item.subtitulo ?? '',
-    imagen: {
+  const carreras = useCarreras();
+  const novedades = useNovedades();
+
+  const fotos: FotoCarrusel[] = (slider.data ?? [])
+    .slice()
+    .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))
+    .map((item) => ({
+      id: `slider-${item.id}`,
+      etiqueta: item.subtitulo || 'Actividad institucional',
+      titulo: item.titulo ?? '',
       src: urlPublica(item.imagen_url),
       alt: item.imagen_alt ?? item.titulo ?? 'Actividad del instituto',
-    },
-  }));
-  // Carreras y novedades vienen del backend; el resto de la Home sigue en mocks. Las dos
-  // consultas comparten cache con `/carreras` y `/noticias`, así que navegar a esas rutas
-  // no vuelve a pedir los datos.
-  const {
-    carreras,
-    total: totalCarreras,
-    cargando: cargandoCarreras,
-    error: errorCarreras,
-    recargar: recargarCarreras,
-  } = useCarreras();
-  const {
-    novedades,
-    cargando: cargandoNovedades,
-    error: errorNovedades,
-    recargar: recargarNovedades,
-    habilitado: novedadesDisponibles,
-  } = useNovedades();
-
-  const noticias = useMemo(() => mapNovedadesApiANoticias(novedades), [novedades]);
-
-  // El backend ya ordena por `fecha_publicacion DESC` de forma fija (`app.py:81`), pero
-  // re-ordenamos igual para no depender de eso.
-  const noticiasOrdenadas = useMemo(() => {
-    return [...noticias].sort((a, b) => {
-      if (a.fecha === '' && b.fecha === '') return 0;
-      if (a.fecha === '') return 1;
-      if (b.fecha === '') return -1;
-      return new Date(b.fecha).getTime() - new Date(a.fecha).getTime();
-    });
-  }, [noticias]);
-
-  const slidesNovedades: SlideCarrusel[] = useMemo(() => {
-    return noticiasOrdenadas.map((noticia) => ({
-      id: noticia.id,
-      titulo: noticia.titulo,
-      resumen: noticia.resumen,
-      fecha: noticia.fecha,
-      enlace: `/noticias/${noticia.id}`,
-      imagen:
-        noticia.imagenUrl === undefined
-          ? undefined
-          : { src: noticia.imagenUrl, alt: noticia.titulo },
     }));
-  }, [noticiasOrdenadas]);
+
+  const noticias = useMemo(
+    () =>
+      mapNovedadesApiANoticias(novedades.novedades)
+        .sort((a, b) => (b.fecha || '').localeCompare(a.fecha || ''))
+        .slice(0, NOVEDADES_HOME),
+    [novedades.novedades],
+  );
+
+  const turnos = useMemo(() => {
+    const set = new Map<string, string>();
+    for (const c of carreras.carreras) if (c.turno) set.set(c.turno, c.horario ?? '');
+    return [...set.entries()];
+  }, [carreras.carreras]);
 
   return (
     <main>
-      {/*
-        Texto quitado de la UI (no es copy visible): "Contenidos provisorios pendientes de
-        validación."
-      */}
-      <CarruselInstitucional
-        titulo="Instituto de Formación Técnica Superior N.º 12"
-        subtitulo="Formación técnica superior, pública y de calidad."
-        slides={slidesInstitucionales.length ? slidesInstitucionales : slidesNovedades}
-        etiquetaContenido={slidesInstitucionales.length ? 'Actividad institucional' : 'Novedad'}
-        autoAvanceMs={slidesInstitucionales.length > 1 ? AUTO_AVANCE_FOTOS_MS : undefined}
-        cargando={cargandoNovedades}
-        mensajeVacio={
-          novedadesDisponibles
-            ? undefined
-            : 'Las novedades se publican cuando el recurso esté disponible en el contrato de API.'
-        }
-      />
-
-      {ENLACES.moodle !== '' && (
-        <section
-          aria-label="Acceso al campus virtual"
-          className="border-b border-borde-suave bg-gradient-to-r from-acento-50 via-white to-celeste-300/20"
-        >
-          <div className="mx-auto flex max-w-contenido flex-col items-center justify-between gap-4 px-4 py-6 sm:flex-row">
-            <p className="text-center text-texto sm:text-left">
-              Accedé al campus virtual para iniciar o continuar tu cursada.
+      <section className="hero">
+        <div className="sphere a s1" aria-hidden="true" />
+        <div className="dashring r1" aria-hidden="true" />
+        <div className="sphere c s3" aria-hidden="true" />
+        <div className="sphere b s2" aria-hidden="true" />
+        <div className="wrap">
+          <div>
+            <span className="eyebrow" data-r="">
+              Ministerio de Educación · GCBA
+            </span>
+            <h1 className="split">
+              <span className="sr">Instituto de Formación Técnica Superior N.º 12</span>
+              <Partido
+                texto="Instituto de Formación Técnica Superior"
+                base={0.15}
+                paso={0.06}
+                conTextoAccesible={false}
+              />
+              <span className="sw" aria-hidden="true">
+                <span className="g" style={{ '--d': '.55s' } as Estilo}>
+                  N.º&nbsp;12
+                </span>
+              </span>
+            </h1>
+            <p className="sub" data-r="" style={{ '--d': '.55s' } as Estilo}>
+              Formación técnica superior, pública y de calidad, en el corazón de la Ciudad.
             </p>
-            <a
-              href={ENLACES.moodle}
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center justify-center rounded-lg bg-acento-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-acento-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento-700"
-            >
-              Ingresar al campus virtual
-            </a>
-          </div>
-        </section>
-      )}
-
-      <section aria-labelledby="titulo-destacados" className="mx-auto max-w-contenido px-4 pt-16">
-        <h2 id="titulo-destacados" className="text-2xl font-bold text-texto">
-          Accesos destacados
-        </h2>
-        <Revelar className="mt-6">
-          <AccesosDestacados items={mockAccesosDestacados} />
-        </Revelar>
-      </section>
-
-      <section aria-labelledby="titulo-novedades" className="mx-auto max-w-contenido px-4 py-16">
-        <h2 id="titulo-novedades" className="text-2xl font-bold text-texto">
-          Novedades del último mes
-        </h2>
-        {/*
-          Anotación del diseño (comentario UX/UI, no es copy visible):
-          "De la más reciente a la más antigua (RF-25). Se cargan desde el panel admin."
-          El backend ya ordena por fecha DESC; el título ya expresa "del último mes".
-        */}
-        {cargandoNovedades ? (
-          <AvisoCarga que="las novedades" variante="noticias" />
-        ) : errorNovedades !== null ? (
-          <AvisoError
-            que="las novedades"
-            mensaje={errorNovedades}
-            alReintentar={recargarNovedades}
-          />
-        ) : !novedadesDisponibles ? (
-          <ModuloNoDisponible
-            que="las novedades"
-            mensaje="Las novedades se publican cuando el recurso esté disponible en el contrato de API."
-          />
-        ) : noticiasOrdenadas.length > 0 ? (
-          <>
-            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {noticiasOrdenadas.map((noticia) => (
-                <li key={noticia.id}>
-                  <CardNoticia noticia={noticia} />
-                </li>
-              ))}
-            </ul>
-            <div className="mt-8">
-              <Link
-                to="/noticias"
-                className="inline-flex items-center justify-center rounded-lg border border-borde bg-white px-5 py-2.5 text-sm font-medium text-texto transition-colors hover:border-acento-600 hover:text-acento-700"
-              >
-                Ver todas las novedades
+            {carreras.total > 0 && (
+              <div className="chips" data-r="" style={{ '--d': '.7s' } as Estilo}>
+                <Chip color="#2f61d6">{carreras.total} tecnicaturas</Chip>
+                {turnos.map(([turno, horario], i) => (
+                  <Chip key={turno} color={i % 2 ? '#0b2c5e' : '#1d7aa3'}>
+                    {turno}
+                    {horario ? ` · ${horario}` : ''}
+                  </Chip>
+                ))}
+              </div>
+            )}
+            <div className="cta" data-r="" style={{ '--d': '.85s' } as Estilo}>
+              <Link to="/carreras" className="btn">
+                Conocé las carreras <Flecha />
+              </Link>
+              <Link to="/ingresantes" className="btn ghost">
+                Quiero inscribirme <Flecha />
               </Link>
             </div>
-          </>
-        ) : (
-          <p className="mt-6 text-texto-suave">Aún no hay novedades publicadas.</p>
-        )}
+          </div>
+          <div style={{ position: 'relative', '--d': '.4s' } as Estilo} data-r="r">
+            {slider.isPending ? (
+              <div className="feat" aria-busy="true">
+                <Cargando que="las fotos institucionales" />
+              </div>
+            ) : slider.isError ? (
+              <ErrorCarga
+                que="las fotos institucionales"
+                alReintentar={() => void slider.refetch()}
+              />
+            ) : fotos.length > 0 ? (
+              <CarruselFotos fotos={fotos} />
+            ) : (
+              <Vacio icono="star" titulo="Todavía no hay fotos publicadas.">
+                Las fotos de actividades del instituto se publican acá.
+              </Vacio>
+            )}
+            <div className="upbadge">
+              <img src="/img/diseno/upcn.webp" alt="UPCN" />
+              <small>Entidad conveniante</small>
+            </div>
+          </div>
+        </div>
+        <Ondas />
       </section>
 
-      <section aria-labelledby="titulo-carreras" className="border-y border-borde-suave bg-fondo">
-        <div className="mx-auto max-w-contenido px-4 py-16">
-          {!cargandoCarreras && errorCarreras === null && totalCarreras > 0 && (
-            <p className="text-xs font-medium uppercase tracking-wide text-acento-700">
-              Oferta académica · {totalCarreras} carreras
+      {ENLACES.moodle && (
+        <div className="wrap">
+          <div className="campus" data-r="s">
+            <span className="bi">
+              <Icono nombre="laptop" tamano={24} />
+            </span>
+            <p>
+              <b>Campus virtual</b>Accedé al campus para iniciar o continuar tu cursada.
             </p>
-          )}
-          <div className="mt-2 flex flex-wrap items-center justify-between gap-4">
-            <h2 id="titulo-carreras" className="text-2xl font-bold text-texto">
-              Carreras
-            </h2>
-            <Link
-              to="/carreras"
-              className="inline-flex items-center justify-center rounded-lg border border-borde bg-white px-5 py-2.5 text-sm font-medium text-texto transition-colors hover:border-acento-600 hover:text-acento-700"
-            >
-              Ver todas las carreras
-            </Link>
+            <a className="btn sm" href={ENLACES.moodle} target="_blank" rel="noopener noreferrer">
+              Ingresar al campus <Flecha externo />
+            </a>
           </div>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            Turno, horario y modalidad salen de cada carrera (panel de administración).
-          */}
-          {cargandoCarreras ? (
-            <AvisoCarga que="las carreras" variante="grilla" />
-          ) : errorCarreras !== null ? (
-            <AvisoError
-              que="las carreras"
-              mensaje={errorCarreras}
-              alReintentar={recargarCarreras}
+        </div>
+      )}
+
+      <section className="sec" style={{ paddingBottom: 40 }} aria-labelledby="t-destacados">
+        <div className="wrap">
+          <TituloSeccion
+            id="t-destacados"
+            eyebrow="Accesos destacados"
+            texto="Lo que más"
+            enfasis="se busca"
+          />
+          <div className="cards">
+            {ENLACES.moodle && (
+              <Tarjeta
+                datos={{
+                  icono: 'laptop',
+                  titulo: 'Campus virtual',
+                  texto: 'Acceso al aula virtual y a la cursada.',
+                  href: ENLACES.moodle,
+                  color: '#2f61d6',
+                  accion: 'Ingresar',
+                }}
+              />
+            )}
+            <Tarjeta
+              indice={1}
+              datos={{
+                icono: 'clip',
+                titulo: 'Preinscripción',
+                texto: 'Inscripción a las tecnicaturas a través del GCBA.',
+                href: '/ingresantes',
+                color: '#1e8a7e',
+                accion: 'Cómo inscribirme',
+              }}
             />
-          ) : carreras.length > 0 ? (
-            <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-              {carreras.map((carrera, posicion) => (
-                <Revelar as="li" key={carrera.id} retraso={Math.min(posicion, 5) * 70}>
-                  <CardCarrera carrera={carrera} />
-                </Revelar>
+            <Tarjeta
+              indice={2}
+              datos={{
+                icono: 'cap',
+                titulo: 'Carreras',
+                texto: carreras.total
+                  ? `Oferta académica del instituto: ${carreras.total} tecnicaturas.`
+                  : 'Oferta académica del instituto.',
+                href: '/carreras',
+                color: '#1d7aa3',
+                accion: 'Ver carreras',
+              }}
+            />
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" style={{ paddingTop: 40 }} aria-labelledby="t-novedades">
+        <div className="wrap">
+          <TituloSeccion
+            id="t-novedades"
+            eyebrow="Novedades"
+            texto="Novedades del"
+            enfasis="último mes"
+          >
+            <Link to="/noticias" className="btn ghost sm" data-r="">
+              Ver todas las novedades <Flecha />
+            </Link>
+          </TituloSeccion>
+          {!novedades.habilitado ? (
+            <Nota>Las novedades no están habilitadas en este entorno.</Nota>
+          ) : novedades.cargando ? (
+            <Cargando que="las novedades" />
+          ) : novedades.error ? (
+            <ErrorCarga que="las novedades" alReintentar={novedades.recargar} />
+          ) : noticias.length > 0 ? (
+            <div className="ncards">
+              {noticias.map((noticia, i) => (
+                <TarjetaNovedad key={noticia.id} noticia={noticia} indice={i} />
               ))}
-            </ul>
+            </div>
           ) : (
-            <p className="mt-6 text-texto-suave">Aún no hay carreras publicadas.</p>
+            <Vacio icono="news" titulo="Aún no hay novedades publicadas.">
+              Cuando el instituto publique una novedad, aparece acá.
+            </Vacio>
           )}
         </div>
       </section>
 
-      <section aria-labelledby="titulo-accesos" className="mx-auto max-w-contenido px-4 py-16">
-        <h2 id="titulo-accesos" className="text-2xl font-bold text-texto">
-          Accesos rápidos
-        </h2>
-        <Revelar className="mt-6">
-          <AccesosRapidos items={mockAccesosRapidos} />
-        </Revelar>
+      <section className="sec band" aria-labelledby="t-carreras">
+        <div className="wrap">
+          <TituloSeccion
+            id="t-carreras"
+            eyebrow={
+              carreras.total ? `Oferta académica · ${carreras.total} carreras` : 'Oferta académica'
+            }
+            texto="Carreras"
+          >
+            <Link to="/carreras" className="btn ghost sm" data-r="">
+              Ver todas las carreras <Flecha />
+            </Link>
+          </TituloSeccion>
+          {carreras.cargando ? (
+            <Cargando que="las carreras" />
+          ) : carreras.error ? (
+            <ErrorCarga que="las carreras" alReintentar={carreras.recargar} />
+          ) : carreras.carreras.length > 0 ? (
+            <div className="cgrid">
+              {carreras.carreras.map((carrera, i) => (
+                <TarjetaCarrera key={carrera.id} carrera={carrera} indice={i} />
+              ))}
+            </div>
+          ) : (
+            <Vacio icono="cap" titulo="Aún no hay carreras publicadas." />
+          )}
+        </div>
       </section>
 
-      <section aria-labelledby="titulo-faq" className="mx-auto max-w-3xl px-4 pb-16">
-        <h2 id="titulo-faq" className="text-2xl font-bold text-texto">
-          Preguntas frecuentes
-        </h2>
-        <p className="mt-2 text-texto-suave">Respuestas sobre ingreso, cursada y trámites.</p>
-        <div className="mt-6">
+      <section className="sec" aria-labelledby="t-accesos">
+        <div className="wrap">
+          <TituloSeccion
+            id="t-accesos"
+            eyebrow="Accesos rápidos"
+            texto="Todo a"
+            enfasis="un clic"
+          />
+          <div className="quick in-flow">
+            {ACCESOS.map((acceso, i) => (
+              <AccesoRapido key={acceso.titulo} datos={acceso} indice={i} />
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="sec" style={{ paddingTop: 20 }} aria-labelledby="t-faq">
+        <div className="wrap" style={{ maxWidth: 900 }}>
+          <TituloSeccion
+            id="t-faq"
+            eyebrow="Preguntas frecuentes"
+            texto="Respuestas sobre ingreso,"
+            enfasis="cursada y trámites"
+          />
           {faqs.cargando ? (
-            <AvisoCarga que="las preguntas frecuentes" />
-          ) : faqs.error !== null ? (
-            <AvisoError
-              que="las preguntas frecuentes"
-              mensaje={faqs.error}
-              alReintentar={faqs.recargar}
-            />
+            <Cargando que="las preguntas frecuentes" />
+          ) : faqs.error ? (
+            <ErrorCarga que="las preguntas frecuentes" alReintentar={faqs.recargar} />
           ) : (
             <FaqAcordeon items={faqsDestacadas(faqs.faqs)} />
           )}
-        </div>
-        <div className="mt-8">
-          <Link
-            to="/faq"
-            className="inline-flex items-center justify-center rounded-lg border border-borde bg-white px-5 py-2.5 text-sm font-medium text-texto transition-colors hover:border-acento-600 hover:text-acento-700"
-          >
-            Ver todas las preguntas
-          </Link>
+          <div data-r="" style={{ marginTop: 26 }}>
+            <Enlace href="/faq" className="btn ghost">
+              Ver todas las preguntas <Flecha />
+            </Enlace>
+          </div>
         </div>
       </section>
     </main>

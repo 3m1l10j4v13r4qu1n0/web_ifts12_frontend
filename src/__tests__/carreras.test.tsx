@@ -29,8 +29,26 @@ describe('CarrerasPage', () => {
     // El número no se fija en el copy: sale de la cantidad publicada (fixture con 2).
     expect(
       await screen.findByText(
-        /Oferta académica del IFTS N\.º 12: 2 carreras\. Ingresá a cada carrera/,
+        /Oferta académica del IFTS N\.º 12: 2 tecnicaturas superiores\. Ingresá a cada carrera/,
       ),
     ).toBeInTheDocument();
+  });
+
+  it('muestra una tarjeta por carrera y la tabla de turno, modalidad y horario', async () => {
+    renderConRouter(<CarrerasPage />, { ruta: '/carreras' });
+    const tabla = await screen.findByRole('table', {
+      name: 'Turno, modalidad y horario por carrera',
+    });
+    expect(within(tabla).getAllByRole('row')).toHaveLength(3);
+    expect(within(tabla).getAllByText('A confirmar').length).toBeGreaterThan(0);
+    expect(
+      screen.getByRole('link', { name: /Tecnicatura Superior en Análisis de Sistemas/ }),
+    ).toHaveAttribute('href', '/carreras/analisis-de-sistemas');
+  });
+
+  it('distingue el error de carga', async () => {
+    listarTodasLasCarrerasMock.mockRejectedValue(new Error('caído'));
+    renderConRouter(<CarrerasPage />, { ruta: '/carreras' });
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar las carreras');
   });
 });

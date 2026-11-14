@@ -1,68 +1,53 @@
-import { screen } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
-import { Route, Routes, useSearchParams } from 'react-router-dom';
+import { fireEvent, screen } from '@testing-library/react';
+import { Route, Routes, useLocation } from 'react-router-dom';
 import { describe, expect, it } from 'vitest';
 import PaginaNoEncontrada from '../pages/PaginaNoEncontrada';
 import { renderConRouter } from '../test-utils';
 
-/** Stub de `/buscar` que deja a la vista la query `q` recibida. */
-function MarcadorBusqueda() {
-  const [params] = useSearchParams();
-  return <p>Consulta recibida: {params.get('q') ?? '(vacía)'}</p>;
+function Ruta() {
+  const l = useLocation();
+  return <output data-testid="ruta">{l.pathname + l.search}</output>;
 }
 
-function renderizarPagina() {
+function renderizar() {
   return renderConRouter(
     <Routes>
-      <Route path="/ruta-que-no-existe" element={<PaginaNoEncontrada />} />
-      <Route path="/buscar" element={<MarcadorBusqueda />} />
+      <Route
+        path="*"
+        element={
+          <>
+            <PaginaNoEncontrada />
+            <Ruta />
+          </>
+        }
+      />
     </Routes>,
     { ruta: '/ruta-que-no-existe' },
   );
 }
 
 describe('PaginaNoEncontrada', () => {
-  it('muestra el título y la bajada del diseño', () => {
-    renderizarPagina();
-
-    expect(screen.getByRole('alert')).toBeInTheDocument();
-    expect(screen.getByText('Página no encontrada (404)')).toBeInTheDocument();
+  it('muestra título, bajada y el acceso a Inicio', () => {
+    renderizar();
     expect(
-      screen.getByText(
-        'La dirección no existe o fue movida. Podés volver al inicio o usar el buscador.',
-      ),
+      screen.getByRole('heading', { level: 1, name: 'Página no encontrada' }),
     ).toBeInTheDocument();
-  });
-
-  it('ofrece el enlace "Ir al inicio" hacia la home', () => {
-    renderizarPagina();
-
+    expect(screen.getByText(/La dirección no existe o cambió/)).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ir al inicio' })).toHaveAttribute('href', '/');
   });
 
-  it('ofrece el formulario "Buscar en el sitio"', () => {
-    renderizarPagina();
-
-    expect(screen.getByLabelText('Buscar en el sitio')).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Buscar' })).toBeInTheDocument();
+  it('busca en el sitio desde el formulario', () => {
+    renderizar();
+    fireEvent.change(screen.getByLabelText('Buscar en el sitio'), {
+      target: { value: 'plan de estudios' },
+    });
+    fireEvent.click(screen.getByRole('button', { name: /Buscar/ }));
+    expect(screen.getByTestId('ruta')).toHaveTextContent('/buscar?q=plan%20de%20estudios');
   });
 
-  it('navega a /buscar?q=… al enviar el formulario', async () => {
-    const usuario = userEvent.setup();
-    renderizarPagina();
-
-    await usuario.type(screen.getByLabelText('Buscar en el sitio'), 'sistemas');
-    await usuario.click(screen.getByRole('button', { name: 'Buscar' }));
-
-    expect(await screen.findByText('Consulta recibida: sistemas')).toBeInTheDocument();
-  });
-
-  it('envía el formulario vacío a /buscar sin parámetro q', async () => {
-    const usuario = userEvent.setup();
-    renderizarPagina();
-
-    await usuario.click(screen.getByRole('button', { name: 'Buscar' }));
-
-    expect(await screen.findByText('Consulta recibida: (vacía)')).toBeInTheDocument();
+  it('el formulario vacío va a /buscar sin parámetro', () => {
+    renderizar();
+    fireEvent.click(screen.getByRole('button', { name: /Buscar/ }));
+    expect(screen.getByTestId('ruta')).toHaveTextContent(/^\/buscar$/);
   });
 });

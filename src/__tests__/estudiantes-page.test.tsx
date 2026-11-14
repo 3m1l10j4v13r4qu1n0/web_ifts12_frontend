@@ -1,15 +1,23 @@
 import { screen, within } from '@testing-library/react';
-import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarCalendario, listarDocumentos, listarFaqs } from '../api/services/contenido.service';
 import EstudiantesPage from '../pages/EstudiantesPage';
 import { FAQS_API_FIJA, renderConRouter } from '../test-utils';
+import type { EventoCalendarioApi } from '../types/api/contenido.schema';
 
 vi.mock('../api/services/contenido.service');
 
-function renderizarPagina() {
-  return renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
-}
+const evento = (e: Partial<EventoCalendarioApi>): EventoCalendarioApi => ({
+  id: 1,
+  ciclo: 2026,
+  titulo: 'Inicio de clases',
+  descripcion: null,
+  tipo: 'cursada',
+  fecha_desde: '2026-03-16',
+  fecha_hasta: null,
+  destacado: false,
+  ...e,
+});
 
 describe('EstudiantesPage', () => {
   beforeEach(() => {
@@ -18,81 +26,63 @@ describe('EstudiantesPage', () => {
     vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra breadcrumb, título y bajada', () => {
-    renderizarPagina();
-    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
-    expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
+  it('muestra migas, título y la barra de secciones con el calendario primero', () => {
+    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
     expect(screen.getByRole('heading', { level: 1, name: 'Estudiantes' })).toBeInTheDocument();
+    const titulos = screen.getAllByRole('heading', { level: 2 });
+    expect(titulos[0]).toHaveAccessibleName(/^Ciclo lectivo/);
+    expect(titulos[1]).toHaveAccessibleName('Todo sobre tu cursada');
   });
 
-  it('ubica el calendario primero y las preguntas después (orden pedido por el instituto)', async () => {
-    renderizarPagina();
-    const titulos = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
-    expect(titulos[0]).toMatch(/^Calendario académico/);
-    expect(titulos[1]).toBe('Preguntas frecuentes de estudiantes');
-    // Ya no hay tarjetas con viñetas ni tabla de mesas duplicada.
-    expect(screen.queryByRole('heading', { name: 'Trámites e información' })).toBeNull();
-    expect(screen.queryByRole('heading', { name: 'Mesas de examen final' })).toBeNull();
-    expect(
-      await screen.findByText(
-        'El calendario oficial del ciclo se publica cuando el instituto lo cargue.',
-      ),
-    ).toBeInTheDocument();
+  it('sin fechas cargadas no muestra filas genéricas: avisa que el calendario está pendiente', async () => {
+    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    expect(await screen.findByText('Calendario pendiente de confirmación.')).toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: /calendario/i })).toBeNull();
   });
 
-  it('resalta en negrita las mesas de examen dentro del calendario', async () => {
+  it('lista las fechas oficiales de la API y resalta las mesas de examen', async () => {
     vi.mocked(listarCalendario).mockResolvedValue([
-      {
-        id: 1,
-        ciclo: 2026,
-        titulo: 'Inicio de clases',
-        descripcion: null,
-        tipo: 'cursada',
-        fecha_desde: '2026-03-16',
-        fecha_hasta: null,
-        destacado: false,
-      },
-      {
+      evento({}),
+      evento({
         id: 2,
-        ciclo: 2026,
         titulo: 'Mesas de examen de diciembre',
-        descripcion: null,
         tipo: 'mesa_examen',
         fecha_desde: '2026-12-01',
         fecha_hasta: '2026-12-12',
-        destacado: true,
-      },
+      }),
     ]);
-    renderizarPagina();
+    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
     const mesa = await screen.findByText('Mesas de examen de diciembre');
-    expect(mesa.tagName).toBe('STRONG');
-    expect(screen.getByText('1 dic 2026 al 12 dic 2026')).toBeInTheDocument();
-    expect(screen.getByText('Inicio de clases').tagName).not.toBe('STRONG');
-  });
-
-  it('muestra las preguntas de estudiantes de la API en acordeones', async () => {
-    const usuario = userEvent.setup();
-    renderizarPagina();
-    const pregunta = await screen.findByRole('button', { name: '¿Cuál es el horario de cursada?' });
+    expect(mesa.closest('li')).toHaveClass('key');
+    expect(screen.getByText('Inicio de clases').closest('li')).not.toHaveClass('key');
     expect(
-      screen.queryByRole('button', { name: /inscribirme en una de las tecnicaturas/ }),
-    ).toBeNull();
-    await usuario.click(pregunta);
-    expect(screen.getByText(/de 18:30 a 22:30 h/)).toBeInTheDocument();
-  });
-
-  it('conserva Becas, Boleto y Títulos con estado honesto hasta la decisión', () => {
-    renderizarPagina();
-    for (const tema of ['Becas', 'Boleto estudiantil', 'Trámite de títulos']) {
-      expect(screen.getByRole('button', { name: tema })).toBeInTheDocument();
-    }
+      screen.getByRole('heading', { level: 2, name: 'Ciclo lectivo 2026' }),
+    ).toBeInTheDocument();
   });
 
   it('distingue el error de red del estado vacío', async () => {
-    vi.mocked(listarFaqs).mockRejectedValue({ status: 0, mensaje: 'Sin conexión' });
-    renderizarPagina();
-    expect(
-      await screen.findByText('No pudimos cargar las preguntas frecuentes.'),
-    ).toBeInTheDocument();
+    vi.mocked(listarCalendario).mockRejectedValue(new Error('caído'));
+    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar el calendario');
+    expect(screen.queryByText('Calendario pendiente de confirmación.')).toBeNull();
+  });
+
+  it('muestra solo las preguntas de estudiantes (misma fuente que /faq)', async () => {
+    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    expect(await screen.findByRole('button', { name: /horario de cursada/ })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /preinscribirme/ })).toBeNull();
+  });
+
+  it('conserva Becas, Boleto y Títulos con estado honesto y las plataformas', () => {
+    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    const otros = document.getElementById('b-otros') as HTMLElement;
+    for (const titulo of ['Becas', 'Boleto estudiantil', 'Trámite de títulos']) {
+      expect(within(otros).getByRole('heading', { name: titulo })).toBeInTheDocument();
+    }
+    expect(within(otros).getAllByText('A confirmar')).toHaveLength(3);
+    expect(screen.getByRole('link', { name: /Campus Virtual Moodle/ })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
   });
 });

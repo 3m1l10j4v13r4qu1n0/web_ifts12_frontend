@@ -10,7 +10,8 @@ export type RecursoAdmin =
   | 'faqs'
   | 'documentos'
   | 'calendario'
-  | 'personas';
+  | 'personas'
+  | 'cuerpo-docente';
 export interface RegistroAdmin {
   id?: number;
   docente_id?: number;

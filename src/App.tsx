@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { BrowserRouter, useLocation } from 'react-router-dom';
+import ExtrasDiseno from './components/layout/ExtrasDiseno';
 import Footer from './components/layout/Footer';
 import GestorDeScroll from './components/layout/GestorDeScroll';
 import Header from './components/layout/Header';
@@ -21,9 +22,15 @@ function Contenido() {
 
   return (
     <>
+      <a className="skip" href="#contenido">
+        Saltar al contenido
+      </a>
       <GestorDeScroll />
+      <ExtrasDiseno />
       <Header />
-      <AppRouter />
+      <div id="contenido" tabIndex={-1}>
+        <AppRouter />
+      </div>
       <Footer />
     </>
   );

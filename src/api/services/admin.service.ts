@@ -25,6 +25,7 @@ const rutas: Record<RecursoAdmin, string> = {
   documentos: '/documentos',
   calendario: '/calendario',
   personas: '/personas',
+  'cuerpo-docente': '/cuerpo-docente',
 };
 
 export function claveRegistro(recurso: RecursoAdmin, registro: RegistroAdmin): string {

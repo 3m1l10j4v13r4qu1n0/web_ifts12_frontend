@@ -3,79 +3,78 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarDocumentos, listarPersonas } from '../api/services/contenido.service';
 import InstitucionalPage from '../pages/InstitucionalPage';
 import { renderConRouter } from '../test-utils';
+import type { PersonaApi } from '../types/api/contenido.schema';
 
 vi.mock('../api/services/contenido.service');
 
-const renderizar = () => renderConRouter(<InstitucionalPage />, { ruta: '/institucional' });
+const persona = (
+  id: number,
+  nombre: string,
+  grupo: string,
+  cargo: string | null = null,
+): PersonaApi => ({
+  id,
+  nombre,
+  grupo,
+  cargo,
+  orden: id,
+});
 
 describe('InstitucionalPage', () => {
   beforeEach(() => {
     vi.mocked(listarPersonas)
       .mockReset()
       .mockResolvedValue([
-        { id: 1, nombre: 'Persona Rectoría', cargo: 'Rectora', grupo: 'autoridades', orden: 1 },
-        {
-          id: 2,
-          nombre: 'Persona Consejo',
-          cargo: 'Consejo Directivo',
-          grupo: 'consejo_directivo',
-          orden: 1,
-        },
+        persona(1, 'Natalia Chebitelli', 'autoridades', 'Rectora'),
+        persona(2, 'Facundo Mussaccia', 'autoridades', 'Secretario Académico'),
+        persona(3, 'Edith Olmedo Carmona', 'consejo_directivo'),
+        persona(4, 'Clara Moroni', 'equipo_pedagogico', 'Tutora'),
+        persona(5, 'Lorena Cini', 'bedelia', 'Bedelía'),
       ]);
-    vi.mocked(listarDocumentos)
-      .mockReset()
-      .mockResolvedValue([
-        {
-          id: 9,
-          titulo: 'Código de Convivencia del IFTS N.º 12',
-          descripcion: null,
-          seccion: 'institucional',
-          tipo: 'normativa',
-          carrera_id: null,
-          plan_estudio_id: null,
-          url: '/api/v1/archivos/3/codigo.pdf',
-          archivo: {
-            id: 3,
-            nombre_original: 'codigo.pdf',
-            tipo_mime: 'application/pdf',
-            tamano_bytes: 134047,
-            url: '/api/v1/archivos/3/codigo.pdf',
-          },
-          fecha_actualizacion: null,
-          orden: 1,
-        },
-      ]);
+    vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra nombres y cargos por grupo desde la API', async () => {
-    renderizar();
-    expect(await screen.findByRole('heading', { name: 'Autoridades' })).toBeInTheDocument();
-    expect(screen.getByText('Persona Rectoría')).toBeInTheDocument();
+  it('muestra la barra de secciones con las seis anclas del menú', () => {
+    renderConRouter(<InstitucionalPage />, { ruta: '/institucional' });
+    for (const id of [
+      'b-nosotros',
+      'b-autoridades',
+      'b-plantel',
+      'b-estudios',
+      'b-convivencia',
+      'b-enlaces',
+    ]) {
+      expect(document.getElementById(id)).not.toBeNull();
+    }
+  });
+
+  it('publica autoridades y plantel desde la API, con el nombre cargado (Mussaccia)', async () => {
+    renderConRouter(<InstitucionalPage />, { ruta: '/institucional' });
+    expect(await screen.findByText('Natalia Chebitelli')).toBeInTheDocument();
     expect(screen.getByText('Rectora')).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Consejo Directivo' })).toBeInTheDocument();
+    expect(screen.getByText('Facundo Mussaccia')).toBeInTheDocument();
+    const plantel = document.getElementById('b-plantel') as HTMLElement;
+    expect(within(plantel).getByText('Clara Moroni · Tutora')).toBeInTheDocument();
+    expect(within(plantel).getByRole('heading', { name: 'Equipo de Bedelía' })).toBeInTheDocument();
   });
 
-  it('no inventa la historia: queda con mensaje de proceso', () => {
-    renderizar();
-    expect(screen.getByText(/publica el texto de historia y presentación/)).toBeInTheDocument();
+  it('no dice “está redactando”: marca Historia y misión como pendiente de envío', () => {
+    renderConRouter(<InstitucionalPage />, { ruta: '/institucional' });
+    expect(
+      screen.getByText('El texto de Historia y misión está pendiente de envío por el instituto.'),
+    ).toBeInTheDocument();
+    expect(screen.queryByText(/redactando/)).toBeNull();
   });
 
-  it('enlaza el Código de Convivencia descargable', async () => {
-    renderizar();
-    const lista = await screen.findByRole('list', { name: 'Normativa institucional' });
-    expect(within(lista).getByText('Código de Convivencia del IFTS N.º 12')).toBeInTheDocument();
-    expect(within(lista).getByRole('link', { name: /Descargar/ })).toHaveAttribute(
-      'href',
-      '/api/v1/archivos/3/codigo.pdf',
+  it('distingue error de personas y vacío de normativa', async () => {
+    vi.mocked(listarPersonas).mockRejectedValue(new Error('caído'));
+    renderConRouter(<InstitucionalPage />, { ruta: '/institucional' });
+    expect((await screen.findAllByRole('alert'))[0]).toHaveTextContent(
+      'No pudimos cargar las autoridades',
     );
-  });
-
-  it('muestra el estado vacío honesto si no hay personas cargadas', async () => {
-    vi.mocked(listarPersonas).mockResolvedValue([]);
-    renderizar();
     expect(
       await screen.findByText(
-        'El instituto publica los nombres y cargos cuando estén verificados.',
+        /Régimen de Estudios y Enseñanza se publica cuando el instituto lo envíe/,
       ),
     ).toBeInTheDocument();
   });

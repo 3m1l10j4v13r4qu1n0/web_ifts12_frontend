@@ -1,46 +1,39 @@
-import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { screen } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { listarFaqs } from '../api/services/contenido.service';
 import ContactoPage from '../pages/ContactoPage';
 import { renderConRouter } from '../test-utils';
 
-const renderizar = () => renderConRouter(<ContactoPage />, { ruta: '/contacto' });
+vi.mock('../api/services/contenido.service');
+vi.mock('../api/services/contacto.service');
 
 describe('ContactoPage', () => {
-  it('muestra domicilio y horario validados por el instituto', () => {
-    renderizar();
-    const datos = screen.getByRole('region', { name: 'Datos institucionales' });
-    expect(within(datos).getByText('Misiones 26, Ciudad de Buenos Aires')).toBeInTheDocument();
-    expect(
-      within(datos).getByText(/Lunes a viernes de 9:00 a 13:00 h y de 18:30 a 22:30 h/),
-    ).toBeInTheDocument();
-    expect(screen.queryByText(/nocturn/i)).toBeNull();
+  beforeEach(() => {
+    vi.stubEnv('VITE_CONTACTO_HABILITADO', 'true');
+    vi.mocked(listarFaqs).mockReset().mockResolvedValue([]);
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it('muestra domicilio, horario y correo pendiente sin inventarlo', () => {
+    renderConRouter(<ContactoPage />, { ruta: '/contacto' });
+    expect(screen.getByText('Misiones 26, Ciudad de Buenos Aires')).toBeInTheDocument();
+    expect(screen.getByText(/9:00 a 13:00 h y de 18:30 a 22:30 h/)).toBeInTheDocument();
+    expect(screen.getByText('Próximamente')).toBeInTheDocument();
   });
 
-  it('mantiene el formulario con asunto y privacidad, sin la opción Tutorías', () => {
-    renderizar();
-    expect(screen.getByRole('heading', { name: 'Escribinos' })).toBeInTheDocument();
-    const asunto = screen.getByLabelText('Asunto');
-    expect(within(asunto).queryByRole('option', { name: 'Tutorías' })).toBeNull();
-    expect(screen.getByLabelText('Acepto la política de privacidad')).toBeInTheDocument();
+  it('tiene el formulario con asunto y privacidad, sin opción Tutorías', () => {
+    renderConRouter(<ContactoPage />, { ruta: '/contacto' });
+    expect(screen.getByLabelText(/Asunto/)).toBeInTheDocument();
+    expect(screen.getByLabelText(/Acepto la/)).toBeInTheDocument();
+    expect(screen.queryByRole('option', { name: /Tutor/ })).toBeNull();
   });
 
-  it('muestra el mapa de la zona y el transporte cercano', () => {
-    renderizar();
-    expect(screen.getByTitle(/Mapa de referencia de la zona de Once/)).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Cómo llegar/ })).toHaveAttribute('target', '_blank');
-    const colectivos = screen.getByRole('list', { name: 'Líneas de colectivo cercanas' });
-    expect(within(colectivos).getAllByRole('listitem')).toHaveLength(36);
-    expect(screen.getByText('Línea H: estación Plaza Once')).toBeInTheDocument();
-  });
-
-  it('responde cómo contactar a tutorías con el correo de la tutora', () => {
-    renderizar();
-    expect(
-      screen.getByRole('button', { name: '¿Cómo contacto al equipo de tutorías?' }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Escribí a la tutora' })).toHaveAttribute(
+  it('deriva las consultas de tutorías a la sección Tutorías y muestra el mapa', () => {
+    renderConRouter(<ContactoPage />, { ruta: '/contacto' });
+    expect(screen.getByRole('link', { name: /Escribí a la tutora/ })).toHaveAttribute(
       'href',
       '/tutorias',
     );
+    expect(screen.getByRole('img', { name: /Esquema de ubicación/ })).toBeInTheDocument();
   });
 });

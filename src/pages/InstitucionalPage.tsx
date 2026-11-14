@@ -1,257 +1,258 @@
-import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import ListaDocumentos from '../components/ui/ListaDocumentos';
-import Revelar from '../components/ui/Revelar';
+import { Link } from 'react-router-dom';
+import { DocumentosDiseno } from '../components/diseno/Documentos';
+import {
+  Bloque,
+  Cargando,
+  EncabezadoDiseno,
+  ErrorCarga,
+  type Estilo,
+  Nota,
+  SubNav,
+  Tarjeta,
+} from '../components/diseno/Kit';
+import { SUBSECCIONES_INSTITUCIONAL } from '../components/layout/Header';
 import { useDocumentos, usePersonas } from '../hooks/useContenidoPublico';
 import type { PersonaApi } from '../types/api/contenido.schema';
 
-/** Grupos de personas del archivo «Nosotros» del instituto, en el orden del documento. */
-const GRUPOS: { id: string; titulo: string }[] = [
-  { id: 'autoridades', titulo: 'Autoridades' },
-  { id: 'consejo_directivo', titulo: 'Consejo Directivo' },
-  { id: 'equipo_pedagogico', titulo: 'Asesoría pedagógica y tutoría' },
-  { id: 'jtp', titulo: 'Jefes de Trabajos Prácticos (JTP)' },
-  { id: 'atp', titulo: 'Ayudantes de Trabajo Práctico (ATP)' },
-  { id: 'bedelia', titulo: 'Equipo de Bedelía' },
-  { id: 'administrativo', titulo: 'Plantel administrativo' },
+/** Grupos del archivo «Nosotros» del instituto, en el orden del documento. */
+const GRUPOS_PLANTEL: { id: string; titulo: string; color: string }[] = [
+  { id: 'equipo_pedagogico', titulo: 'Asesoría pedagógica y tutoría', color: '#1d7aa3' },
+  { id: 'jtp', titulo: 'Jefes de Trabajos Prácticos (JTP)', color: '#22a650' },
+  { id: 'atp', titulo: 'Ayudantes de Trabajos Prácticos (ATP)', color: '#4aa3d4' },
+  { id: 'bedelia', titulo: 'Equipo de Bedelía', color: '#0b2c5e' },
+  { id: 'administrativo', titulo: 'Plantel administrativo', color: '#1e8a7e' },
 ];
+const COLORES_AUTORIDADES = ['#2f61d6', '#1d7aa3', '#1e8a7e'];
 
-/**
- * Estructura de autoridades del export `07 · Institucional`. Anotación del diseño (comentario
- * UX/UI, no es copy visible): "Ejemplos de cargo = estructura, no dato (B7)" y "PENDIENTE
- * INSTITUCIONAL · validar con Nosotros/Drive (B7)": los tres bloques son la estructura del
- * diseño, no nombres ni cargos reales.
- */
-
-/**
- * Filas de la tabla Bedelía del export (RF-29). Anotación del diseño (comentario UX/UI, no es
- * copy visible): "Pendiente definir si se publican datos individuales o información genérica
- * del rol" y celdas "PENDIENTE": no hay datos oficiales publicados y no se inventan.
- */
-const FILAS_BEDELIA: {
-  id: string;
-  anio: string;
-  bedel: string;
-  horario: string;
-  contacto: string;
-}[] = [
-  {
-    id: 'anio-1',
-    anio: '1.er año',
-    bedel: 'PENDIENTE',
-    horario: 'PENDIENTE',
-    contacto: 'PENDIENTE',
-  },
-  {
-    id: 'anio-2',
-    anio: '2.º año',
-    bedel: 'PENDIENTE',
-    horario: 'PENDIENTE',
-    contacto: 'PENDIENTE',
-  },
-  {
-    id: 'anio-3',
-    anio: '3.er año',
-    bedel: 'PENDIENTE',
-    horario: 'PENDIENTE',
-    contacto: 'PENDIENTE',
-  },
-];
-
-/**
- * Documentos de Normativa del export (RF-20). Anotación del diseño (comentario UX/UI, no es
- * copy visible): "Archivo oficial PENDIENTE · PDF" + botón "Descargar". Los archivos todavía
- * no existen: se muestran como mensaje de proceso con la descarga deshabilitada (patrón de T4).
- */
-/**
- * Enlaces de interés institucional del export (RF-33). Anotación del diseño (comentario UX/UI,
- * no es copy visible): "Externo · URL PENDIENTE": las URLs oficiales siguen pendientes y no se
- * inventan.
- */
-const ENLACES_INSTITUCIONALES = [
-  { id: 'ciudad-bilingue', titulo: 'Ciudad Bilingüe' },
-  { id: 'centro-simulacion', titulo: 'Centro de Simulación' },
-];
-
-function TarjetaPersona({ persona }: { persona: PersonaApi }) {
+function Grupo({
+  titulo,
+  color,
+  personas,
+  conCargo = false,
+}: {
+  titulo: string;
+  color: string;
+  personas: PersonaApi[];
+  conCargo?: boolean;
+}) {
+  if (personas.length === 0) return null;
   return (
-    <li className="tarjeta-elevable rounded-xl border border-borde-suave bg-white p-5 shadow-suave">
-      <h4 className="text-base font-semibold text-texto">{persona.nombre}</h4>
-      {persona.cargo && <p className="mt-1 text-sm text-texto-suave">{persona.cargo}</p>}
-    </li>
+    <div className="grp" data-r="" style={{ '--c': color } as Estilo}>
+      <h3>
+        <i aria-hidden="true" />
+        {titulo}
+      </h3>
+      <ul className="names" style={{ listStyle: 'none' }}>
+        {personas.map((p) => (
+          <li key={p.id} style={{ display: 'contents' }}>
+            <span>{conCargo && p.cargo ? `${p.nombre} · ${p.cargo}` : p.nombre}</span>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
 
+/** Institucional: personas (API), normativa (documentos) y enlaces. */
 function InstitucionalPage() {
   const personas = usePersonas();
   const normativa = useDocumentos({ seccion: 'institucional' });
-  const lista = personas.data ?? [];
+  const lista = (personas.data ?? []).slice().sort((a, b) => a.orden - b.orden);
+  const de = (grupo: string) => lista.filter((p) => p.grupo === grupo);
+  const autoridades = de('autoridades');
+  const estadoPersonas = personas.isPending ? (
+    <Cargando que="las autoridades y el plantel" />
+  ) : personas.isError ? (
+    <ErrorCarga que="las autoridades y el plantel" alReintentar={() => void personas.refetch()} />
+  ) : null;
+  const docs = normativa.data ?? [];
+  const esEstudios = (titulo: string) => /r[eé]gimen de estudios/i.test(titulo);
+
   return (
-    <main className="min-h-screen">
-      <EncabezadoPagina
-        breadcrumb={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Institucional' }]}
+    <main>
+      <EncabezadoDiseno
+        migas={[{ etiqueta: 'Institucional' }]}
         eyebrow="El instituto"
-        seccion="rojo"
         titulo="Institucional"
-        descripcion="Historia, autoridades, bedelía, normativa y enlaces de interés del IFTS N.º 12."
+        color="#2f61d6"
+        bajada="Historia, autoridades, plantel, normativa y enlaces de interés del IFTS N.º 12."
       />
-
-      {/*
-        Anotaciones del diseño (comentario UX/UI, no es copy visible): las refs de la bajada
-        original "(RF-18 · RF-19 · RF-20 · RF-29 · RF-33)" no se renderizan (guard
-        anti-anotaciones).
-      */}
-      <div className="mx-auto max-w-contenido space-y-14 px-4 py-12">
-        <section aria-labelledby="titulo-historia">
-          <h2 id="titulo-historia" className="text-2xl font-bold text-texto">
-            Historia del IFTS N.º 12
-          </h2>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible): "Texto de historia y
-            presentación del instituto · PENDIENTE INSTITUCIONAL (I6)" y "PENDIENTE
-            INSTITUCIONAL · historia oficial". El texto oficial todavía no existe: se muestra
-            como mensaje de proceso (no se inventa contenido).
-          */}
-          <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
-            El instituto publica el texto de historia y presentación cuando esté validado por el
-            equipo institucional.
-          </p>
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible):
-            "Foto institucional · PENDIENTE (M1)". La imagen todavía no existe.
-          */}
-          <div className="mt-4 rounded-xl border border-dashed border-borde bg-fondo p-6 text-sm text-texto-suave">
-            La foto institucional se publica cuando esté disponible.
-          </div>
-        </section>
-
-        <section aria-labelledby="titulo-autoridades">
-          <h2 id="titulo-autoridades" className="text-2xl font-bold text-texto">
-            Nosotros
-          </h2>
-          <p className="mt-2 text-texto-suave">
-            Autoridades, Consejo Directivo y equipos del instituto.
-          </p>
-          {personas.isPending ? (
-            <p role="status" className="mt-6 text-sm text-texto-suave">
-              Cargando…
-            </p>
-          ) : personas.isError ? (
-            <p role="alert" className="mt-6 rounded-xl border border-red-200 bg-red-50 p-4 text-sm">
-              No se pudo consultar la información institucional. Volvé a cargar la página.
-            </p>
-          ) : lista.length === 0 ? (
-            <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
-              El instituto publica los nombres y cargos cuando estén verificados.
-            </p>
-          ) : (
-            <div className="mt-6 space-y-10">
-              {GRUPOS.map((grupo) => {
-                const integrantes = lista.filter((persona) => persona.grupo === grupo.id);
-                if (integrantes.length === 0) return null;
-                return (
-                  <Revelar key={grupo.id}>
-                    <h3 className="text-lg font-semibold text-texto">{grupo.titulo}</h3>
-                    <ul className="mt-4 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                      {integrantes.map((persona) => (
-                        <TarjetaPersona key={persona.id} persona={persona} />
-                      ))}
-                    </ul>
-                  </Revelar>
-                );
-              })}
-            </div>
-          )}
-        </section>
-
-        <section aria-labelledby="titulo-bedelia">
-          <h2 id="titulo-bedelia" className="text-2xl font-bold text-texto">
-            Bedelía
-          </h2>
-          <p className="mt-2 text-texto-suave">Horarios y puntos de contacto por año.</p>
-
-          <div className="mt-6 overflow-x-auto rounded-xl border border-borde-suave bg-white">
-            <table className="w-full border-collapse text-left text-sm">
-              <caption className="sr-only">Datos de bedelía por año de cursada</caption>
-              <thead className="bg-fondo">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Año / carrera
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Bedel/a
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Horario
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold text-texto">
-                    Contacto
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {FILAS_BEDELIA.map((fila) => (
-                  <tr key={fila.id} className="border-t border-borde-suave">
-                    <th scope="row" className="px-4 py-3 align-top font-medium text-texto">
-                      {fila.anio}
-                    </th>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.bedel}</td>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.horario}</td>
-                    <td className="px-4 py-3 align-top text-texto-suave">{fila.contacto}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </section>
-
-        <section aria-labelledby="titulo-normativa">
-          <h2 id="titulo-normativa" className="text-2xl font-bold text-texto">
-            Normativa
-          </h2>
-          <p className="mt-2 text-texto-suave">
-            Régimen de Convivencia: código que rige la relación entre estudiantes, cuerpo docente y
-            bedelía.
-          </p>
-
-          <ListaDocumentos
-            documentos={normativa.data ?? []}
-            cargando={normativa.isPending}
-            error={normativa.isError}
-            etiqueta="Normativa institucional"
-            mensajeVacio="La normativa institucional se publica cuando esté disponible."
+      <SubNav
+        items={SUBSECCIONES_INSTITUCIONAL.map(
+          ([etiqueta, ancla]) => [ancla, etiqueta] as [string, string],
+        )}
+      />
+      <Bloque
+        id="b-nosotros"
+        lateral={{
+          eyebrow: 'Nosotros',
+          titulo: 'Historia y misión',
+          texto:
+            'Historia, misión institucional y rol del IFTS N.º 12 en el sistema de educación pública técnica superior de CABA.',
+          color: '#2f61d6',
+        }}
+      >
+        <Nota>El texto de Historia y misión está pendiente de envío por el instituto.</Nota>
+        <div className="cards" style={{ marginTop: 16 }}>
+          <Tarjeta
+            datos={{
+              icono: 'star',
+              titulo: 'Historia',
+              texto: 'Origen y recorrido del instituto.',
+              color: '#2f61d6',
+              pendiente: 'Pendiente',
+            }}
           />
-          <p className="mt-3 text-sm text-texto-suave">
-            Régimen de Estudios y Enseñanza (asistencias, regularidad, promociones y turnos de
-            exámenes finales): el documento se publica cuando el instituto lo envíe.
-          </p>
-        </section>
-
-        <section aria-labelledby="titulo-enlaces">
-          <h2 id="titulo-enlaces" className="text-2xl font-bold text-texto">
-            Enlaces de interés institucional
-          </h2>
-          <p className="mt-2 text-texto-suave">Enlaces externos.</p>
-
-          <ul className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {ENLACES_INSTITUCIONALES.map((enlace) => (
-              <li
-                key={enlace.id}
-                className="flex flex-col rounded-xl border border-borde-suave bg-white p-5 shadow-suave"
-              >
-                <h3 className="text-base font-semibold text-texto">{enlace.titulo}</h3>
-                <div className="mt-4">
-                  <span
-                    aria-disabled="true"
-                    className="inline-flex min-h-11 items-center rounded-md border border-borde bg-fondo px-3 text-sm font-medium text-texto-suave"
+          <Tarjeta
+            indice={1}
+            datos={{
+              icono: 'spark',
+              titulo: 'Misión institucional',
+              texto: 'Propósito y valores del IFTS N.º 12.',
+              color: '#1d7aa3',
+              pendiente: 'Pendiente',
+            }}
+          />
+          <Tarjeta
+            indice={2}
+            datos={{
+              icono: 'building',
+              titulo: 'Rol en el sistema',
+              texto: 'El IFTS N.º 12 en la educación pública técnica superior de CABA.',
+              color: '#1e8a7e',
+              pendiente: 'Pendiente',
+            }}
+          />
+        </div>
+      </Bloque>
+      <Bloque
+        id="b-autoridades"
+        lateral={{
+          eyebrow: 'Autoridades',
+          titulo: 'Equipo de conducción y Consejo Directivo',
+          color: '#1d7aa3',
+        }}
+      >
+        {estadoPersonas ?? (
+          <>
+            {autoridades.length > 0 && (
+              <div className="lead-card">
+                {autoridades.map((a, i) => (
+                  <div
+                    key={a.id}
+                    className="lc"
+                    data-r=""
+                    style={
+                      {
+                        '--d': `${(i * 0.08).toFixed(2)}s`,
+                        '--c': COLORES_AUTORIDADES[i % 3],
+                      } as Estilo
+                    }
                   >
-                    Enlace oficial próximamente
-                  </span>
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
+                    <span className="orbx" aria-hidden="true" />
+                    <small>{a.cargo}</small>
+                    <b>{a.nombre}</b>
+                  </div>
+                ))}
+              </div>
+            )}
+            <Grupo titulo="Consejo Directivo" color="#2f61d6" personas={de('consejo_directivo')} />
+            {autoridades.length === 0 && de('consejo_directivo').length === 0 && (
+              <Nota>Las autoridades todavía no están publicadas.</Nota>
+            )}
+          </>
+        )}
+      </Bloque>
+      <Bloque
+        id="b-plantel"
+        lateral={{
+          eyebrow: 'Plantel',
+          titulo: 'Plantel administrativo',
+          texto: 'Equipo pedagógico, de cátedra y de bedelía.',
+          color: '#1e8a7e',
+        }}
+      >
+        {estadoPersonas ??
+          GRUPOS_PLANTEL.map((g) => (
+            <Grupo
+              key={g.id}
+              titulo={g.titulo}
+              color={g.color}
+              personas={de(g.id)}
+              conCargo={g.id === 'equipo_pedagogico'}
+            />
+          ))}
+      </Bloque>
+      <Bloque
+        id="b-estudios"
+        lateral={{
+          eyebrow: 'Normativa',
+          titulo: 'Régimen de Estudios y Enseñanza',
+          texto:
+            'Reglamentación académica sobre asistencias, condiciones de regularidad, promociones y turnos de exámenes finales.',
+          color: '#22a650',
+        }}
+      >
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <DocumentosDiseno
+            consulta={normativa}
+            documentos={docs.filter((d) => esEstudios(d.titulo))}
+            vacio="El documento del Régimen de Estudios y Enseñanza se publica cuando el instituto lo envíe."
+          />
+          <Nota>
+            Las condiciones de regularidad (asistencia y aprobación) están explicadas en las{' '}
+            <Link className="lnk" to="/faq">
+              preguntas frecuentes
+            </Link>
+            .
+          </Nota>
+        </div>
+      </Bloque>
+      <Bloque
+        id="b-convivencia"
+        lateral={{
+          eyebrow: 'Normativa',
+          titulo: 'Régimen de Convivencia',
+          texto:
+            'Código de convivencia institucional que rige la relación entre la comunidad educativa: estudiantes, cuerpo docente y bedelía.',
+          color: '#0b2c5e',
+        }}
+      >
+        <DocumentosDiseno
+          consulta={normativa}
+          documentos={docs.filter((d) => !esEstudios(d.titulo))}
+          vacio="La normativa de convivencia se publica cuando esté disponible."
+        />
+      </Bloque>
+      <Bloque
+        id="b-enlaces"
+        lateral={{
+          eyebrow: 'Enlaces',
+          titulo: 'Enlaces de interés institucional',
+          texto: 'Enlaces externos.',
+          color: '#4aa3d4',
+        }}
+      >
+        <div className="cards">
+          <Tarjeta
+            datos={{
+              icono: 'spark',
+              titulo: 'Ciudad Bilingüe',
+              color: '#2f61d6',
+              pendiente: 'Enlace oficial a confirmar',
+            }}
+          />
+          <Tarjeta
+            indice={1}
+            datos={{
+              icono: 'building',
+              titulo: 'Centro de Simulación',
+              color: '#1d7aa3',
+              pendiente: 'Enlace oficial a confirmar',
+            }}
+          />
+        </div>
+      </Bloque>
     </main>
   );
 }

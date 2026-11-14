@@ -10,6 +10,8 @@ export const zNovedadDto = z.object({
   cuerpo: z.string().nullable(),
   fecha: z.string().nullable(),
   imagen_url: z.string().nullable(),
+  imagen_alt: z.string().nullable().optional(),
+  categoria: z.string().nullable().optional(),
   destacado: z.boolean(),
 });
 

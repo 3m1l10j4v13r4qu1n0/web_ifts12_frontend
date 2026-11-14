@@ -11,7 +11,7 @@ import type { PaginaApi } from './types/api/paginacion.types';
  * Fixtures del DTO que devuelve el backend (`app.py:62-92`, `models.py:26-64`), con los
  * nombres de campo reales: `snake_case` y `id` numérico.
  *
- * Se declaran acá, y no se importan de `src/constants/mock-data.ts`, a propósito: los tests
+ * Se declaran acá a propósito: los tests
  * de las páginas que ya consumen la API tienen que comprobar que el **DTO** real se renderiza
  * bien, no que el mock siga renderizándose. Los mocks de la app quedan para lo que sigue en
  * datos simulados.

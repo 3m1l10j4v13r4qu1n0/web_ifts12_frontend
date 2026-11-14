@@ -1,174 +1,175 @@
-import { ExternalLink } from 'lucide-react';
-import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import AvisoCarga from '../components/ui/AvisoCarga';
-import AvisoError from '../components/ui/AvisoError';
-import Button from '../components/ui/Button';
+import { DocumentosDiseno } from '../components/diseno/Documentos';
+import Icono from '../components/diseno/Icono';
+import {
+  Bloque,
+  Cargando,
+  EncabezadoDiseno,
+  ErrorCarga,
+  type Estilo,
+  Pendiente,
+  Tarjeta,
+} from '../components/diseno/Kit';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
-import Revelar from '../components/ui/Revelar';
 import { ENLACES } from '../constants/enlaces';
-import { useFaqs } from '../hooks/useContenidoPublico';
+import { useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
 
-/**
- * Preguntas guía de "Inscripción a las tecnicaturas" (devolución de Edith, 13/11/2026). Los
- * textos se leen de la API (`GET /faqs?categoria=ingresantes`); acá solo se fija el orden de
- * las tres preguntas que el instituto pidió mostrar abiertas, con sus enlaces.
- */
-const PREGUNTAS_GUIA = [
-  '¿Cómo puedo inscribirme en una de las tecnicaturas del IFTS N.º 12?',
-  '¿Qué requisitos necesito para preinscribirme?',
-  '¿Dónde puedo realizar la preinscripción?',
-];
-
-function EnlaceOficial({
-  href,
-  etiqueta,
-  pendiente,
-}: {
-  href: string;
-  etiqueta: string;
-  pendiente: string;
-}) {
-  if (href === '') {
-    return (
-      <p className="mt-4 inline-flex min-h-11 items-center rounded-md border border-dashed border-borde bg-fondo px-4 text-sm text-texto-suave">
-        {pendiente}
-      </p>
-    );
-  }
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="mt-4 inline-flex min-h-11 items-center gap-2 rounded-md bg-acento-600 px-5 text-sm font-medium text-white transition-colors hover:bg-acento-700"
-    >
-      {etiqueta}
-      <ExternalLink aria-hidden="true" className="h-4 w-4" />
-      <span className="sr-only">(abre el sitio oficial en otra pestaña)</span>
-    </a>
-  );
-}
-
+/** Ingresantes: requisitos, preinscripción GCBA y preguntas de ingreso (API). */
 function IngresantesPage() {
-  const { faqs, cargando, error, recargar } = useFaqs('ingresantes');
-  const guia = PREGUNTAS_GUIA.map((pregunta) =>
-    faqs.find((faq) => faq.pregunta === pregunta),
-  ).filter((faq) => faq !== undefined);
-  const otras = faqs.filter((faq) => !PREGUNTAS_GUIA.includes(faq.pregunta));
-
+  const faqs = useFaqs('ingresantes');
+  const documentos = useDocumentos({ seccion: 'ingresantes' });
   return (
-    <main className="min-h-screen">
-      <EncabezadoPagina
-        breadcrumb={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Ingresantes' }]}
+    <main>
+      <EncabezadoDiseno
+        migas={[{ etiqueta: 'Ingresantes' }]}
         eyebrow="Ingresantes"
-        seccion="verde"
         titulo="Ingresantes"
-        descripcion="Cómo inscribirte a las tecnicaturas del IFTS N.º 12: requisitos, preinscripción y preguntas frecuentes."
+        color="#2f61d6"
+        bajada="Requisitos y pasos para preinscribirte en una tecnicatura del IFTS N.º 12."
       />
-
-      <div className="mx-auto max-w-contenido space-y-14 px-4 py-12">
-        {/*
-          El listado de carreras se quitó de esta sección por pedido del instituto (confundía
-          la navegación). Las carreras siguen en /carreras y en la Home.
-        */}
-        <aside
-          aria-label="Sobre la inscripción"
-          className="rounded-xl border border-borde-suave bg-fondo p-6"
-        >
-          <p className="text-sm text-texto-suave">
-            La inscripción se realiza en el sitio oficial del Gobierno de la Ciudad. Este sitio
-            informa el recorrido; no inscribe.
-          </p>
-        </aside>
-
-        <section aria-labelledby="titulo-inscripcion">
-          <h2 id="titulo-inscripcion" className="text-2xl font-bold text-texto">
-            Inscripción a las tecnicaturas
-          </h2>
-          {cargando ? (
-            <AvisoCarga que="la información de inscripción" />
-          ) : error !== null ? (
-            <AvisoError
-              que="la información de inscripción"
-              mensaje={error}
-              alReintentar={recargar}
+      <Bloque
+        id="b-requisitos"
+        sinBorde
+        lateral={{
+          eyebrow: 'Requisitos',
+          titulo: '¿Qué necesito?',
+          texto: 'Documentación para la preinscripción.',
+          color: '#2f61d6',
+        }}
+      >
+        <div className="cards">
+          <Tarjeta
+            datos={{
+              icono: 'award',
+              titulo: 'Título secundario',
+              texto:
+                'Título o certificado de título en trámite vigente. Si terminaste el secundario en el extranjero, también la convalidación de tu título.',
+              color: '#2f61d6',
+            }}
+          />
+          <Tarjeta
+            indice={1}
+            datos={{
+              icono: 'user',
+              titulo: 'Documento de identidad',
+              texto:
+                'DNI argentino. Estudiantes extranjeros: pasaporte o documentación equivalente, según corresponda.',
+              color: '#1d7aa3',
+            }}
+          />
+        </div>
+      </Bloque>
+      <section className="bloque" aria-labelledby="t-preinscripcion">
+        <div className="wrap">
+          <div
+            className="cardlink"
+            data-r="s"
+            style={{
+              borderRadius: 30,
+              padding: 'clamp(28px,4vw,48px)',
+              background: 'linear-gradient(130deg,var(--blue),var(--navy))',
+              color: '#fff',
+              position: 'relative',
+              overflow: 'hidden',
+              display: 'flex',
+              justifyContent: 'space-between',
+              alignItems: 'center',
+              gap: 24,
+              flexWrap: 'wrap',
+            }}
+          >
+            <div
+              className="sphere b"
+              aria-hidden="true"
+              style={{ width: 200, height: 200, right: -60, top: -80, opacity: 0.5 }}
             />
-          ) : guia.length === 0 ? (
-            <p className="mt-6 rounded-xl border border-borde-suave bg-white p-6 text-texto-suave">
-              La información de inscripción se publica cuando el instituto la cargue.
-            </p>
-          ) : (
-            <ol className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-3">
-              {guia.map((faq, posicion) => (
-                <Revelar
-                  as="li"
-                  key={faq.id}
-                  retraso={posicion * 80}
-                  className="tarjeta-elevable flex flex-col rounded-xl border border-borde-suave bg-white p-6 shadow-suave"
+            <div style={{ position: 'relative', maxWidth: 640 }}>
+              <span className="eyebrow" style={{ '--c': '#8fd0f0' } as Estilo}>
+                Preinscripción online
+              </span>
+              <h2
+                id="t-preinscripcion"
+                style={{
+                  color: '#fff',
+                  fontSize: 'clamp(30px,3.6vw,48px)',
+                  fontWeight: 800,
+                  margin: '12px 0',
+                }}
+              >
+                Inscribite desde el portal del Gobierno de la Ciudad
+              </h2>
+              <p style={{ color: '#d6ebf7' }}>
+                Sistema de preinscripción de la Agencia de Aprendizaje a lo Largo de la Vida ·
+                Educación Técnica Superior.
+              </p>
+            </div>
+            <div
+              style={{
+                position: 'relative',
+                display: 'flex',
+                flexDirection: 'column',
+                gap: 10,
+                alignItems: 'flex-start',
+              }}
+            >
+              {ENLACES.inscripcion ? (
+                <a
+                  className="btn"
+                  style={{ '--bg': '#fff', '--fg': 'var(--navy)' } as Estilo}
+                  href={ENLACES.inscripcion}
+                  target="_blank"
+                  rel="noopener noreferrer"
                 >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-acento-50 text-sm font-semibold text-acento-700"
-                  >
-                    {posicion + 1}
+                  Link de preinscripción{' '}
+                  <span className="ar" style={{ background: 'var(--navy)', color: '#fff' }}>
+                    <Icono nombre="ext" tamano={14} grosor={2.5} />
                   </span>
-                  <h3 className="mt-3 text-base font-semibold text-texto">{faq.pregunta}</h3>
-                  <div className="mt-2 flex-1 space-y-2 text-sm leading-relaxed text-texto-suave">
-                    {faq.respuesta.split('\n').map((parrafo) => (
-                      <p key={parrafo}>{parrafo}</p>
-                    ))}
-                  </div>
-                  {posicion === 0 && (
-                    <EnlaceOficial
-                      href={ENLACES.instructivoInscripcion}
-                      etiqueta="Ver el instructivo paso a paso"
-                      pendiente="Instructivo paso a paso: enlace próximamente"
-                    />
-                  )}
-                  {posicion === 2 && (
-                    <EnlaceOficial
-                      href={ENLACES.inscripcion}
-                      etiqueta="Ir a la preinscripción (GCBA)"
-                      pendiente="Enlace a la preinscripción: próximamente"
-                    />
-                  )}
-                </Revelar>
-              ))}
-            </ol>
-          )}
-        </section>
-
-        <section aria-labelledby="titulo-faq">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 id="titulo-faq" className="text-2xl font-bold text-texto">
-              Preguntas frecuentes de ingresantes
-            </h2>
-            <Button variante="fantasma" tamano="sm" href="/faq">
-              Ver todas las preguntas
-            </Button>
+                </a>
+              ) : (
+                <Pendiente>Enlace oficial a confirmar por el instituto</Pendiente>
+              )}
+              {ENLACES.instructivoInscripcion && (
+                <a
+                  className="lnk"
+                  style={{ '--c': '#8fd0f0' } as Estilo}
+                  href={ENLACES.instructivoInscripcion}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Instructivo paso a paso <Icono nombre="ext" tamano={16} grosor={2.2} />
+                </a>
+              )}
+            </div>
           </div>
-          <div className="mt-6">
-            {!cargando && error === null && <FaqAcordeon items={otras} mostrarCategoria={false} />}
-          </div>
-        </section>
-
-        <section
-          aria-labelledby="titulo-mas-info"
-          className="flex flex-col gap-4 rounded-xl border border-borde-suave bg-fondo p-6 sm:flex-row sm:items-center sm:justify-between"
+        </div>
+      </section>
+      {(documentos.isError || (documentos.data?.length ?? 0) > 0) && (
+        <Bloque
+          id="b-documentos"
+          lateral={{
+            eyebrow: 'Documentos',
+            titulo: 'Instructivos y formularios',
+            color: '#1e8a7e',
+          }}
         >
-          <div>
-            <h2 id="titulo-mas-info" className="text-lg font-semibold text-texto">
-              ¿Querés conocer las carreras?
-            </h2>
-            <p className="mt-1 text-sm text-texto-suave">
-              Plan de estudios, turno, horario y modalidad de cada tecnicatura.
-            </p>
-          </div>
-          <Button variante="secundario" href="/carreras">
-            Ver carreras
-          </Button>
-        </section>
-      </div>
+          <DocumentosDiseno consulta={documentos} vacio="" />
+        </Bloque>
+      )}
+      <Bloque
+        id="b-preguntas"
+        lateral={{
+          eyebrow: 'Preguntas',
+          titulo: 'Inscripción a las tecnicaturas',
+          color: '#2f61d6',
+        }}
+      >
+        {faqs.cargando ? (
+          <Cargando que="las preguntas" />
+        ) : faqs.error ? (
+          <ErrorCarga que="las preguntas" alReintentar={faqs.recargar} />
+        ) : (
+          <FaqAcordeon items={faqs.faqs} mostrarCategoria={false} />
+        )}
+      </Bloque>
     </main>
   );
 }

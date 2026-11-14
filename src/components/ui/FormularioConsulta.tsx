@@ -1,26 +1,24 @@
-import { useId, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useConsulta } from '../../hooks/useConsulta';
-import Checkbox from './Checkbox';
+import { Flecha } from '../diseno/Kit';
 import ModuloNoDisponible from './ModuloNoDisponible';
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-/**
- * Asuntos del select del formulario de Contacto (export `09 · Contacto`). "Tutorías" se quitó
- * por pedido del instituto: esas consultas van solo al correo de la tutora (ver /tutorias).
- */
+/** "Tutorías" no se ofrece: esas consultas van solo al correo de la tutora. */
 const ASUNTOS = ['Consulta general', 'Ingreso'];
 
 interface FormularioConsultaProps {
   titulo?: string;
-  /** Ayuda visible bajo el título (ej. "Campos obligatorios marcados con *."). */
   ayuda?: string;
-  /** Agrega el campo obligatorio Asunto (solo en `/contacto`, diseño `09 · Contacto`). */
   conAsunto?: boolean;
-  /** Agrega el checkbox obligatorio de política de privacidad (solo en `/contacto`). */
   conPrivacidad?: boolean;
-  /** Etiqueta del textarea: "Consulta" (consulta directa) o "Mensaje" (Contacto). */
   etiquetaMensaje?: string;
+  /** Variante del pie (fondo oscuro). */
+  oscuro?: boolean;
+  /** Oculta el título (cuando la página ya lo muestra). */
+  sinTitulo?: boolean;
 }
 
 interface ErroresCampos {
@@ -31,70 +29,79 @@ interface ErroresCampos {
   privacidad?: string;
 }
 
+/**
+ * Formulario compartido por Contacto y el pie. Corrige el error reproducido en la revisión
+ * (13/11): antes la maqueta vaciaba los campos y ocultaba el aviso sin guardar nada.
+ * Ahora: valida → envía a `POST /api/v1/contacto` → bloquea reenvíos mientras espera →
+ * si falla conserva lo escrito y muestra el error → solo limpia cuando la API confirma,
+ * y deja visible el aviso de “consulta registrada” (la API no envía correo).
+ */
 function FormularioConsulta({
-  titulo = 'Formulario de consulta directa',
+  titulo = '¿Tenés dudas? Escribinos',
   ayuda,
   conAsunto = false,
   conPrivacidad = false,
   etiquetaMensaje = 'Consulta',
+  oscuro = false,
+  sinTitulo = false,
 }: FormularioConsultaProps) {
-  const formularioId = useId();
+  const id = useId();
   const [nombre, setNombre] = useState('');
   const [correo, setCorreo] = useState('');
   const [asunto, setAsunto] = useState('');
   const [consulta, setConsulta] = useState('');
   const [privacidad, setPrivacidad] = useState(false);
   const [errores, setErrores] = useState<ErroresCampos>({});
+  const aviso = useRef<HTMLParagraphElement>(null);
   const { enviada, enviando, error, enviarConsulta, limpiarEstado } = useConsulta();
   const habilitado =
     import.meta.env.VITE_CONTACTO_HABILITADO !== undefined
-      ? import.meta.env.VITE_CONTACTO_HABILITADO === 'true' ||
-        import.meta.env.VITE_CONTACTO_HABILITADO === '1' ||
-        import.meta.env.VITE_CONTACTO_HABILITADO === 'on'
+      ? ['true', '1', 'on'].includes(import.meta.env.VITE_CONTACTO_HABILITADO)
       : !import.meta.env.PROD;
+
+  // Limpieza SOLO después de la confirmación de la API; el aviso queda visible.
+  useEffect(() => {
+    if (!enviada) return;
+    setNombre('');
+    setCorreo('');
+    setAsunto('');
+    setConsulta('');
+    setPrivacidad(false);
+    setErrores({});
+    aviso.current?.focus();
+  }, [enviada]);
+
+  useEffect(() => {
+    if (error) aviso.current?.focus();
+  }, [error]);
 
   function validar(): ErroresCampos {
     const campos: ErroresCampos = {};
-
-    if (nombre.trim() === '') {
-      campos.nombre = 'Completá tu nombre';
-    }
-    if (correo.trim() === '') {
-      campos.correo = 'Completá tu correo electrónico';
-    } else if (!EMAIL_RE.test(correo.trim())) {
-      campos.correo = 'Ingresá un correo electrónico válido';
-    }
-    if (conAsunto && asunto === '') {
-      campos.asunto = 'Seleccioná un asunto';
-    }
-    if (consulta.trim() === '') {
-      campos.consulta = `Escribí tu ${etiquetaMensaje.toLowerCase()}`;
-    }
-    if (conPrivacidad && !privacidad) {
-      campos.privacidad = 'Aceptá la política de privacidad';
-    }
-
+    if (nombre.trim() === '') campos.nombre = 'Completá tu nombre';
+    if (correo.trim() === '') campos.correo = 'Completá tu correo electrónico';
+    else if (!EMAIL_RE.test(correo.trim())) campos.correo = 'Ingresá un correo electrónico válido';
+    if (conAsunto && asunto === '') campos.asunto = 'Seleccioná un asunto';
+    if (consulta.trim() === '') campos.consulta = `Escribí tu ${etiquetaMensaje.toLowerCase()}`;
+    if (conPrivacidad && !privacidad) campos.privacidad = 'Aceptá la política de privacidad';
     return campos;
   }
 
   function enviar(evento: React.FormEvent<HTMLFormElement>) {
     evento.preventDefault();
+    if (!habilitado || enviando) return;
     limpiarEstado();
-
-    if (!habilitado) {
+    const invalidos = validar();
+    setErrores(invalidos);
+    const primero = Object.keys(invalidos)[0];
+    if (primero) {
+      document.getElementById(`${id}-${primero}`)?.focus();
       return;
     }
-
-    const camposInvalidos = validar();
-    setErrores(camposInvalidos);
-
-    if (Object.keys(camposInvalidos).length === 0) {
-      enviarConsulta({
-        nombre: nombre.trim(),
-        email: correo.trim(),
-        mensaje: asunto ? `${asunto}\n\n${consulta.trim()}` : consulta.trim(),
-      });
-    }
+    enviarConsulta({
+      nombre: nombre.trim(),
+      email: correo.trim(),
+      mensaje: asunto ? `${asunto}\n\n${consulta.trim()}` : consulta.trim(),
+    });
   }
 
   function limpiar() {
@@ -103,185 +110,140 @@ function FormularioConsulta({
     setAsunto('');
     setConsulta('');
     setPrivacidad(false);
-    setErrores({});
+    setErrores({}); // también retira aria-invalid
     limpiarEstado();
   }
 
-  const estadoInput = (invalido: boolean) =>
-    invalido
-      ? 'border-red-500 focus:border-red-500 focus:ring-red-500'
-      : 'border-borde focus:border-acento-600 focus:ring-acento-600';
+  const ErrorCampo = ({ campo }: { campo: keyof ErroresCampos }) =>
+    errores[campo] ? (
+      <span className="err" id={`${id}-${campo}-error`}>
+        {errores[campo]}
+      </span>
+    ) : null;
 
-  const claseControl = (invalido: boolean) =>
-    `mt-1 w-full rounded-lg border bg-white px-3 py-2 text-sm text-texto placeholder:text-texto-suave focus:outline-none focus:ring-1 ${estadoInput(invalido)}`;
+  const describir = (campo: keyof ErroresCampos) =>
+    errores[campo] ? `${id}-${campo}-error` : undefined;
 
-  return (
-    <section
-      aria-label={titulo}
-      className="w-full rounded-xl border border-borde-suave bg-white p-6 shadow-suave"
-    >
-      <h3 className="text-sm font-semibold uppercase tracking-wide text-texto">{titulo}</h3>
-      {ayuda !== undefined && <p className="mt-1 text-sm text-texto-suave">{ayuda}</p>}
-
+  const formulario = (
+    <form className="form" onSubmit={enviar} noValidate aria-busy={enviando}>
       {!habilitado && (
         <ModuloNoDisponible
           que="el envío de consultas"
           mensaje="El envío de consultas se habilita cuando el recurso esté disponible en el contrato de API."
-          className="mt-4"
         />
       )}
-
-      <form onSubmit={enviar} noValidate className="mt-4" aria-live="polite">
-        <fieldset disabled={!habilitado || enviando} className="space-y-4">
-          <div>
-            <label
-              htmlFor={`${formularioId}-nombre`}
-              className="block text-sm font-medium text-texto"
-            >
-              Nombre y apellido
-            </label>
+      <fieldset disabled={!habilitado || enviando} style={{ border: 0, display: 'grid', gap: 14 }}>
+        <legend className="sr">{titulo}</legend>
+        <div className="two">
+          <label htmlFor={`${id}-nombre`}>
+            Nombre y apellido *
             <input
-              id={`${formularioId}-nombre`}
-              type="text"
+              id={`${id}-nombre`}
+              autoComplete="name"
               maxLength={100}
               value={nombre}
-              onChange={(evento) => setNombre(evento.target.value)}
-              aria-invalid={errores.nombre !== undefined}
-              className={claseControl(errores.nombre !== undefined)}
+              onChange={(e) => setNombre(e.target.value)}
+              aria-invalid={errores.nombre ? true : undefined}
+              aria-describedby={describir('nombre')}
             />
-            {errores.nombre !== undefined && (
-              <p role="alert" className="mt-1 text-sm text-red-600">
-                {errores.nombre}
-              </p>
-            )}
-          </div>
-
-          <div>
-            <label
-              htmlFor={`${formularioId}-correo`}
-              className="block text-sm font-medium text-texto"
-            >
-              Correo electrónico
-            </label>
+            <ErrorCampo campo="nombre" />
+          </label>
+          <label htmlFor={`${id}-correo`}>
+            Correo electrónico *
             <input
-              id={`${formularioId}-correo`}
+              id={`${id}-correo`}
               type="email"
+              autoComplete="email"
               maxLength={120}
               value={correo}
-              onChange={(evento) => setCorreo(evento.target.value)}
-              aria-invalid={errores.correo !== undefined}
-              className={claseControl(errores.correo !== undefined)}
+              onChange={(e) => setCorreo(e.target.value)}
+              aria-invalid={errores.correo ? true : undefined}
+              aria-describedby={describir('correo')}
             />
-            {errores.correo !== undefined && (
-              <p role="alert" className="mt-1 text-sm text-red-600">
-                {errores.correo}
-              </p>
-            )}
-          </div>
-
-          {conAsunto && (
-            <div>
-              <label
-                htmlFor={`${formularioId}-asunto`}
-                className="block text-sm font-medium text-texto"
-              >
-                Asunto
-              </label>
-              <select
-                id={`${formularioId}-asunto`}
-                value={asunto}
-                onChange={(evento) => setAsunto(evento.target.value)}
-                aria-invalid={errores.asunto !== undefined}
-                className={claseControl(errores.asunto !== undefined)}
-              >
-                <option value="">Seleccionar asunto</option>
-                {ASUNTOS.map((opcion) => (
-                  <option key={opcion} value={opcion}>
-                    {opcion}
-                  </option>
-                ))}
-              </select>
-              {errores.asunto !== undefined && (
-                <p role="alert" className="mt-1 text-sm text-red-600">
-                  {errores.asunto}
-                </p>
-              )}
-            </div>
-          )}
-
+            <ErrorCampo campo="correo" />
+          </label>
+        </div>
+        {conAsunto && (
+          <label htmlFor={`${id}-asunto`}>
+            Asunto *
+            <select
+              id={`${id}-asunto`}
+              value={asunto}
+              onChange={(e) => setAsunto(e.target.value)}
+              aria-invalid={errores.asunto ? true : undefined}
+              aria-describedby={describir('asunto')}
+            >
+              <option value="">Seleccionar asunto</option>
+              {ASUNTOS.map((opcion) => (
+                <option key={opcion}>{opcion}</option>
+              ))}
+            </select>
+            <ErrorCampo campo="asunto" />
+          </label>
+        )}
+        <label htmlFor={`${id}-consulta`}>
+          {etiquetaMensaje} *
+          <textarea
+            id={`${id}-consulta`}
+            value={consulta}
+            onChange={(e) => setConsulta(e.target.value)}
+            aria-invalid={errores.consulta ? true : undefined}
+            aria-describedby={describir('consulta')}
+          />
+          <ErrorCampo campo="consulta" />
+        </label>
+        {conPrivacidad && (
           <div>
-            <label
-              htmlFor={`${formularioId}-mensaje`}
-              className="block text-sm font-medium text-texto"
-            >
-              {etiquetaMensaje}
-            </label>
-            <textarea
-              id={`${formularioId}-mensaje`}
-              rows={3}
-              value={consulta}
-              onChange={(evento) => setConsulta(evento.target.value)}
-              aria-invalid={errores.consulta !== undefined}
-              className={claseControl(errores.consulta !== undefined)}
-            />
-            {errores.consulta !== undefined && (
-              <p role="alert" className="mt-1 text-sm text-red-600">
-                {errores.consulta}
-              </p>
-            )}
-          </div>
-
-          {conPrivacidad && (
-            <div>
-              <Checkbox
-                id={`${formularioId}-privacidad`}
+            <label className="chk" htmlFor={`${id}-privacidad`}>
+              <input
+                id={`${id}-privacidad`}
+                type="checkbox"
                 checked={privacidad}
-                onChange={(evento) => setPrivacidad(evento.target.checked)}
-                aria-invalid={errores.privacidad !== undefined}
-              >
-                Acepto la política de privacidad
-              </Checkbox>
-              {errores.privacidad !== undefined && (
-                <p role="alert" className="mt-1 text-sm text-red-600">
-                  {errores.privacidad}
-                </p>
-              )}
-            </div>
-          )}
-
-          <div className="flex flex-wrap items-center gap-3">
-            <button
-              type="submit"
-              disabled={enviando}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg bg-acento-600 px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-acento-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-acento-700"
-            >
-              Enviar consulta
-            </button>
-            <button
-              type="button"
-              onClick={limpiar}
-              className="inline-flex min-h-[44px] items-center justify-center rounded-lg border border-borde bg-white px-5 py-2.5 text-sm font-medium text-texto transition-colors hover:border-acento-600 hover:text-acento-700"
-            >
-              Limpiar
-            </button>
+                onChange={(e) => setPrivacidad(e.target.checked)}
+                aria-invalid={errores.privacidad ? true : undefined}
+                aria-describedby={describir('privacidad')}
+              />
+              <span>
+                Acepto la{' '}
+                <Link to="/privacidad" className="lnk">
+                  política de privacidad
+                </Link>{' '}
+                *
+              </span>
+            </label>
+            <ErrorCampo campo="privacidad" />
           </div>
+        )}
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <button className="btn sm" type="submit" disabled={enviando}>
+            {enviando ? 'Enviando…' : 'Enviar consulta'} <Flecha />
+          </button>
+          <button className="btn sm ghost" type="button" onClick={limpiar}>
+            Limpiar
+          </button>
+        </div>
+      </fieldset>
+      <p
+        ref={aviso}
+        tabIndex={-1}
+        role={error ? 'alert' : 'status'}
+        className={`msg ${enviada || error ? 'on' : ''} ${error ? 'err-msg' : ''}`}
+      >
+        {error
+          ? `No pudimos registrar tu consulta: ${error} Tus datos siguen en el formulario para que vuelvas a intentar.`
+          : enviada
+            ? 'Consulta registrada. El instituto la verá en su sistema; esta confirmación no implica el envío de un correo.'
+            : ''}
+      </p>
+    </form>
+  );
 
-          {/*
-            Anotación del diseño (comentario UX/UI, no es copy visible): "El mensaje de éxito
-            confirma solo lo que responda la API: no promete envío de correo si solo se registra
-            la consulta." El envío real depende del backend (`POST /api/contacto`, HU-01).
-          */}
-          {error && <p role="alert">{error}</p>}
-          {enviada && (
-            <p
-              role="status"
-              className="rounded-lg border border-green-300 bg-green-50 px-4 py-3 text-sm text-green-800"
-            >
-              Consulta registrada.
-            </p>
-          )}
-        </fieldset>
-      </form>
+  if (sinTitulo) return formulario;
+  return (
+    <section aria-label={titulo} className={oscuro ? '' : 'abox'}>
+      <h3>{titulo}</h3>
+      {ayuda && <p>{ayuda}</p>}
+      {formulario}
     </section>
   );
 }

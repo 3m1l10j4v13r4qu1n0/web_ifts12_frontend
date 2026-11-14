@@ -54,6 +54,24 @@ El `dist/` resultante es estático: requiere la regla de fallback SPA (`try_file
 en Nginx. Las variables públicas verificadas están en `deploy/test.env`; cargarlas en el entorno
 antes de ejecutar el build. No incluir contraseñas ni tokens en variables `VITE_*`.
 
+## Diseño del sitio público
+
+El sitio público usa el diseño aprobado por el profesor (artefacto
+`1u1GBH5ZWPkSu9xuC9zLWX`), portado al mismo stack del proyecto:
+
+- `src/styles/diseno.css`: estilos del diseño (capa `components`, así las utilidades de
+  Tailwind del panel siguen teniendo prioridad). Paleta, tipografías (Plus Jakarta Sans,
+  Source Sans 3, JetBrains Mono), ondas, tarjetas, acordeón y formularios.
+- `src/components/diseno/`: piezas reutilizables (`Kit.tsx`, `Tarjetas.tsx`,
+  `CarruselFotos.tsx`, `Documentos.tsx`, `Icono.tsx` + `iconos.json`).
+- Todos los datos públicos salen de la API (`src/api/services`): carreras, planes y materias,
+  cuerpo docente, documentos, calendario, personas, carrusel, novedades y preguntas
+  frecuentes. Cada bloque distingue carga, vacío y error; un error nunca se muestra como
+  “vacío” ni se reemplaza con datos inventados.
+- Movimiento: sin pantalla de carga ni barrido entre páginas; el encabezado no se oculta al
+  bajar salvo `VITE_ANIMACION_EXTENDIDA=true`. Con “reducir movimiento” del sistema todo
+  queda estático y el carrusel arranca en pausa.
+
 ## Estructura del proyecto
 
 ```

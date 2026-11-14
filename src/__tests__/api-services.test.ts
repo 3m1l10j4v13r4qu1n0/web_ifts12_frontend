@@ -54,6 +54,7 @@ const NOVEDADES = [
     contenido: 'Te invitamos a inscribirte en nuestras tecnicaturas superiores oficiales.',
     categoria: null,
     imagen_url: null,
+    imagen_alt: null,
     destacado: true,
     fecha_publicacion: '2026-09-28T19:54:25.920870',
   },

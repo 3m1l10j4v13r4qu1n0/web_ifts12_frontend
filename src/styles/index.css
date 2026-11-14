@@ -1,4 +1,7 @@
 @import "tailwindcss";
+/* Diseño aprobado del sitio público, en la capa components: las utilidades de Tailwind
+   (panel de administración) siguen teniendo prioridad. */
+@import "./diseno.css" layer(components);
 
 /* ==========================================================================
    Fundaciones — tokens de diseno (Figma v2 "IFTS 12 v2 - alineado a contratos").

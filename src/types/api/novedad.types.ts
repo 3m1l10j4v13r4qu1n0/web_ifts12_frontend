@@ -24,6 +24,8 @@ export interface NovedadApi {
   categoria: string | null;
   /** `db.String(255)`, nullable (`models.py:58`). URL absoluta o relativa. */
   imagen_url: string | null;
+  /** Texto alternativo de la foto (migración 0001). */
+  imagen_alt?: string | null;
   /** `db.Boolean`, nullable, default false (`models.py:59`). Llega como true/false JSON. */
   destacado: boolean;
   /**

@@ -1,56 +1,49 @@
 import { useState } from 'react';
-import { useNavigate } from 'react-router-dom';
-import Button from '../components/ui/Button';
-import Estado from '../components/ui/Estado';
-import { Input } from '../components/ui/FormField';
+import { Link, useNavigate } from 'react-router-dom';
+import { EncabezadoDiseno, Flecha } from '../components/diseno/Kit';
 
-/**
- * Ruta 404 alineada al export `12 · Error 404 — Desktop 1440`: título y bajada del componente
- * `Estado`, botón "Ir al inicio" y formulario "Buscar en el sitio" que lleva a `/buscar?q=…`.
- * Sin breadcrumb: el export no lo muestra.
- */
+/** 404 con el diseño aprobado: volver al inicio o buscar en el sitio. */
 function PaginaNoEncontrada() {
   const [consulta, setConsulta] = useState('');
   const navigate = useNavigate();
-
-  const buscar = (evento: React.FormEvent<HTMLFormElement>) => {
-    evento.preventDefault();
-    const termino = consulta.trim();
-    navigate(termino === '' ? '/buscar' : `/buscar?q=${encodeURIComponent(termino)}`);
-  };
-
   return (
-    <main className="mx-auto flex min-h-[70vh] max-w-contenido items-center justify-center px-4 py-12">
-      <Estado
-        tipo="404"
-        className="w-full max-w-lg"
-        accion={
-          <>
-            <Button href="/" variante="primario" className="mt-1">
-              Ir al inicio
-            </Button>
-            <form
-              onSubmit={buscar}
-              className="mt-4 flex w-full flex-col gap-3 sm:flex-row sm:items-center sm:justify-center"
-            >
-              <label htmlFor="buscar-sitio-404" className="sr-only">
-                Buscar en el sitio
-              </label>
-              <Input
-                id="buscar-sitio-404"
+    <main>
+      <EncabezadoDiseno
+        migas={[{ etiqueta: 'Página no encontrada' }]}
+        eyebrow="404"
+        titulo="Página no encontrada"
+        bajada="La dirección no existe o cambió. Volvé al inicio o usá el buscador."
+      />
+      <section className="bloque" style={{ border: 0 }} aria-label="Opciones">
+        <div className="wrap" style={{ maxWidth: 640 }}>
+          <form
+            className="form"
+            onSubmit={(e) => {
+              e.preventDefault();
+              const t = consulta.trim();
+              navigate(t ? `/buscar?q=${encodeURIComponent(t)}` : '/buscar');
+            }}
+          >
+            <label htmlFor="buscar-404">
+              Buscar en el sitio
+              <input
+                id="buscar-404"
                 type="search"
                 value={consulta}
-                onChange={(evento) => setConsulta(evento.target.value)}
-                placeholder="Buscar en el sitio"
-                className="sm:max-w-xs"
+                onChange={(e) => setConsulta(e.target.value)}
               />
-              <Button type="submit" variante="primario">
-                Buscar
-              </Button>
-            </form>
-          </>
-        }
-      />
+            </label>
+            <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+              <button className="btn sm" type="submit">
+                Buscar <Flecha />
+              </button>
+              <Link className="btn sm ghost" to="/">
+                Ir al inicio
+              </Link>
+            </div>
+          </form>
+        </div>
+      </section>
     </main>
   );
 }

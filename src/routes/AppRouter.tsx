@@ -14,6 +14,7 @@ import InstitucionalPage from '../pages/InstitucionalPage';
 import NotaCompletaPage from '../pages/NotaCompletaPage';
 import NoticiasPage from '../pages/NoticiasPage';
 import PaginaNoEncontrada from '../pages/PaginaNoEncontrada';
+import PrivacidadPage from '../pages/PrivacidadPage';
 import TutoriasPage from '../pages/TutoriasPage';
 import ProtectedRoute from './ProtectedRoute';
 
@@ -33,6 +34,7 @@ function AppRouter() {
       <Route path="/noticias/:id" element={<NotaCompletaPage />} />
       <Route path="/faq" element={<FaqPage />} />
       <Route path="/contacto" element={<ContactoPage />} />
+      <Route path="/privacidad" element={<PrivacidadPage />} />
       <Route path="/admin/login" element={<AdminLoginPage />} />
       <Route
         path="/admin"

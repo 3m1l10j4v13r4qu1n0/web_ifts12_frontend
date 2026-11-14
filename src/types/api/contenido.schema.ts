@@ -30,7 +30,13 @@ export const zMateriaPublica = z.object({
 export const zPlanPublico = z.object({
   id: z.number(),
   materias: z.array(
-    z.object({ anio: z.number(), cuatrimestre: z.number().nullable(), materia: zMateriaPublica }),
+    z.object({
+      anio: z.number().nullable(),
+      area: z.string().nullable().optional(),
+      cuatrimestre: z.number().nullable(),
+      orden: z.number().nullable().optional(),
+      materia: zMateriaPublica,
+    }),
   ),
 });
 
@@ -91,6 +97,16 @@ export const zPersonaApi = z.object({
   orden: z.number(),
 });
 
+/** Nómina docente por carrera tal como la informa el instituto (`GET /cuerpo-docente`). */
+export const zCuerpoDocenteApi = z.object({
+  id: z.number(),
+  carrera_id: z.number(),
+  nombre: z.string(),
+  materias: z.string().nullable(),
+  orden: z.number(),
+});
+
+export type CuerpoDocenteApi = z.infer<typeof zCuerpoDocenteApi>;
 export type FaqApi = z.infer<typeof zFaqApi>;
 export type DocumentoApi = z.infer<typeof zDocumentoApi>;
 export type EventoCalendarioApi = z.infer<typeof zEventoCalendarioApi>;

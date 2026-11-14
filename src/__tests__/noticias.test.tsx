@@ -9,307 +9,141 @@ import type { NovedadApi } from '../types/api/novedad.types';
 
 vi.mock('../api/services/novedad.service');
 
-const listarNovedadesMock = vi.mocked(listarNovedades);
-
-/** Slug derivado del `titulo` real de la fila 1. */
 const SLUG_INSCRIPCIONES = 'inscripciones-abiertas-para-el-ciclo-lectivo-2026';
-const SLUG_TUTORIAS = 'inicio-de-clases-y-tutorias-para-estudiantes';
+const FIJA = NOVEDADES_API_FIJA as NovedadApi[];
 
-function renderizarPagina() {
-  return renderConRouter(<NoticiasPage />, { ruta: '/noticias' });
-}
-
-function renderizarNota(ruta: string) {
-  return renderConRouter(
+const renderizarListado = () => renderConRouter(<NoticiasPage />, { ruta: '/noticias' });
+const renderizarNota = (ruta: string) =>
+  renderConRouter(
     <Routes>
       <Route path="/noticias/:id" element={<NotaCompletaPage />} />
     </Routes>,
     { ruta },
   );
+
+function muchas(n: number): NovedadApi[] {
+  return Array.from({ length: n }, (_, i) => ({
+    ...FIJA[0],
+    id: 100 + i,
+    titulo: `Novedad de prueba ${i + 1}`,
+    fecha_publicacion: `2026-0${(i % 9) + 1}-10T12:00:00`,
+  }));
 }
 
 describe('NoticiasPage', () => {
   beforeEach(() => {
-    listarNovedadesMock.mockReset();
-    listarNovedadesMock.mockResolvedValue(NOVEDADES_API_FIJA as NovedadApi[]);
+    vi.mocked(listarNovedades).mockReset().mockResolvedValue(FIJA);
   });
 
-  it('lista las novedades del backend', async () => {
-    renderizarPagina();
-
-    expect(
-      await screen.findByText('Inscripciones abiertas para el ciclo lectivo 2026'),
-    ).toBeInTheDocument();
-    expect(screen.getByText('Inicio de Clases y Tutorías para Estudiantes')).toBeInTheDocument();
+  it('lista las novedades publicadas con fecha dd/mm/aaaa y categoría', async () => {
+    renderizarListado();
+    const tarjeta = await screen.findByRole('link', { name: /Inscripciones abiertas/ });
+    expect(tarjeta).toHaveAttribute('href', `/noticias/${SLUG_INSCRIPCIONES}`);
+    expect(within(tarjeta).getByText('Ingresantes · 28/09/2026')).toBeInTheDocument();
+    expect(screen.getByRole('status')).toHaveTextContent('2 novedades encontradas');
   });
 
-  it('muestra el contador de resultados', async () => {
-    renderizarPagina();
-
-    await screen.findByText('Inscripciones abiertas para el ciclo lectivo 2026');
-
-    expect(screen.getByText(/2 de 2 resultados/)).toBeInTheDocument();
+  it('filtra por palabra clave sin distinguir acentos y por categoría', async () => {
+    renderizarListado();
+    const buscador = await screen.findByRole('searchbox', { name: 'Buscar novedades' });
+    fireEvent.change(buscador, { target: { value: 'tutorias' } });
+    expect(screen.getByRole('link', { name: /Tutorías para Estudiantes/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Inscripciones abiertas/ })).toBeNull();
+    fireEvent.change(buscador, { target: { value: '' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Ingresantes' }));
+    expect(screen.getByRole('button', { name: 'Ingresantes' })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(screen.queryByRole('link', { name: /Tutorías para Estudiantes/ })).toBeNull();
   });
 
-  it('muestra el breadcrumb Inicio / Novedades', () => {
-    renderizarPagina();
-
-    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
-    expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
-    expect(within(nav).getByText('Novedades')).toBeInTheDocument();
-    // El último nivel es la página actual: sin enlace.
-    expect(within(nav).queryByRole('link', { name: 'Novedades' })).not.toBeInTheDocument();
+  it('filtra por año y mes y permite limpiar los filtros', async () => {
+    vi.mocked(listarNovedades).mockResolvedValue([
+      ...FIJA,
+      { ...FIJA[0], id: 9, titulo: 'Nota de marzo', fecha_publicacion: '2025-03-01T10:00:00' },
+    ]);
+    renderizarListado();
+    fireEvent.change(await screen.findByLabelText('Año'), { target: { value: '2025' } });
+    expect(screen.getByRole('link', { name: /Nota de marzo/ })).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Inscripciones abiertas/ })).toBeNull();
+    fireEvent.change(screen.getByLabelText('Mes'), { target: { value: '09' } });
+    expect(screen.getByText('No encontramos novedades con esos filtros.')).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Limpiar filtros' }));
+    expect(screen.getByRole('link', { name: /Inscripciones abiertas/ })).toBeInTheDocument();
   });
 
-  it('filtra las novedades por palabra clave, sin distinguir acentos', async () => {
-    renderizarPagina();
-
-    await screen.findByText('Inscripciones abiertas para el ciclo lectivo 2026');
-
-    // "Tutorías" con tilde tiene que matchear contra "tutorias" sin tilde.
-    fireEvent.change(screen.getByLabelText('Buscar en novedades'), {
-      target: { value: 'tutorias' },
-    });
-
-    expect(screen.getByText('Inicio de Clases y Tutorías para Estudiantes')).toBeInTheDocument();
-    expect(
-      screen.queryByText('Inscripciones abiertas para el ciclo lectivo 2026'),
-    ).not.toBeInTheDocument();
-    expect(screen.getByText(/1 de 1 resultados/)).toBeInTheDocument();
+  it('pagina de a 6 y vuelve a la primera al filtrar', async () => {
+    vi.mocked(listarNovedades).mockResolvedValue(muchas(8));
+    renderizarListado();
+    const paginacion = await screen.findByRole('navigation', { name: 'Paginación de novedades' });
+    expect(screen.getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(6);
+    fireEvent.click(within(paginacion).getByRole('button', { name: 'Página 2' }));
+    expect(screen.getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(2);
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'prueba' } });
+    expect(screen.getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(6);
   });
 
-  it('arma las categorías con las que trae el backend y filtra por ellas', async () => {
-    renderizarPagina();
-
-    await screen.findByText('Inscripciones abiertas para el ciclo lectivo 2026');
-
-    fireEvent.click(screen.getByRole('button', { name: 'Estudiantes' }));
-
-    expect(screen.getByText('Inicio de Clases y Tutorías para Estudiantes')).toBeInTheDocument();
-    expect(
-      screen.queryByText('Inscripciones abiertas para el ciclo lectivo 2026'),
-    ).not.toBeInTheDocument();
-  });
-
-  it('filtra por año y por mes de publicación', async () => {
-    listarNovedadesMock.mockResolvedValue([
-      NOVEDADES_API_FIJA[0],
-      { ...NOVEDADES_API_FIJA[1], fecha_publicacion: '2025-03-10T12:00:00' },
-    ] as NovedadApi[]);
-
-    renderizarPagina();
-
-    await screen.findByText('Inscripciones abiertas para el ciclo lectivo 2026');
-
-    fireEvent.change(screen.getByLabelText('Año'), { target: { value: '2025' } });
-
-    expect(screen.getByText('Inicio de Clases y Tutorías para Estudiantes')).toBeInTheDocument();
-    expect(
-      screen.queryByText('Inscripciones abiertas para el ciclo lectivo 2026'),
-    ).not.toBeInTheDocument();
-
-    // El mes se arma con el nombre real de la fecha del backend.
-    expect(screen.getByRole('option', { name: 'Marzo' })).toBeInTheDocument();
-  });
-
-  it('pagina los resultados de a 6 y vuelve a la primera página al filtrar', async () => {
-    const muchas = Array.from({ length: 7 }, (_, indice) => ({
-      ...NOVEDADES_API_FIJA[0],
-      id: indice + 1,
-      titulo: `Novedad número ${indice + 1}`,
-      fecha_publicacion: `2026-09-${String(indice + 1).padStart(2, '0')}T12:00:00`,
-    }));
-
-    listarNovedadesMock.mockResolvedValue(muchas as NovedadApi[]);
-
-    renderizarPagina();
-
-    await screen.findByText('Novedad número 7');
-
-    // Página 1: los 6 primeros, ordenados de más reciente a más antigua (7 → 2).
-    expect(screen.getByText('Novedad número 7')).toBeInTheDocument();
-    expect(screen.queryByText('Novedad número 1')).not.toBeInTheDocument();
-    expect(screen.getByText(/6 de 7 resultados/)).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('button', { name: '2' }));
-
-    expect(screen.getByText('Novedad número 1')).toBeInTheDocument();
-    expect(screen.getByText(/1 de 7 resultados/)).toBeInTheDocument();
-  });
-
-  it('muestra un estado vacío cuando no hay coincidencias', async () => {
-    renderizarPagina();
-
-    await screen.findByText('Inscripciones abiertas para el ciclo lectivo 2026');
-
-    fireEvent.change(screen.getByLabelText('Buscar en novedades'), {
-      target: { value: 'algo que no existe' },
-    });
-
-    expect(screen.getByText(/no se encontraron novedades/i)).toBeInTheDocument();
-  });
-
-  it('muestra la fecha que devuelve el backend en formato dd/mm/aaaa', async () => {
-    renderizarPagina();
-
-    // 2026-09-28T19:54Z, con la `Z` agregada por el mapper: no debe correr de día.
-    expect(await screen.findAllByText('28/09/2026')).not.toHaveLength(0);
-  });
-
-  it('muestra el estado vacío cuando el backend no tiene novedades', async () => {
-    listarNovedadesMock.mockResolvedValue([]);
-
-    renderizarPagina();
-
-    expect(await screen.findByText('Todavía no hay novedades publicadas.')).toBeInTheDocument();
-  });
-
-  it('muestra el estado de carga antes de resolver la consulta', () => {
-    listarNovedadesMock.mockReturnValue(new Promise(() => undefined));
-
-    renderizarPagina();
-
-    expect(screen.getByRole('status')).toBeInTheDocument();
-  });
-
-  it('muestra el error normalizado con opción de reintentar', async () => {
-    listarNovedadesMock.mockRejectedValue({ status: 0, mensaje: 'Ocurrió un error inesperado.' });
-
-    renderizarPagina();
-
-    expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar las novedades.');
-    expect(screen.getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
+  it('sin novedades lo dice; con error lo distingue y deja reintentar', async () => {
+    vi.mocked(listarNovedades).mockResolvedValue([]);
+    const { unmount } = renderizarListado();
+    expect(await screen.findByText('Aún no hay novedades publicadas.')).toBeInTheDocument();
+    unmount();
+    vi.mocked(listarNovedades).mockRejectedValue(new Error('caído'));
+    renderizarListado();
+    const alerta = await screen.findByRole('alert');
+    expect(alerta).toHaveTextContent('No pudimos cargar las novedades');
+    expect(within(alerta).getByRole('button', { name: 'Reintentar' })).toBeInTheDocument();
   });
 });
 
 describe('NotaCompletaPage', () => {
-  const escribirTexto = vi.fn().mockResolvedValue(undefined);
-
   beforeEach(() => {
-    listarNovedadesMock.mockReset();
-    listarNovedadesMock.mockResolvedValue(NOVEDADES_API_FIJA as NovedadApi[]);
-    // jsdom no implementa el portapapeles: se stubbea para poder probar "Copiar enlace".
-    Object.defineProperty(navigator, 'clipboard', {
-      value: { writeText: escribirTexto },
-      configurable: true,
-    });
-    escribirTexto.mockClear();
+    vi.mocked(listarNovedades).mockReset().mockResolvedValue(FIJA);
   });
 
-  async function renderizarNotaCargada(slug = SLUG_INSCRIPCIONES) {
-    renderizarNota(`/noticias/${slug}`);
-    return screen.findByRole('heading', {
-      level: 1,
-      name: 'Inscripciones abiertas para el ciclo lectivo 2026',
-    });
-  }
-
-  it('muestra la nota solicitada con el contenido del backend', async () => {
-    await renderizarNotaCargada();
-
-    // El `contenido` completo sí se muestra acá, a diferencia del listado.
-    expect(screen.getByText(/Modalidad gratuita y con títulos oficiales/)).toBeInTheDocument();
-  });
-
-  it('muestra el breadcrumb Inicio / Novedades / título', async () => {
-    await renderizarNotaCargada();
-
-    const nav = screen.getByRole('navigation', { name: 'Ruta de navegación' });
-    expect(within(nav).getByRole('link', { name: 'Inicio' })).toHaveAttribute('href', '/');
-    expect(within(nav).getByRole('link', { name: 'Novedades' })).toHaveAttribute(
+  it('muestra la nota con migas, copete, cuerpo y otras novedades', async () => {
+    renderizarNota(`/noticias/${SLUG_INSCRIPCIONES}`);
+    expect(await screen.findByText(/Te invitamos a inscribirte/)).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', {
+        level: 1,
+        name: 'Inscripciones abiertas para el ciclo lectivo 2026',
+      }),
+    ).toBeInTheDocument();
+    const migas = screen.getByRole('navigation', { name: 'Ruta de navegación' });
+    expect(within(migas).getByRole('link', { name: 'Novedades' })).toHaveAttribute(
       'href',
       '/noticias',
     );
-    expect(within(nav).getByText('Inscripciones abiertas para el ciclo lectivo 2026')) //
-      .toBeInTheDocument();
+    expect(screen.getByText('Ingresantes · 28/09/2026')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Otras novedades' })).toBeInTheDocument();
   });
 
-  it('muestra la fecha en formato dd/mm/aaaa y la categoría en badges', async () => {
-    await renderizarNotaCargada();
-
-    expect(await screen.findByText('28/09/2026')).toBeInTheDocument();
-    expect(screen.getByText('Ingresantes')).toBeInTheDocument();
+  it('muestra la foto con su texto alternativo cuando existe', async () => {
+    vi.mocked(listarNovedades).mockResolvedValue([
+      {
+        ...FIJA[0],
+        imagen_url: '/api/v1/archivos/3/foto.webp',
+        imagen_alt: 'Estudiantes en el aula',
+      },
+    ]);
+    renderizarNota(`/noticias/${SLUG_INSCRIPCIONES}`);
+    expect(await screen.findByRole('img', { name: 'Estudiantes en el aula' })).toBeInTheDocument();
   });
 
-  it('muestra la imagen principal con alt cuando el backend la trae', async () => {
-    listarNovedadesMock.mockResolvedValue([
-      { ...NOVEDADES_API_FIJA[0], imagen_url: 'https://ejemplo.test/novedad.png' },
-      NOVEDADES_API_FIJA[1],
-    ] as NovedadApi[]);
-
-    await renderizarNotaCargada();
-
-    expect(
-      await screen.findByAltText('Inscripciones abiertas para el ciclo lectivo 2026'),
-    ).toHaveAttribute('src', 'https://ejemplo.test/novedad.png');
-  });
-
-  it('arma el historial con la nota actual y las publicaciones anteriores', async () => {
-    await renderizarNotaCargada();
-
-    const seccion = await screen.findByRole('region', { name: 'Historial de publicaciones' });
-    expect(within(seccion).getByText('Nota actual')).toBeInTheDocument();
-    expect(within(seccion).getAllByText('Publicación anterior')).toHaveLength(1);
-    expect(
-      within(seccion).getByRole('link', { name: 'Inicio de Clases y Tutorías para Estudiantes' }),
-    ).toHaveAttribute('href', `/noticias/${SLUG_TUTORIAS}`);
-    expect(within(seccion).getByRole('link', { name: 'Ver todas las novedades' })).toHaveAttribute(
-      'href',
-      '/noticias',
-    );
-  });
-
-  it('no lista en el historial las novedades posteriores a la actual', async () => {
-    listarNovedadesMock.mockResolvedValue([
-      { ...NOVEDADES_API_FIJA[1], fecha_publicacion: '2026-10-01T10:00:00' },
-      NOVEDADES_API_FIJA[0],
-    ] as NovedadApi[]);
-
-    await renderizarNotaCargada();
-
-    const seccion = await screen.findByRole('region', { name: 'Historial de publicaciones' });
-    expect(within(seccion).getByText('No hay publicaciones anteriores.')).toBeInTheDocument();
-    expect(
-      within(seccion).queryByRole('link', { name: 'Inicio de Clases y Tutorías para Estudiantes' }),
-    ).not.toBeInTheDocument();
-  });
-
-  it('copia el enlace al portapapeles y avisa con un toast', async () => {
-    await renderizarNotaCargada();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Copiar enlace' }));
-
+  it('copia el enlace y lo anuncia', async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    renderizarNota(`/noticias/${SLUG_INSCRIPCIONES}`);
+    fireEvent.click(await screen.findByRole('button', { name: /Copiar enlace/ }));
     expect(await screen.findByText('Enlace copiado al portapapeles.')).toBeInTheDocument();
-    expect(escribirTexto).toHaveBeenCalledWith(window.location.href);
   });
 
-  it('sin Web Share API, "Compartir" cae en copiar el enlace', async () => {
-    await renderizarNotaCargada();
-
-    fireEvent.click(screen.getByRole('button', { name: 'Compartir' }));
-
-    expect(await screen.findByText('Enlace copiado al portapapeles.')).toBeInTheDocument();
-    expect(escribirTexto).toHaveBeenCalledTimes(1);
-  });
-
-  it('muestra el enlace Volver a Novedades hacia el listado', async () => {
-    await renderizarNotaCargada();
-
-    expect(screen.getByRole('link', { name: 'Volver a Novedades' })).toHaveAttribute(
-      'href',
-      '/noticias',
-    );
-  });
-
-  it('muestra el mensaje de proceso del adjunto (el DTO no tiene ese campo)', async () => {
-    await renderizarNotaCargada();
-
-    expect(await screen.findByText(/Cuando el panel admin publique adjuntos/)).toBeInTheDocument();
-  });
-
-  it('muestra la página 404 para un id inexistente', async () => {
-    renderizarNota('/noticias/inexistente');
-
-    expect(await screen.findByText(/página no encontrada/i)).toBeInTheDocument();
+  it('un id inexistente muestra la página 404', async () => {
+    renderizarNota('/noticias/no-existe');
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Página no encontrada' }),
+    ).toBeInTheDocument();
   });
 });

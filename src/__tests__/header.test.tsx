@@ -1,68 +1,127 @@
-import { screen } from '@testing-library/react';
+import { fireEvent, screen, within } from '@testing-library/react';
+import { useLocation } from 'react-router-dom';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarTodasLasCarreras } from '../api/services/carrera.service';
+import { listarFaqs } from '../api/services/contenido.service';
 import { listarNovedades } from '../api/services/novedad.service';
 import Header from '../components/layout/Header';
-import { ACCESOS_EXTERNOS, MENU_PRINCIPAL, UBICACION_HEADER } from '../constants/navegacion';
-import { NOVEDADES_API_FIJA, PAGINA_CARRERAS_API_FIJA, renderConRouter } from '../test-utils';
+import { MENU_PRINCIPAL } from '../constants/navegacion';
+import {
+  FAQS_API_FIJA,
+  NOVEDADES_API_FIJA,
+  PAGINA_CARRERAS_API_FIJA,
+  renderConRouter,
+} from '../test-utils';
 import type { NovedadApi } from '../types/api/novedad.types';
 
 vi.mock('../api/services/carrera.service');
 vi.mock('../api/services/novedad.service');
+vi.mock('../api/services/contenido.service');
 
-const listarTodasLasCarrerasMock = vi.mocked(listarTodasLasCarreras);
-const listarNovedadesMock = vi.mocked(listarNovedades);
+function RutaActual() {
+  const ruta = useLocation();
+  return <output data-testid="ruta">{ruta.pathname + ruta.search}</output>;
+}
 
-describe('Header', () => {
+function renderizar() {
+  return renderConRouter(
+    <>
+      <Header />
+      <RutaActual />
+    </>,
+  );
+}
+
+describe('Header (diseño aprobado)', () => {
   beforeEach(() => {
-    listarTodasLasCarrerasMock.mockReset();
-    listarTodasLasCarrerasMock.mockResolvedValue(PAGINA_CARRERAS_API_FIJA);
-    listarNovedadesMock.mockReset();
-    listarNovedadesMock.mockResolvedValue(NOVEDADES_API_FIJA as NovedadApi[]);
+    vi.mocked(listarTodasLasCarreras).mockReset().mockResolvedValue(PAGINA_CARRERAS_API_FIJA);
+    vi.mocked(listarNovedades)
+      .mockReset()
+      .mockResolvedValue(NOVEDADES_API_FIJA as NovedadApi[]);
+    vi.mocked(listarFaqs).mockReset().mockResolvedValue(FAQS_API_FIJA);
   });
 
-  it('enlaza el nombre del instituto a la home y muestra el menu principal', async () => {
-    renderConRouter(<Header />);
+  it('enlaza la marca a Inicio y muestra los 9 accesos del menú (V1)', () => {
+    renderizar();
+    expect(screen.getByRole('link', { name: 'IFTS N.º 12 — Inicio' })).toHaveAttribute('href', '/');
+    const nav = screen.getByRole('navigation', { name: 'Navegación principal' });
+    const enlaces = MENU_PRINCIPAL.map((item) =>
+      within(nav).getByRole('link', { name: item.etiqueta }),
+    );
+    expect(enlaces).toHaveLength(9);
+    expect(MENU_PRINCIPAL.map((i) => i.etiqueta)).toEqual([
+      'Inicio',
+      'Carreras',
+      'Ingresantes',
+      'Estudiantes',
+      'Tutorías',
+      'Docentes',
+      'Institucional',
+      'Novedades',
+      'Contacto',
+    ]);
+  });
 
-    expect(screen.getByRole('link', { name: /IFTS N\.º 12/ })).toHaveAttribute('href', '/');
-    expect(screen.getByRole('img', { name: 'IFTS N.º 12' })).toBeInTheDocument();
+  it('arma el menú de Carreras con las carreras de la API', async () => {
+    renderizar();
+    const nav = screen.getByRole('navigation', { name: 'Navegación principal' });
+    expect(await within(nav).findByRole('link', { name: /^Análisis de Sistemas/ })).toHaveAttribute(
+      'href',
+      '/carreras/analisis-de-sistemas',
+    );
+  });
+
+  it('el botón del menú móvil expone aria-expanded y aria-controls', () => {
+    renderizar();
+    const boton = screen.getByRole('button', { name: 'Abrir menú' });
+    expect(boton).toHaveAttribute('aria-controls', 'menu-principal-mobile');
+    expect(boton).toHaveAttribute('aria-expanded', 'false');
+    expect(document.getElementById('menu-principal-mobile')).toHaveAttribute('inert');
+    fireEvent.click(boton);
+    expect(screen.getByRole('button', { name: 'Cerrar menú' })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
+    expect(document.getElementById('menu-principal-mobile')).not.toHaveAttribute('inert');
+    fireEvent.keyDown(window, { key: 'Escape' });
+    expect(screen.getByRole('button', { name: 'Abrir menú' })).toHaveFocus();
+  });
+
+  it('el buscador abre un diálogo, busca en datos de la API y devuelve el foco al cerrar', async () => {
+    renderizar();
+    const abrir = screen.getByRole('button', { name: /Buscar/ });
+    fireEvent.click(abrir);
+    const dialogo = screen.getByRole('dialog', { name: 'Buscar en el sitio' });
+    const campo = within(dialogo).getByRole('combobox');
+    fireEvent.change(campo, { target: { value: 'sistemas' } });
     expect(
-      screen.getByRole('img', { name: 'Gobierno de la Ciudad de Buenos Aires' }),
+      await within(dialogo).findByRole('option', { name: /Análisis de Sistemas/ }),
     ).toBeInTheDocument();
-
-    for (const item of MENU_PRINCIPAL) {
-      expect(screen.getByRole('link', { name: item.etiqueta })).toBeInTheDocument();
-    }
+    fireEvent.keyDown(campo, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(abrir).toHaveFocus();
   });
 
-  it('muestra la ubicación del instituto y los accesos externos con etiqueta larga', () => {
-    renderConRouter(<Header />);
-
-    expect(screen.getByText(UBICACION_HEADER)).toBeInTheDocument();
-
-    for (const acceso of ACCESOS_EXTERNOS) {
-      expect(screen.getByText(acceso.etiqueta)).toBeInTheDocument();
-    }
+  it('Enter abre el resultado seleccionado y sin resultados lo avisa', async () => {
+    renderizar();
+    fireEvent.click(screen.getByRole('button', { name: /Buscar/ }));
+    const campo = screen.getByRole('combobox');
+    fireEvent.change(campo, { target: { value: 'inscripciones abiertas' } });
+    await screen.findByRole('option', { name: /Inscripciones abiertas/ });
+    fireEvent.keyDown(campo, { key: 'Enter' });
+    expect(screen.getByTestId('ruta')).toHaveTextContent(
+      '/noticias/inscripciones-abiertas-para-el-ciclo-lectivo-2026',
+    );
+    fireEvent.click(screen.getByRole('button', { name: /Buscar/ }));
+    fireEvent.change(screen.getByRole('combobox'), { target: { value: 'zzzz' } });
+    expect(within(screen.getByRole('dialog')).getByRole('status')).toHaveTextContent(
+      'Sin resultados',
+    );
   });
 
-  it('no anuncia el panel de administración: el ingreso es solo por URL directa', () => {
-    renderConRouter(<Header />);
-
-    expect(screen.queryByRole('button', { name: 'Cuenta' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('menu', { name: 'Cuenta' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /administración/i })).not.toBeInTheDocument();
-    expect(screen.queryByRole('menuitem')).not.toBeInTheDocument();
-  });
-
-  it('se renderiza aunque la API de carreras y novedades falle', async () => {
-    // El header es chrome: si el backend no responde, el sitio tiene que seguir siendo
-    // navegable. El buscador queda vacío, pero la estructura no se cae.
-    listarTodasLasCarrerasMock.mockRejectedValue({ status: 0, mensaje: 'sin conexión' });
-    listarNovedadesMock.mockRejectedValue({ status: 0, mensaje: 'sin conexión' });
-
-    renderConRouter(<Header />);
-
-    expect(screen.getByRole('combobox', { name: 'Buscar en el sitio' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /IFTS N\.º 12/ })).toHaveAttribute('href', '/');
+  it('Ctrl+K abre el buscador', () => {
+    renderizar();
+    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+    expect(screen.getByRole('dialog', { name: 'Buscar en el sitio' })).toBeInTheDocument();
   });
 });

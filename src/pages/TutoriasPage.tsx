@@ -1,159 +1,142 @@
-import { Check, Copy, Mail } from 'lucide-react';
 import { useState } from 'react';
-import EncabezadoPagina from '../components/layout/EncabezadoPagina';
-import ListaDocumentos from '../components/ui/ListaDocumentos';
-import Revelar from '../components/ui/Revelar';
-import { TUTORIAS } from '../constants/enlaces';
+import { DocumentosDiseno } from '../components/diseno/Documentos';
+import Icono from '../components/diseno/Icono';
+import { Bloque, EncabezadoDiseno, type Estilo, Vacio } from '../components/diseno/Kit';
+import { ENLACES, TUTORIAS } from '../constants/enlaces';
 import { useDocumentos } from '../hooks/useContenidoPublico';
-
-/** Texto institucional del Sector de Tutorías (devolución de Edith, 13/11/2026). */
-const PRESENTACION = [
-  'El Sector de Tutorías del IFTS N.º 12 tiene como propósito acompañar a las y los estudiantes a lo largo de su trayectoria académica, brindando orientación, seguimiento y apoyo durante las distintas etapas de su formación.',
-  'A través del trabajo articulado con los equipos docentes y las distintas áreas de la institución, el sector busca identificar necesidades, atender inquietudes y acompañar las situaciones que puedan incidir en la continuidad de los estudios. Para ello, promueve espacios de escucha, orientación y seguimiento, contribuyendo a fortalecer las trayectorias educativas y a favorecer la permanencia y el egreso.',
-  'El Sector de Tutorías constituye así un espacio de acompañamiento y referencia para las y los estudiantes, que busca contribuir a una experiencia educativa integral y a la construcción de una comunidad institucional más cercana e inclusiva.',
-];
 
 const MAILTO = `mailto:${TUTORIAS.correo}?subject=${encodeURIComponent(TUTORIAS.asunto)}`;
 
-function BotonCopiar() {
-  const [estado, setEstado] = useState<'inicial' | 'copiado' | 'error'>('inicial');
-
-  async function copiar() {
-    try {
-      await navigator.clipboard.writeText(TUTORIAS.correo);
-      setEstado('copiado');
-    } catch {
-      setEstado('error');
-    }
-    window.setTimeout(() => setEstado('inicial'), 2500);
-  }
-
-  return (
-    <>
-      <button
-        type="button"
-        onClick={() => void copiar()}
-        className="inline-flex min-h-11 items-center gap-2 rounded-md border border-borde bg-white px-4 text-sm font-medium text-texto transition-colors hover:border-acento-600 hover:text-acento-700"
-      >
-        {estado === 'copiado' ? (
-          <Check aria-hidden="true" className="h-4 w-4" />
-        ) : (
-          <Copy aria-hidden="true" className="h-4 w-4" />
-        )}
-        {estado === 'copiado' ? 'Correo copiado' : 'Copiar correo'}
-      </button>
-      <span role="status" className="sr-only">
-        {estado === 'copiado'
-          ? 'Correo copiado al portapapeles'
-          : estado === 'error'
-            ? `No se pudo copiar. El correo es ${TUTORIAS.correo}`
-            : ''}
-      </span>
-      {estado === 'error' && (
-        <p className="w-full text-sm text-texto-suave">
-          No se pudo copiar automáticamente. Seleccioná el correo y copialo a mano.
-        </p>
-      )}
-    </>
-  );
-}
-
+/**
+ * Tutorías: texto validado por el instituto, correo de la tutora (mailto con asunto
+ * prellenado y botón Copiar) y material de apoyo administrable. Las consultas de tutorías
+ * no pasan por el formulario general.
+ */
 function TutoriasPage() {
   const material = useDocumentos({ seccion: 'tutorias' });
+  const [aviso, setAviso] = useState('');
+
+  const copiar = async () => {
+    try {
+      await navigator.clipboard.writeText(TUTORIAS.correo);
+      setAviso('Correo copiado al portapapeles.');
+    } catch {
+      setAviso(`No se pudo copiar automáticamente. El correo es ${TUTORIAS.correo}.`);
+    }
+    window.setTimeout(() => setAviso(''), 4000);
+  };
 
   return (
-    <main className="min-h-screen">
-      <EncabezadoPagina
-        breadcrumb={[{ etiqueta: 'Inicio', href: '/' }, { etiqueta: 'Tutorías' }]}
-        eyebrow="Tutorías"
-        seccion="ambar"
+    <main>
+      <EncabezadoDiseno
+        migas={[{ etiqueta: 'Tutorías' }]}
+        eyebrow="Sector de Tutorías"
         titulo="Tutorías"
-        descripcion="Espacio de acompañamiento a las y los estudiantes del IFTS N.º 12."
+        color="#1e8a7e"
+        bajada="Un espacio de acompañamiento y referencia a lo largo de tu trayectoria académica."
       />
-
-      <div className="mx-auto max-w-contenido space-y-14 px-4 py-12">
-        <section
-          aria-labelledby="titulo-presentacion"
-          className="grid grid-cols-1 items-center gap-8 lg:grid-cols-5"
-        >
-          <div className="lg:col-span-3">
-            <h2 id="titulo-presentacion" className="text-2xl font-bold text-texto">
-              Presentación del espacio
+      <section className="bloque" style={{ border: 0 }} aria-label="Sobre el Sector de Tutorías">
+        <div className="wrap tut">
+          <div className="prose" data-r="l">
+            <p>
+              El Sector de Tutorías del IFTS N.º 12 tiene como propósito acompañar a las y los
+              estudiantes a lo largo de su trayectoria académica, brindando orientación, seguimiento
+              y apoyo durante las distintas etapas de su formación.
+            </p>
+            <p>
+              A través del trabajo articulado con los equipos docentes y las distintas áreas de la
+              institución, el sector busca identificar necesidades, atender inquietudes y acompañar
+              las situaciones que puedan incidir en la continuidad de los estudios. Para ello,
+              promueve espacios de escucha, orientación y seguimiento, contribuyendo a fortalecer
+              las trayectorias educativas y a favorecer la permanencia y el egreso.
+            </p>
+            <p>
+              El Sector de Tutorías constituye así un espacio de acompañamiento y referencia para
+              las y los estudiantes, que busca contribuir a una experiencia educativa integral y a
+              la construcción de una comunidad institucional más cercana e inclusiva.
+            </p>
+          </div>
+          <div style={{ position: 'relative' }} data-r="r">
+            <div className="pic">
+              <img src="/img/tutorias-edith.webp" alt="Acompañamiento tutorial" loading="lazy" />
+            </div>
+            <div
+              className="sphere c"
+              aria-hidden="true"
+              style={{
+                width: 90,
+                height: 90,
+                left: -30,
+                bottom: -30,
+                animation: 'float 6s ease-in-out infinite',
+              }}
+            />
+          </div>
+        </div>
+      </section>
+      <section className="bloque" aria-labelledby="t-correo">
+        <div className="wrap">
+          <div className="mailbox" data-r="s">
+            <span className="orbx" aria-hidden="true" />
+            <span className="eyebrow" style={{ '--c': '#8fd0f0' } as Estilo}>
+              Correo de tutorías
+            </span>
+            <h2 className="h3" id="t-correo" style={{ marginTop: 10 }}>
+              Escribile a {TUTORIAS.nombre}, la tutora del instituto
             </h2>
-            <div className="mt-4 space-y-4 leading-relaxed text-texto-suave">
-              {PRESENTACION.map((parrafo) => (
-                <p key={parrafo.slice(0, 24)}>{parrafo}</p>
-              ))}
-            </div>
-          </div>
-          <Revelar className="lg:col-span-2">
-            <figure className="relative mx-auto max-w-sm">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-3 -z-10 rounded-3xl bg-gradient-to-br from-celeste-300/40 via-acento-100 to-turquesa-400/30 blur-xl"
-              />
-              <img
-                src="/img/tutorias-edith.webp"
-                alt="Una tutora y un estudiante conversan en una mesa con cuadernos y libros"
-                width={306}
-                height={260}
-                loading="lazy"
-                className="w-full rounded-2xl border border-white object-cover shadow-elevada"
-              />
-              <figcaption className="sr-only">Imagen compartida por el instituto</figcaption>
-            </figure>
-          </Revelar>
-        </section>
-
-        <section aria-labelledby="titulo-correo">
-          <h2 id="titulo-correo" className="text-2xl font-bold text-texto">
-            Correo de tutorías
-          </h2>
-          <div className="mt-6 rounded-2xl border border-acento-200 bg-gradient-to-br from-acento-50 via-white to-celeste-300/15 p-6 shadow-suave sm:p-8">
-            <p className="leading-relaxed text-texto">
-              Podés enviar tu consulta a {TUTORIAS.nombre}, la tutora del instituto, escribiendo a{' '}
-              <a
-                href={MAILTO}
-                className="font-semibold text-acento-700 underline underline-offset-2"
-              >
-                {TUTORIAS.correo}
-              </a>{' '}
-              e indicando en el asunto: <strong>“{TUTORIAS.asunto}”</strong>. No olvides indicar el
-              año y la carrera a la que pertenecés.
+            <p>
+              Podés enviar tu consulta a {TUTORIAS.nombre}, la tutora del instituto, enviando un
+              correo a:
             </p>
-            <div className="mt-6 flex flex-wrap items-center gap-3">
-              <a
-                href={MAILTO}
-                className="inline-flex min-h-11 items-center gap-2 rounded-md bg-acento-600 px-5 text-sm font-medium text-white transition-colors hover:bg-acento-700"
-              >
-                <Mail aria-hidden="true" className="h-4 w-4" />
-                Escribir a Tutorías
+            <div className="addr">
+              <a href={MAILTO} style={{ color: '#fff' }}>
+                <b>{TUTORIAS.correo}</b>
               </a>
-              <BotonCopiar />
+              <button type="button" className="copy" onClick={copiar}>
+                <Icono nombre="copy" tamano={16} grosor={2} /> Copiar correo
+              </button>
+              <span role="status" aria-live="polite" style={{ color: '#d6ebf7', fontSize: 14 }}>
+                {aviso}
+              </span>
             </div>
-            <p className="mt-4 text-sm text-texto-suave">
-              Las consultas de tutorías se reciben solo por este correo, para centralizarlas. El
-              formulario de Contacto es para consultas generales.
-            </p>
+            <p>indicando en el asunto:</p>
+            <span className="subj">{TUTORIAS.asunto}</span>
+            <p>No olvides indicar el año y la carrera a la cual pertenecés.</p>
+            <a
+              className="btn sm"
+              style={{ '--bg': '#fff', '--fg': 'var(--navy)' } as Estilo}
+              href={MAILTO}
+            >
+              Escribir a la tutora <Icono nombre="mail" tamano={16} grosor={2} />
+            </a>
           </div>
-        </section>
-
-        <section aria-labelledby="titulo-material">
-          <h2 id="titulo-material" className="text-2xl font-bold text-texto">
-            Material de apoyo
-          </h2>
-          <p className="mt-2 text-texto-suave">
-            Recursos de orientación del Sector de Tutorías, organizados para descargar.
-          </p>
-          <ListaDocumentos
-            documentos={material.data ?? []}
-            cargando={material.isPending}
-            error={material.isError}
-            etiqueta="Material de apoyo de Tutorías"
-            mensajeVacio="El material de apoyo se publica cuando el instituto lo cargue desde el panel."
-          />
-        </section>
-      </div>
+        </div>
+      </section>
+      <Bloque
+        id="b-material"
+        lateral={{
+          eyebrow: 'Material de apoyo',
+          titulo: 'Recursos de orientación',
+          texto: 'Recursos que comparte el sector, organizados por tema y descargables.',
+          color: '#22a650',
+        }}
+      >
+        {material.isSuccess && material.data.length === 0 ? (
+          <Vacio icono="folder" titulo="Todavía no hay material publicado en el sitio.">
+            {ENLACES.moodle ? (
+              <>
+                Mientras tanto, los recursos están en la comunidad de Tutorías del{' '}
+                <a className="lnk" href={ENLACES.moodle} target="_blank" rel="noopener noreferrer">
+                  campus virtual
+                </a>
+                .
+              </>
+            ) : null}
+          </Vacio>
+        ) : (
+          <DocumentosDiseno consulta={material} vacio="" />
+        )}
+      </Bloque>
     </main>
   );
 }
