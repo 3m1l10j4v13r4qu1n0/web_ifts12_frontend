@@ -5,7 +5,7 @@ const opciones = (pares: [string, string][]): OpcionAdmin[] =>
 
 const CATEGORIAS_FAQ = opciones([
   ['ingresantes', 'Ingresantes'],
-  ['estudiantes', 'Estudiantes (Alumnos)'],
+  ['estudiantes', 'Alumnos'],
   ['docentes', 'Docentes'],
   ['institucional', 'Institucional'],
   ['contacto', 'Contacto'],
@@ -13,7 +13,7 @@ const CATEGORIAS_FAQ = opciones([
 const SECCIONES_DOCUMENTO = opciones([
   ['carreras', 'Carreras (plan o resolución)'],
   ['ingresantes', 'Ingresantes'],
-  ['estudiantes', 'Estudiantes'],
+  ['estudiantes', 'Alumnos'],
   ['tutorias', 'Tutorías (material de apoyo)'],
   ['docentes', 'Docentes'],
   ['institucional', 'Institucional (normativa)'],

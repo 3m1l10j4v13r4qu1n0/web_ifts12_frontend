@@ -3,7 +3,7 @@ import type { FaqItem } from '../../types/domain/sitio.types';
 
 const etiquetasCategoria: Record<FaqItem['categoria'], string> = {
   ingresantes: 'Ingresantes',
-  estudiantes: 'Estudiantes',
+  estudiantes: 'Alumnos',
   docentes: 'Docentes',
   institucional: 'Institucional',
   contacto: 'Contacto',
@@ -11,7 +11,7 @@ const etiquetasCategoria: Record<FaqItem['categoria'], string> = {
 
 const colorCategoria: Record<FaqItem['categoria'], string> = {
   ingresantes: '#2f61d6',
-  estudiantes: '#1e8a7e',
+  estudiantes: '#3d8fc4',
   docentes: '#0b2c5e',
   institucional: '#1d7aa3',
   contacto: '#4aa3d4',

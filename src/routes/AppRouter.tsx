@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import AdminLoginPage from '../pages/AdminLoginPage';
 import AdminPanelPage from '../pages/AdminPanelPage';
 import BusquedaPage from '../pages/BusquedaPage';
@@ -18,6 +18,12 @@ import PrivacidadPage from '../pages/PrivacidadPage';
 import TutoriasPage from '../pages/TutoriasPage';
 import ProtectedRoute from './ProtectedRoute';
 
+/** La sección se llama «Alumnos» (16/11); los enlaces viejos a /estudiantes siguen andando. */
+function RedirigirAAlumnos() {
+  const { hash, search } = useLocation();
+  return <Navigate to={{ pathname: '/alumnos', search, hash }} replace />;
+}
+
 function AppRouter() {
   return (
     <Routes>
@@ -26,7 +32,8 @@ function AppRouter() {
       <Route path="/carreras" element={<CarrerasPage />} />
       <Route path="/carreras/:id" element={<CarreraDetallePage />} />
       <Route path="/ingresantes" element={<IngresantesPage />} />
-      <Route path="/estudiantes" element={<EstudiantesPage />} />
+      <Route path="/alumnos" element={<EstudiantesPage />} />
+      <Route path="/estudiantes" element={<RedirigirAAlumnos />} />
       <Route path="/docentes" element={<DocentesPage />} />
       <Route path="/tutorias" element={<TutoriasPage />} />
       <Route path="/institucional" element={<InstitucionalPage />} />

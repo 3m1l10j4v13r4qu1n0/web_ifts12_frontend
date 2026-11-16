@@ -26,7 +26,7 @@ const rango = (e: EventoCalendarioApi) =>
     ? `${fecha(e.fecha_desde)} – ${fecha(e.fecha_hasta)}`
     : fecha(e.fecha_desde);
 
-/** Estudiantes: calendario oficial (API), preguntas frecuentes, otros trámites y plataformas. */
+/** Alumnos (antes «Estudiantes», 16/11): calendario oficial (API), preguntas frecuentes, otros trámites y plataformas. */
 function EstudiantesPage() {
   const calendario = useCalendario();
   const docsCalendario = useDocumentos({ seccion: 'estudiantes' });
@@ -39,9 +39,9 @@ function EstudiantesPage() {
   return (
     <main>
       <EncabezadoDiseno
-        migas={[{ etiqueta: 'Estudiantes' }]}
-        eyebrow="Estudiantes"
-        titulo="Estudiantes"
+        migas={[{ etiqueta: 'Alumnos' }]}
+        eyebrow="Alumnos"
+        titulo="Alumnos"
         color="#1e8a7e"
         bajada="Calendario académico y todo lo que necesitás saber sobre cursada, inscripciones, trámites y contacto."
       />

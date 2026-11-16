@@ -13,8 +13,8 @@ export const ENLACES = {
   /** Instructivo paso a paso de la preinscripción (pendiente). */
   instructivoInscripcion: import.meta.env.VITE_INSTRUCTIVO_INSCRIPCION_URL ?? '',
   constancias: '',
-  mesasExamen: '/estudiantes#calendario-academico',
-  calendario: '/estudiantes#calendario-academico',
+  mesasExamen: '/alumnos#calendario-academico',
+  calendario: '/alumnos#calendario-academico',
 } as const;
 
 /** Canal único de Tutorías (devolución de Edith, 13/11/2026). */

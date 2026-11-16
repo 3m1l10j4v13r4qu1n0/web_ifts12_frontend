@@ -15,7 +15,7 @@ export const MENU_PRINCIPAL: readonly ItemNavegacion[] = [
   { etiqueta: 'Inicio', href: '/' },
   { etiqueta: 'Carreras', href: '/carreras' },
   { etiqueta: 'Ingresantes', href: '/ingresantes' },
-  { etiqueta: 'Estudiantes', href: '/estudiantes' },
+  { etiqueta: 'Alumnos', href: '/alumnos' },
   { etiqueta: 'Tutorías', href: '/tutorias' },
   { etiqueta: 'Docentes', href: '/docentes' },
   { etiqueta: 'Institucional', href: '/institucional' },
@@ -40,7 +40,7 @@ export const ACCESOS_EXTERNOS: readonly AccesoExterno[] = [
 export const NAV_FOOTER_MAPA: readonly ItemNavegacion[] = [
   { etiqueta: 'Carreras', href: '/carreras' },
   { etiqueta: 'Ingresantes', href: '/ingresantes' },
-  { etiqueta: 'Estudiantes', href: '/estudiantes' },
+  { etiqueta: 'Alumnos', href: '/alumnos' },
   { etiqueta: 'Institucional', href: '/institucional' },
   { etiqueta: 'Novedades', href: '/noticias' },
   { etiqueta: 'Preguntas frecuentes', href: '/faq' },
@@ -52,7 +52,7 @@ export const NAV_FOOTER_MAPA: readonly ItemNavegacion[] = [
 export const NAV_FOOTER_SERVICIOS: readonly ItemNavegacion[] = [
   { etiqueta: 'Tutorías', href: '/tutorias' },
   { etiqueta: 'Calendario académico', href: ENLACES.calendario },
-  { etiqueta: 'Trámites y constancias', href: '/estudiantes#preguntas-estudiantes' },
+  { etiqueta: 'Trámites y constancias', href: '/alumnos#preguntas-estudiantes' },
   { etiqueta: 'Docentes', href: '/docentes' },
 ];
 

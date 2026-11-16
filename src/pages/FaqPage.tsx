@@ -7,7 +7,7 @@ import type { FaqCategoria } from '../types/domain/sitio.types';
 
 const ETIQUETAS: Record<string, string> = {
   ingresantes: 'Ingresantes',
-  estudiantes: 'Estudiantes',
+  estudiantes: 'Alumnos',
   docentes: 'Docentes',
   institucional: 'Institucional',
   contacto: 'Contacto',

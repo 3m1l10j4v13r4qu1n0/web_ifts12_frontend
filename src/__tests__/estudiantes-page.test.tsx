@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarCalendario, listarDocumentos, listarFaqs } from '../api/services/contenido.service';
 import EstudiantesPage from '../pages/EstudiantesPage';
+import AppRouter from '../routes/AppRouter';
 import { FAQS_API_FIJA, renderConRouter } from '../test-utils';
 import type { EventoCalendarioApi } from '../types/api/contenido.schema';
 
@@ -27,15 +28,15 @@ describe('EstudiantesPage', () => {
   });
 
   it('muestra migas, título y la barra de secciones con el calendario primero', () => {
-    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
-    expect(screen.getByRole('heading', { level: 1, name: 'Estudiantes' })).toBeInTheDocument();
+    renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
+    expect(screen.getByRole('heading', { level: 1, name: 'Alumnos' })).toBeInTheDocument();
     const titulos = screen.getAllByRole('heading', { level: 2 });
     expect(titulos[0]).toHaveAccessibleName(/^Ciclo lectivo/);
     expect(titulos[1]).toHaveAccessibleName('Todo sobre tu cursada');
   });
 
   it('sin fechas cargadas no muestra filas genéricas: avisa que el calendario está pendiente', async () => {
-    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     expect(await screen.findByText('Calendario pendiente de confirmación.')).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: /calendario/i })).toBeNull();
   });
@@ -51,7 +52,7 @@ describe('EstudiantesPage', () => {
         fecha_hasta: '2026-12-12',
       }),
     ]);
-    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     const mesa = await screen.findByText('Mesas de examen de diciembre');
     expect(mesa.closest('li')).toHaveClass('key');
     expect(screen.getByText('Inicio de clases').closest('li')).not.toHaveClass('key');
@@ -62,19 +63,19 @@ describe('EstudiantesPage', () => {
 
   it('distingue el error de red del estado vacío', async () => {
     vi.mocked(listarCalendario).mockRejectedValue(new Error('caído'));
-    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar el calendario');
     expect(screen.queryByText('Calendario pendiente de confirmación.')).toBeNull();
   });
 
   it('muestra solo las preguntas de estudiantes (misma fuente que /faq)', async () => {
-    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     expect(await screen.findByRole('button', { name: /horario de cursada/ })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: /preinscribirme/ })).toBeNull();
   });
 
   it('conserva Becas, Boleto y Títulos con estado honesto y las plataformas', () => {
-    renderConRouter(<EstudiantesPage />, { ruta: '/estudiantes' });
+    renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     const otros = document.getElementById('b-otros') as HTMLElement;
     for (const titulo of ['Becas', 'Boleto estudiantil', 'Trámite de títulos']) {
       expect(within(otros).getByRole('heading', { name: titulo })).toBeInTheDocument();
@@ -84,5 +85,12 @@ describe('EstudiantesPage', () => {
       'target',
       '_blank',
     );
+  });
+});
+
+describe('Ruta vieja /estudiantes', () => {
+  it('redirige a /alumnos conservando el ancla', async () => {
+    renderConRouter(<AppRouter />, { ruta: '/estudiantes#calendario-academico' });
+    expect(await screen.findByRole('heading', { level: 1, name: 'Alumnos' })).toBeInTheDocument();
   });
 });

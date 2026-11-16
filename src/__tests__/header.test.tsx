@@ -53,7 +53,7 @@ describe('Header (diseño aprobado)', () => {
       'Inicio',
       'Carreras',
       'Ingresantes',
-      'Estudiantes',
+      'Alumnos',
       'Tutorías',
       'Docentes',
       'Institucional',
