@@ -104,7 +104,13 @@ function CarruselFotos({ fotos }: { fotos: FotoCarrusel[] }) {
           aria-hidden={i !== actual}
         >
           <div className="bg">
-            <img src={foto.src} alt={foto.alt} loading={i === 0 ? 'eager' : 'lazy'} />
+            <img
+              src={foto.src}
+              alt={foto.alt}
+              loading={i === 0 ? 'eager' : 'lazy'}
+              fetchPriority={i === 0 ? 'high' : 'auto'}
+              decoding="async"
+            />
           </div>
           <div className="ct">
             <span className="tag">{foto.etiqueta}</span>
