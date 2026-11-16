@@ -4,7 +4,7 @@ import { useId } from 'react';
  * Líneas de flujo: reemplazan a las ondas (pedido de Edith, 16/11/2026).
  *
  * Tres capas de líneas finas que se abren y se juntan como una cinta, con los colores
- * del diseño (celeste, azul, verde agua). Cada capa se desplaza a distinta velocidad y
+ * del diseño (celeste y azules; sin verde, pedido del 16/11). Cada capa se desplaza a distinta velocidad y
  * algunas líneas llevan un destello que las recorre. Las curvas se calculan una sola vez:
  * son periódicas (1440 unidades) para que el desplazamiento no tenga cortes.
  * Con «reducir movimiento» quedan quietas (diseno.css).
@@ -104,17 +104,17 @@ const PALETA: Record<
   { brisa: string[]; fondo: string[]; medio: string[]; frente: string[]; luz: string }
 > = {
   claro: {
-    brisa: ['#d3f2e6', '#8fd0f0'],
+    brisa: ['#cfe8f5', '#8fd0f0'],
     fondo: ['#8fd0f0', '#c6e7f6'],
     medio: ['#4aa3d4', '#2f61d6'],
-    frente: ['#1e8a7e', '#22a650'],
+    frente: ['#123d80', '#1d7aa3'],
     luz: '#2f9be0',
   },
   oscuro: {
-    brisa: ['#1e8a7e', '#2f61d6'],
+    brisa: ['#1d7aa3', '#2f61d6'],
     fondo: ['#2f61d6', '#123d80'],
     medio: ['#4aa3d4', '#8fd0f0'],
-    frente: ['#8fd0f0', '#d3f2e6'],
+    frente: ['#8fd0f0', '#cfe8f5'],
     luz: '#ffffff',
   },
 };
