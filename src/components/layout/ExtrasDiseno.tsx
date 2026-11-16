@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
+import { BienvenidaLogos } from '../diseno/BienvenidaLogos';
+import { CariciaLineas } from '../diseno/CariciaLineas';
 import formas from '../diseno/formas.json';
 import { movimientoReducido } from '../diseno/Kit';
 import { useEfectosDiseno } from '../diseno/useEfectosDiseno';
 
 /**
  * Barra de progreso de lectura y botón “Volver arriba” del diseño, más la aparición
- * suave de bloques. No hay loader inicial ni barrido entre páginas (revisión 13/11).
+ * suave de bloques. Al abrir el sitio, la bienvenida con los logos; al cambiar de página, unas
+ * líneas finas que cruzan despacio en los dos sentidos (16/11).
  */
 function ExtrasDiseno() {
   useEfectosDiseno();
@@ -26,6 +29,8 @@ function ExtrasDiseno() {
 
   return (
     <>
+      <BienvenidaLogos />
+      <CariciaLineas />
       <div className="progress" aria-hidden="true" style={{ transform: `scaleX(${progreso})` }} />
       <button
         type="button"
