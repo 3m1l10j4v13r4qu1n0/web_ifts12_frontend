@@ -77,7 +77,17 @@ function Footer() {
                 <i style={{ background: '#18a8de' }}>A</i>Alberti · Plaza Miserere (Línea A)
               </div>
               <div>
-                <i style={{ background: '#f7c200', color: '#111' }}>H</i>Plaza Once (Línea H)
+                <i style={{ background: '#f7c200', color: '#111' }}>H</i>Once (Línea H)
+              </div>
+              <div className="subte-b">
+                <i style={{ background: '#ee3d3d' }}>B</i>
+                <span>
+                  Pueyrredón (Línea B)
+                  <small>
+                    Combiná con la H en Corrientes y bajate en Once, o caminá unas 5 cuadras por Av.
+                    Pueyrredón.
+                  </small>
+                </span>
               </div>
             </div>
           </div>
