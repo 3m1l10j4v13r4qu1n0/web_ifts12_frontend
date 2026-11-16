@@ -5,9 +5,9 @@ import {
   NAV_FOOTER_PLATAFORMAS,
   NAV_FOOTER_SERVICIOS,
 } from '../../constants/navegacion';
-import formas from '../diseno/formas.json';
 import Icono from '../diseno/Icono';
 import { Pendiente } from '../diseno/Kit';
+import { LineasFlujo } from '../diseno/LineasFlujo';
 import FormularioConsulta from '../ui/FormularioConsulta';
 
 const COLECTIVOS = [
@@ -15,35 +15,13 @@ const COLECTIVOS = [
   105, 115, 118, 129, 132, 146, 151, 164, 168, 188, 194,
 ];
 
-const P1 = formas.ola1;
-const P2 = formas.ola2;
-const P3 = formas.ola3;
-const capa = (d: string, color: string, opacidad = 1) => (
-  <svg viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-    <path d={d} fill={color} opacity={opacidad} />
-  </svg>
-);
-
 const mostrarAdmin = import.meta.env.VITE_MOSTRAR_ACCESO_ADMIN === 'true';
 
 /** Pie oscuro del diseño: contacto, cómo llegar, mapa, columnas, formulario y logos. */
 function Footer() {
   return (
     <footer id="pie">
-      <div className="waves" aria-hidden="true">
-        <div className="w w3">
-          {capa(P1, '#8fd0f0', 0.55)}
-          {capa(P1, '#8fd0f0', 0.55)}
-        </div>
-        <div className="w w2">
-          {capa(P2, '#2f61d6')}
-          {capa(P2, '#2f61d6')}
-        </div>
-        <div className="w w1">
-          {capa(P3, '#0b2c5e')}
-          {capa(P3, '#0b2c5e')}
-        </div>
-      </div>
+      <LineasFlujo tono="oscuro" />
       <div className="wrap">
         <div className="fgrid">
           <div>

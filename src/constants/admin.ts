@@ -276,6 +276,11 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
       },
       { clave: 'cargo', etiqueta: 'Cargo', maxLength: 120 },
       {
+        clave: 'detalle',
+        etiqueta: 'Aclaración bajo el nombre (ej.: Turno Noche)',
+        maxLength: 120,
+      },
+      {
         clave: 'grupo',
         etiqueta: 'Grupo',
         tipo: 'select',

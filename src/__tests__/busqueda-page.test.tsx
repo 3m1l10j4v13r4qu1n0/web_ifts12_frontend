@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarTodasLasCarreras } from '../api/services/carrera.service';
@@ -48,21 +48,23 @@ describe('BusquedaPage', () => {
     const filtro = await screen.findByRole('button', { name: 'Novedades' });
     await userEvent.click(filtro);
     expect(filtro).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByRole('link', { name: /Inscripciones abiertas/ })).toHaveAttribute(
-      'href',
-      '/noticias/inscripciones-abiertas-para-el-ciclo-lectivo-2026',
-    );
-    expect(screen.queryByRole('link', { name: /Cómo puedo inscribirme/ })).toBeNull();
+    expect(
+      within(screen.getByRole('list')).getByRole('link', { name: /Inscripciones abiertas/ }),
+    ).toHaveAttribute('href', '/noticias/inscripciones-abiertas-para-el-ciclo-lectivo-2026');
+    expect(
+      within(screen.getByRole('list')).queryByRole('link', { name: /Cómo puedo inscribirme/ }),
+    ).toBeNull();
   });
 
   it('al buscar desde el formulario actualiza la consulta', async () => {
     renderizar('/buscar');
     await userEvent.type(screen.getByLabelText('Buscar en el sitio'), 'sistemas');
     await userEvent.click(screen.getByRole('button', { name: /Buscar/ }));
-    expect(await screen.findByRole('link', { name: /Análisis de Sistemas/ })).toHaveAttribute(
-      'href',
-      '/carreras/analisis-de-sistemas',
-    );
+    expect(
+      await within(await screen.findByRole('list')).findByRole('link', {
+        name: /Análisis de Sistemas/,
+      }),
+    ).toHaveAttribute('href', '/carreras/analisis-de-sistemas');
   });
 
   it('muestra el estado sin resultados con salida a las preguntas', async () => {

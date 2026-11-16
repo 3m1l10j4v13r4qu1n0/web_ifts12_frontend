@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { buscarCarreraPorSlug } from '../api/mappers/carrera.mapper';
 import { DocumentosDiseno } from '../components/diseno/Documentos';
+import { EsferasInfo } from '../components/diseno/EsferasInfo';
 import Icono from '../components/diseno/Icono';
 import {
   Cargando,
@@ -99,22 +100,6 @@ function CarreraDetallePage() {
   return (
     <main>
       <section className="cd-hero" style={{ '--c': identidad.color } as Estilo}>
-        <div
-          className="sphere a"
-          aria-hidden="true"
-          style={{
-            width: 170,
-            height: 170,
-            right: '7%',
-            top: 50,
-            animation: 'float 8s ease-in-out infinite',
-          }}
-        />
-        <div
-          className="dashring"
-          aria-hidden="true"
-          style={{ width: 250, height: 250, right: 'calc(7% - 40px)', top: 10 }}
-        />
         <div className="wrap">
           <Migas
             items={[{ etiqueta: 'Carreras', href: '/carreras' }, { etiqueta: identidad.corto }]}
@@ -156,6 +141,7 @@ function CarreraDetallePage() {
             )}
             {duracion && <Chip color="#4aa3d4">{duracion}</Chip>}
           </div>
+          <EsferasInfo />
         </div>
         <Ondas />
       </section>

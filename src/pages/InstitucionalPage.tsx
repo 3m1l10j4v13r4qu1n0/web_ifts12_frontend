@@ -129,7 +129,7 @@ function InstitucionalPage() {
         id="b-autoridades"
         lateral={{
           eyebrow: 'Autoridades',
-          titulo: 'Equipo de conducción y Consejo Directivo',
+          titulo: 'Equipo de Conducción',
           color: '#1d7aa3',
         }}
       >
@@ -152,14 +152,13 @@ function InstitucionalPage() {
                     <span className="orbx" aria-hidden="true" />
                     <small>{a.cargo}</small>
                     <b>{a.nombre}</b>
+                    {a.detalle && <span className="lc-detalle">({a.detalle})</span>}
                   </div>
                 ))}
               </div>
             )}
-            <Grupo titulo="Consejo Directivo" color="#2f61d6" personas={de('consejo_directivo')} />
-            {autoridades.length === 0 && de('consejo_directivo').length === 0 && (
-              <Nota>Las autoridades todavía no están publicadas.</Nota>
-            )}
+            {/* El Consejo Directivo está vencido (Edith, 16/11/2026): no se publica. */}
+            {autoridades.length === 0 && <Nota>Las autoridades todavía no están publicadas.</Nota>}
           </>
         )}
       </Bloque>

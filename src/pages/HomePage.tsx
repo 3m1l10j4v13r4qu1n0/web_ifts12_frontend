@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { urlPublica } from '../api/endpoints';
 import { mapNovedadesApiANoticias } from '../api/mappers/novedad.mapper';
 import CarruselFotos, { type FotoCarrusel } from '../components/diseno/CarruselFotos';
+import { EsferasInfo } from '../components/diseno/EsferasInfo';
 import Icono from '../components/diseno/Icono';
 import {
   Cargando,
@@ -136,10 +137,7 @@ function HomePage() {
   return (
     <main>
       <section className="hero">
-        <div className="sphere a s1" aria-hidden="true" />
-        <div className="dashring r1" aria-hidden="true" />
-        <div className="sphere c s3" aria-hidden="true" />
-        <div className="sphere b s2" aria-hidden="true" />
+        <div className="sphere b s3" aria-hidden="true" />
         <div className="wrap">
           <div>
             <span className="eyebrow" data-r="">
@@ -203,6 +201,7 @@ function HomePage() {
               <img src="/img/diseno/upcn.webp" alt="UPCN" />
               <small>Entidad conveniante</small>
             </div>
+            <EsferasInfo className="esferas-inicio" />
           </div>
         </div>
         <Ondas />

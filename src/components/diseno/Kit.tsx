@@ -6,8 +6,9 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import formas from './formas.json';
+import { EsferasInfo } from './EsferasInfo';
 import Icono from './Icono';
+import { LineasFlujo } from './LineasFlujo';
 
 type Estilo = CSSProperties & Record<`--${string}`, string | number>;
 
@@ -45,7 +46,10 @@ export function Enlace({
   children: ReactNode;
   etiqueta?: string;
   'data-r'?: string;
-}) {
+} & Pick<
+  React.HTMLAttributes<HTMLAnchorElement>,
+  'onMouseEnter' | 'onMouseLeave' | 'onFocus' | 'onBlur'
+>) {
   if (esExterno(href)) {
     return (
       <a
@@ -114,36 +118,9 @@ export function Partido({
   );
 }
 
-const P1 = formas.ola1;
-const P2 = formas.ola2;
-const P3 = formas.ola3;
-
-function CapaOla({ d, color, opacidad }: { d: string; color: string; opacidad: number }) {
-  return (
-    <svg viewBox="0 0 1440 170" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-      <path d={d} fill={color} opacity={opacidad} />
-    </svg>
-  );
-}
-
-/** Ondas animadas del borde inferior de los encabezados. */
-export function Ondas({ relleno = '#fff' }: { relleno?: string }) {
-  return (
-    <div className="waves" aria-hidden="true">
-      <div className="w w3">
-        <CapaOla d={P1} color="#8fd0f0" opacidad={0.55} />
-        <CapaOla d={P1} color="#8fd0f0" opacidad={0.55} />
-      </div>
-      <div className="w w2">
-        <CapaOla d={P2} color="#4aa3d4" opacidad={0.8} />
-        <CapaOla d={P2} color="#4aa3d4" opacidad={0.8} />
-      </div>
-      <div className="w w1">
-        <CapaOla d={P3} color={relleno} opacidad={1} />
-        <CapaOla d={P3} color={relleno} opacidad={1} />
-      </div>
-    </div>
-  );
+/** Banda decorativa inferior de los encabezados (antes ondas, ahora líneas de flujo). */
+export function Ondas() {
+  return <LineasFlujo />;
 }
 
 export type Miga = { etiqueta: string; href?: string };
@@ -188,8 +165,6 @@ export function EncabezadoDiseno({
 }) {
   return (
     <section className={`phero ${largo ? 'long' : ''}`}>
-      <div className="sphere a s1" aria-hidden="true" />
-      <div className="dashring r1" aria-hidden="true" />
       <div className="wrap">
         <Migas items={migas} />
         <span className="eyebrow" style={{ '--c': color } as Estilo} data-r="">
@@ -204,6 +179,7 @@ export function EncabezadoDiseno({
           </p>
         )}
         {children}
+        <EsferasInfo />
       </div>
       <Ondas />
     </section>

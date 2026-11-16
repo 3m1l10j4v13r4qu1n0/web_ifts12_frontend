@@ -93,6 +93,8 @@ export const zPersonaApi = z.object({
   id: z.number(),
   nombre: z.string(),
   cargo: z.string().nullable(),
+  /** Aclaración bajo el nombre, p. ej. «Turno Noche» (migración 0003). */
+  detalle: z.string().nullable().optional(),
   grupo: z.string(),
   orden: z.number(),
 });

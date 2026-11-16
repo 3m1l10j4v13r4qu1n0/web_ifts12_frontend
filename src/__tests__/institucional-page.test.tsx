@@ -12,11 +12,13 @@ const persona = (
   nombre: string,
   grupo: string,
   cargo: string | null = null,
+  detalle: string | null = null,
 ): PersonaApi => ({
   id,
   nombre,
   grupo,
   cargo,
+  detalle,
   orden: id,
 });
 
@@ -26,7 +28,7 @@ describe('InstitucionalPage', () => {
       .mockReset()
       .mockResolvedValue([
         persona(1, 'Natalia Chebitelli', 'autoridades', 'Rectora'),
-        persona(2, 'Facundo Mussaccia', 'autoridades', 'Secretario Académico'),
+        persona(2, 'Juan Facundo Muciaccia', 'autoridades', 'Secretario Académico', 'Turno Noche'),
         persona(3, 'Edith Olmedo Carmona', 'consejo_directivo'),
         persona(4, 'Clara Moroni', 'equipo_pedagogico', 'Tutora'),
         persona(5, 'Lorena Cini', 'bedelia', 'Bedelía'),
@@ -48,11 +50,15 @@ describe('InstitucionalPage', () => {
     }
   });
 
-  it('publica autoridades y plantel desde la API, con el nombre cargado (Mussaccia)', async () => {
+  it('publica el Equipo de Conducción y el plantel; el Consejo Directivo vencido no se muestra', async () => {
     renderConRouter(<InstitucionalPage />, { ruta: '/institucional' });
     expect(await screen.findByText('Natalia Chebitelli')).toBeInTheDocument();
     expect(screen.getByText('Rectora')).toBeInTheDocument();
-    expect(screen.getByText('Facundo Mussaccia')).toBeInTheDocument();
+    expect(screen.getByText('Juan Facundo Muciaccia')).toBeInTheDocument();
+    expect(screen.getByText('(Turno Noche)')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Equipo de Conducción' })).toBeInTheDocument();
+    expect(screen.queryByText(/Consejo Directivo/)).toBeNull();
+    expect(screen.queryByText('Edith Olmedo Carmona')).toBeNull();
     const plantel = document.getElementById('b-plantel') as HTMLElement;
     expect(within(plantel).getByText('Clara Moroni · Tutora')).toBeInTheDocument();
     expect(within(plantel).getByRole('heading', { name: 'Equipo de Bedelía' })).toBeInTheDocument();

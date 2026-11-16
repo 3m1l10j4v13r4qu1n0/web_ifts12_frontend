@@ -12,6 +12,7 @@ vi.mock('../api/services/novedad.service');
 const SLUG_INSCRIPCIONES = 'inscripciones-abiertas-para-el-ciclo-lectivo-2026';
 const FIJA = NOVEDADES_API_FIJA as NovedadApi[];
 
+const listado = () => screen.getByRole('region', { name: 'Listado de novedades' });
 const renderizarListado = () => renderConRouter(<NoticiasPage />, { ruta: '/noticias' });
 const renderizarNota = (ruta: string) =>
   renderConRouter(
@@ -37,7 +38,8 @@ describe('NoticiasPage', () => {
 
   it('lista las novedades publicadas con fecha dd/mm/aaaa y categoría', async () => {
     renderizarListado();
-    const tarjeta = await screen.findByRole('link', { name: /Inscripciones abiertas/ });
+    await screen.findByRole('region', { name: 'Listado de novedades' });
+    const tarjeta = await within(listado()).findByRole('link', { name: /Inscripciones abiertas/ });
     expect(tarjeta).toHaveAttribute('href', `/noticias/${SLUG_INSCRIPCIONES}`);
     expect(within(tarjeta).getByText('Ingresantes · 28/09/2026')).toBeInTheDocument();
     expect(screen.getByRole('status')).toHaveTextContent('2 novedades encontradas');
@@ -47,15 +49,17 @@ describe('NoticiasPage', () => {
     renderizarListado();
     const buscador = await screen.findByRole('searchbox', { name: 'Buscar novedades' });
     fireEvent.change(buscador, { target: { value: 'tutorias' } });
-    expect(screen.getByRole('link', { name: /Tutorías para Estudiantes/ })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Inscripciones abiertas/ })).toBeNull();
+    expect(
+      within(listado()).getByRole('link', { name: /Tutorías para Estudiantes/ }),
+    ).toBeInTheDocument();
+    expect(within(listado()).queryByRole('link', { name: /Inscripciones abiertas/ })).toBeNull();
     fireEvent.change(buscador, { target: { value: '' } });
     fireEvent.click(screen.getByRole('button', { name: 'Ingresantes' }));
     expect(screen.getByRole('button', { name: 'Ingresantes' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
-    expect(screen.queryByRole('link', { name: /Tutorías para Estudiantes/ })).toBeNull();
+    expect(within(listado()).queryByRole('link', { name: /Tutorías para Estudiantes/ })).toBeNull();
   });
 
   it('filtra por año y mes y permite limpiar los filtros', async () => {
@@ -65,23 +69,25 @@ describe('NoticiasPage', () => {
     ]);
     renderizarListado();
     fireEvent.change(await screen.findByLabelText('Año'), { target: { value: '2025' } });
-    expect(screen.getByRole('link', { name: /Nota de marzo/ })).toBeInTheDocument();
-    expect(screen.queryByRole('link', { name: /Inscripciones abiertas/ })).toBeNull();
+    expect(within(listado()).getByRole('link', { name: /Nota de marzo/ })).toBeInTheDocument();
+    expect(within(listado()).queryByRole('link', { name: /Inscripciones abiertas/ })).toBeNull();
     fireEvent.change(screen.getByLabelText('Mes'), { target: { value: '09' } });
     expect(screen.getByText('No encontramos novedades con esos filtros.')).toBeInTheDocument();
     fireEvent.click(screen.getByRole('button', { name: 'Limpiar filtros' }));
-    expect(screen.getByRole('link', { name: /Inscripciones abiertas/ })).toBeInTheDocument();
+    expect(
+      within(listado()).getByRole('link', { name: /Inscripciones abiertas/ }),
+    ).toBeInTheDocument();
   });
 
   it('pagina de a 6 y vuelve a la primera al filtrar', async () => {
     vi.mocked(listarNovedades).mockResolvedValue(muchas(8));
     renderizarListado();
     const paginacion = await screen.findByRole('navigation', { name: 'Paginación de novedades' });
-    expect(screen.getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(6);
+    expect(within(listado()).getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(6);
     fireEvent.click(within(paginacion).getByRole('button', { name: 'Página 2' }));
-    expect(screen.getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(2);
+    expect(within(listado()).getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(2);
     fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'prueba' } });
-    expect(screen.getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(6);
+    expect(within(listado()).getAllByRole('link', { name: /Novedad de prueba/ })).toHaveLength(6);
   });
 
   it('sin novedades lo dice; con error lo distingue y deja reintentar', async () => {

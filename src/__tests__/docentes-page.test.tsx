@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react';
+import { screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { listarDocumentos } from '../api/services/contenido.service';
 import DocentesPage from '../pages/DocentesPage';
@@ -22,11 +22,15 @@ describe('DocentesPage', () => {
       expect(screen.getByRole('heading', { name: t })).toBeInTheDocument();
     }
     expect(screen.getAllByText('A confirmar')).toHaveLength(4);
-    expect(screen.getByRole('link', { name: /Campus virtual/ })).toHaveAttribute(
+    const accesos = screen.getByRole('region', { name: 'Accesos para docentes' });
+    expect(within(accesos).getByRole('link', { name: /Campus virtual/ })).toHaveAttribute(
       'target',
       '_blank',
     );
-    expect(screen.getByRole('link', { name: /SIU Guaraní/ })).toHaveAttribute('target', '_blank');
+    expect(within(accesos).getByRole('link', { name: /SIU Guaraní/ })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
   });
 
   it('lista los documentos para docentes de la API', async () => {

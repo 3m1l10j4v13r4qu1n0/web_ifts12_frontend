@@ -49,7 +49,7 @@ export const listarDocumentos = (filtros: {
 export const listarCalendario = (ciclo?: number) =>
   todasLasPaginas('/calendario', zEventoCalendarioApi, { ciclo });
 
-/** GET /personas (autoridades, Consejo Directivo, equipo y plantel). */
+/** GET /personas (equipo de conducción, equipo pedagógico y plantel). */
 export const listarPersonas = () => todasLasPaginas('/personas', zPersonaApi);
 
 /** GET /cuerpo-docente?carrera_id= (nómina de la carrera). */
