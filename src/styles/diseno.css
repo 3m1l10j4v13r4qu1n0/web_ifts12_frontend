@@ -4377,6 +4377,146 @@ footer > .wrap {
     display: none;
   }
 }
+/* Esquema de ubicación (Misiones 26), claro y en los colores del sitio (16/11). */
+.map:has(.mapa-once) {
+  background: #ffffff;
+}
+.mapa-once {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.mo-fondo {
+  fill: #ffffff;
+}
+.mo-manzana {
+  fill: #e8f1f8;
+}
+.mo-plaza {
+  fill: #d3e9f6;
+  stroke: #9fcde9;
+}
+.mo-arbol {
+  fill: #a9d4ee;
+}
+.mo-estacion {
+  fill: #dce6f1;
+}
+.mo-via {
+  stroke: #b4c5d9;
+  stroke-width: 1.4;
+}
+.mo-eje {
+  stroke: #d6e2ee;
+  stroke-width: 1;
+}
+.mo-subte-a,
+.mo-subte-h {
+  stroke-width: 2.4;
+  stroke-dasharray: 6 5;
+  stroke-linecap: round;
+}
+.mo-subte-a {
+  stroke: #18a8de;
+}
+.mo-subte-h {
+  stroke: #f2b705;
+}
+.mapa-once text {
+  text-anchor: middle;
+}
+.mo-calle {
+  font-family: var(--mono);
+  font-size: 7.4px;
+  letter-spacing: 0.12em;
+  fill: #6b7a93;
+}
+.mo-avenida {
+  fill: #0b2c5e;
+  font-weight: 600;
+}
+.mapa-once .mo-inicio {
+  text-anchor: start;
+}
+.mo-misiones {
+  fill: #2f61d6;
+  font-weight: 700;
+}
+.mo-rotulo-lugar {
+  font-family: var(--mono);
+  font-size: 7.8px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  fill: #0b2c5e;
+}
+.mo-insignia-a,
+.mo-insignia-h {
+  stroke: #fff;
+  stroke-width: 2;
+}
+.mo-insignia-a {
+  fill: #18a8de;
+}
+.mo-insignia-h {
+  fill: #f2b705;
+}
+.mo-letra {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 9px;
+  fill: #fff;
+}
+.mo-letra-h {
+  fill: #111;
+}
+.mo-estacion-subte {
+  font-family: var(--body);
+  font-size: 8.6px;
+  font-weight: 600;
+  fill: #33486b;
+}
+.mapa-once .mo-fin {
+  text-anchor: end;
+}
+.mo-pulso {
+  fill: #2f61d6;
+  opacity: 0.25;
+}
+.mo-pin-cuerpo {
+  fill: #2f61d6;
+  stroke: #fff;
+  stroke-width: 2;
+  filter: drop-shadow(0 3px 5px rgba(11, 44, 94, 0.3));
+}
+.mo-pin-centro {
+  fill: #fff;
+}
+.mo-tarjeta rect {
+  fill: #0b2c5e;
+  filter: drop-shadow(0 6px 12px rgba(11, 44, 94, 0.25));
+}
+.mo-tarjeta-titulo {
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 11.5px;
+  fill: #fff;
+}
+.mo-tarjeta-dato {
+  font-family: var(--mono);
+  font-size: 8.6px;
+  fill: #8fd0f0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mo-pulso {
+    display: none;
+  }
+}
+.mapa-once .mo-nota {
+  text-anchor: end;
+  font-family: var(--mono);
+  font-size: 7px;
+  fill: #8a97ab;
+}
 .lc .lc-detalle {
   display: block;
   margin-top: 4px;

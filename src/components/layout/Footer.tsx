@@ -8,6 +8,7 @@ import {
 import Icono from '../diseno/Icono';
 import { Pendiente } from '../diseno/Kit';
 import { LineasFlujo } from '../diseno/LineasFlujo';
+import { MapaOnce } from '../diseno/MapaOnce';
 import FormularioConsulta from '../ui/FormularioConsulta';
 
 const COLECTIVOS = [
@@ -83,11 +84,7 @@ function Footer() {
           <div className="mapcol">
             <h5>Ubicación</h5>
             <div className="map">
-              <img
-                src="/img/diseno/mapa-once.svg"
-                alt="Esquema de ubicación: Misiones 26, zona Once, cerca de Plaza Miserere"
-                loading="lazy"
-              />
+              <MapaOnce />
             </div>
             <a
               className="lnk"

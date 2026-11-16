@@ -7,6 +7,7 @@ import {
   Pendiente,
   TituloSeccion,
 } from '../components/diseno/Kit';
+import { MapaOnce } from '../components/diseno/MapaOnce';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
 import FormularioConsulta from '../components/ui/FormularioConsulta';
 import { DATOS_CONTACTO } from '../constants/enlaces';
@@ -83,11 +84,7 @@ function ContactoPage() {
             <div className="abox" data-r="r" style={{ '--d': '.12s' } as Estilo}>
               <h3 className="h4">Ubicación</h3>
               <div className="map" style={{ marginBottom: 12 }}>
-                <img
-                  src="/img/diseno/mapa-once.svg"
-                  alt="Esquema de ubicación: Misiones 26, zona Once, cerca de Plaza Miserere"
-                  loading="lazy"
-                />
+                <MapaOnce />
               </div>
               <a
                 className="lnk"
