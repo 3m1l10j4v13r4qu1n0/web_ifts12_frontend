@@ -137,7 +137,6 @@ function HomePage() {
   return (
     <main>
       <section className="hero">
-        <div className="sphere b s3" aria-hidden="true" />
         <div className="wrap">
           <div>
             <span className="eyebrow" data-r="">

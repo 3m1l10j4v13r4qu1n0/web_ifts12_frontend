@@ -3996,7 +3996,8 @@ footer > .wrap {
     max-width: min(1050px, calc(100% - 330px));
   }
 }
-/* Inicio: una esfera arriba a la derecha del carrusel y otra entre las columnas. */
+/* Inicio: la celeste arriba a la derecha del carrusel y la verde más abajo, ya fuera de la foto
+   (pedido del 16/11: que no quede cargado de círculos sobre el carrusel). */
 .esferas-inicio {
   position: static;
   width: auto;
@@ -4009,12 +4010,18 @@ footer > .wrap {
 .esferas-inicio .esfera-verde {
   right: auto;
   top: auto;
-  left: -96px;
-  bottom: -136px;
+  left: 34%;
+  bottom: -214px;
 }
+/* En inicio el anillo punteado sobra: ya están el sello de UPCN y las dos esferas. */
 .esferas-inicio .esfera-anillo {
-  right: -99px;
-  top: -121px;
+  display: none;
+}
+/* En pantallas de notebook la celeste no se corta contra el borde de la ventana. */
+@media (max-width: 1400px) {
+  .esferas-inicio .esfera-celeste {
+    right: -26px;
+  }
 }
 /* Tablet y celular: las esferas pasan a una fila debajo del contenido. */
 @media (max-width: 1020px) {
