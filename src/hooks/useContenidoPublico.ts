@@ -11,6 +11,7 @@ import {
   listarSlider,
   obtenerPlanPublico,
 } from '../api/services/contenido.service';
+import { esPreguntaRetirada } from '../constants/tramites';
 import type { FaqApi } from '../types/api/contenido.schema';
 import type { FaqCategoria, FaqItem } from '../types/domain/sitio.types';
 import { mensajeDeConsulta } from '../utils/mensajeDeConsulta';
@@ -57,7 +58,10 @@ export function mapFaq(faq: FaqApi): FaqItem {
  */
 export function useFaqs(categoria?: FaqCategoria) {
   const consulta = useQuery({ queryKey: ['faqs'], queryFn: listarFaqs, staleTime: CINCO_MINUTOS });
-  const todas = (consulta.data ?? []).map(mapFaq);
+  // Trámites y datos personales de Tutoría salen de las preguntas (reunión del 25/11/2026).
+  const todas = (consulta.data ?? [])
+    .map(mapFaq)
+    .filter((faq) => !esPreguntaRetirada(faq.pregunta));
   return {
     faqs: categoria === undefined ? todas : todas.filter((faq) => faq.categoria === categoria),
     cargando: consulta.isPending,

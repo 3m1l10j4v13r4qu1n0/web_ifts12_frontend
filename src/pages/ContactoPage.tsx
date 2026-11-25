@@ -23,7 +23,7 @@ function ContactoPage() {
         eyebrow="Contacto"
         titulo="Contacto"
         color="#0b2c5e"
-        bajada="Consultas generales y de ingreso. Las consultas de tutorías se envían por correo a la tutora del instituto."
+        bajada="Consultas generales y de ingreso."
       />
       <section className="bloque" style={{ border: 0 }} aria-labelledby="t-escribinos">
         <div className="wrap cd-layout">
@@ -54,31 +54,31 @@ function ContactoPage() {
             <div className="abox" data-r="r">
               <h3 className="h4">Datos institucionales</h3>
               <p style={{ marginBottom: 8 }}>
-                <b>{DATOS_CONTACTO.direccion}</b>
+                <b>{DATOS_CONTACTO.direccionPostal}</b>
                 <br />
                 Zona Once · Plaza Miserere
               </p>
-              <p style={{ marginBottom: 8 }}>{DATOS_CONTACTO.horario}</p>
+              <p style={{ marginBottom: 8 }}>Atención presencial: {DATOS_CONTACTO.horario}</p>
               <p>
                 Correo institucional:{' '}
                 {DATOS_CONTACTO.correo ? (
                   <a href={`mailto:${DATOS_CONTACTO.correo}`}>{DATOS_CONTACTO.correo}</a>
                 ) : (
-                  <Pendiente>Próximamente</Pendiente>
+                  <Pendiente>A confirmar</Pendiente>
                 )}
               </p>
             </div>
             <div
               className="abox dark"
               data-r="r"
-              style={{ '--d': '.06s', '--c': '#1e8a7e' } as Estilo}
+              style={{ '--d': '.06s', '--c': '#1d7aa3' } as Estilo}
             >
-              <h3 className="h4">¿Consultas de tutorías?</h3>
+              <h3 className="h4">¿Sos alumno o alumna?</h3>
               <p style={{ color: '#d6ebf7', fontSize: 15, marginBottom: 14 }}>
-                Se reciben solo por correo, para centralizarlas.
+                Trámites, calendario y el contacto de Tutoría están en Alumnos.
               </p>
-              <Link to="/tutorias" className="btn sm ghost">
-                Escribí a la tutora <Flecha />
+              <Link to="/alumnos" className="btn sm ghost">
+                Ir a Alumnos <Flecha />
               </Link>
             </div>
             <div className="abox" data-r="r" style={{ '--d': '.12s' } as Estilo}>

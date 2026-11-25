@@ -70,7 +70,7 @@ function NoticiasPage() {
         eyebrow="Novedades"
         titulo="Novedades"
         color="#1d7aa3"
-        bajada="Noticias, actividades y vida institucional del IFTS N.º 12, de la más reciente a la más antigua."
+        bajada="Noticias, actividades y vida institucional del IFTS N°12, de la más reciente a la más antigua."
       />
       <section className="bloque" style={{ border: 0 }} aria-label="Listado de novedades">
         <div className="wrap">

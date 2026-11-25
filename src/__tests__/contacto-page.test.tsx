@@ -16,9 +16,11 @@ describe('ContactoPage', () => {
 
   it('muestra domicilio, horario y correo pendiente sin inventarlo', () => {
     renderConRouter(<ContactoPage />, { ruta: '/contacto' });
-    expect(screen.getByText('Misiones 26, Ciudad de Buenos Aires')).toBeInTheDocument();
-    expect(screen.getByText(/9:00 a 13:00 h y de 18:30 a 22:30 h/)).toBeInTheDocument();
-    expect(screen.getByText('Próximamente')).toBeInTheDocument();
+    expect(screen.getByText('Misiones 26, C1083 ABB, CABA')).toBeInTheDocument();
+    expect(
+      screen.getByText(/Atención presencial: Lunes a viernes de 18:30 a 22:30 h/),
+    ).toBeInTheDocument();
+    expect(screen.getByText('A confirmar')).toBeInTheDocument();
   });
 
   it('tiene el formulario con asunto y privacidad, sin opción Tutorías', () => {
@@ -28,12 +30,10 @@ describe('ContactoPage', () => {
     expect(screen.queryByRole('option', { name: /Tutor/ })).toBeNull();
   });
 
-  it('deriva las consultas de tutorías a la sección Tutorías y muestra el mapa', () => {
+  it('deriva a Alumnos (trámites y Tutoría) sin datos personales y muestra el mapa', () => {
     renderConRouter(<ContactoPage />, { ruta: '/contacto' });
-    expect(screen.getByRole('link', { name: /Escribí a la tutora/ })).toHaveAttribute(
-      'href',
-      '/tutorias',
-    );
+    expect(screen.getByRole('link', { name: /Ir a Alumnos/ })).toHaveAttribute('href', '/alumnos');
+    expect(screen.queryByText(/Clara Moroni/)).toBeNull();
     expect(screen.getByRole('img', { name: /Esquema de ubicación/ })).toBeInTheDocument();
   });
 });

@@ -7,7 +7,7 @@ describe('MapaOnce', () => {
     render(<MapaOnce />);
     const mapa = screen.getByRole('img', { name: /Misiones 26/ });
     expect(mapa).toHaveAccessibleName(expect.stringContaining('Plaza Miserere'));
-    expect(mapa).toHaveTextContent('IFTS N.º 12');
+    expect(mapa).toHaveTextContent('IFTS N°12');
     expect(mapa).toHaveTextContent('Misiones 26');
     expect(mapa).toHaveTextContent('AV. RIVADAVIA');
   });

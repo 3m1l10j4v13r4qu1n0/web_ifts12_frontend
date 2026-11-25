@@ -39,13 +39,14 @@ const TIPOS_EVENTO = opciones([
   ['otro', 'Otro'],
 ]);
 const GRUPOS_PERSONA = opciones([
-  ['autoridades', 'Autoridades'],
-  ['consejo_directivo', 'Consejo Directivo'],
-  ['equipo_pedagogico', 'Asesoría pedagógica y tutoría'],
-  ['jtp', 'JTP'],
-  ['atp', 'ATP'],
-  ['bedelia', 'Bedelía'],
-  ['administrativo', 'Plantel administrativo'],
+  ['autoridades', 'Autoridades (Equipo de Conducción)'],
+  ['equipo_pedagogico', 'Equipo pedagógico: Asesora Pedagógica y Tutora'],
+  ['jtp', 'Equipo pedagógico: JTP'],
+  ['atp', 'Equipo pedagógico: ATP'],
+  ['bedelia', 'Equipo de Bedelía'],
+  ['consejo_convivencia', 'Consejo de Convivencia'],
+  ['consejo_directivo', 'Consejo Directivo (vencido, no se publica)'],
+  ['administrativo', 'Plantel administrativo (no se publica)'],
 ]);
 
 // Campos verificados contra CARRERA_FIELDS, los *_FIELDS de apps/academic/routes.py y los

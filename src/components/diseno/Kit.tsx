@@ -6,7 +6,6 @@
 import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { EsferasInfo } from './EsferasInfo';
 import Icono from './Icono';
 import { LineasFlujo } from './LineasFlujo';
 
@@ -179,7 +178,6 @@ export function EncabezadoDiseno({
           </p>
         )}
         {children}
-        <EsferasInfo />
       </div>
       <Ondas />
     </section>

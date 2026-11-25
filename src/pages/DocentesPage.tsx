@@ -1,9 +1,9 @@
 import { DocumentosDiseno } from '../components/diseno/Documentos';
-import { Bloque, EncabezadoDiseno, Tarjeta } from '../components/diseno/Kit';
+import { Bloque, EncabezadoDiseno, Nota, Tarjeta } from '../components/diseno/Kit';
 import { ENLACES } from '../constants/enlaces';
 import { useDocumentos } from '../hooks/useContenidoPublico';
 
-/** Docentes: accesos e instructivos. El cuerpo docente de cada carrera está en su ficha. */
+/** Docentes: accesos, Apto Médico e instructivos. El cuerpo docente de cada carrera está en su ficha. */
 function DocentesPage() {
   const documentos = useDocumentos({ seccion: 'docentes' });
   return (
@@ -43,7 +43,7 @@ function DocentesPage() {
                 icono: 'shield',
                 titulo: 'Licencias médicas',
                 texto: 'Instructivo y enlace para cargar licencias médicas.',
-                color: '#1e8a7e',
+                color: '#123d80',
                 pendiente: 'A confirmar',
               }}
             />
@@ -53,7 +53,7 @@ function DocentesPage() {
                 icono: 'users',
                 titulo: 'Oferta de cargos de IFTS',
                 texto: 'Oferta de cargos docentes de los Institutos de Formación Técnica Superior.',
-                color: '#22a650',
+                color: '#2f61d6',
                 pendiente: 'A confirmar',
               }}
             />
@@ -86,6 +86,42 @@ function DocentesPage() {
           </div>
         </div>
       </section>
+      <Bloque
+        id="b-apto"
+        lateral={{
+          eyebrow: 'Trámite',
+          titulo: 'Solicitud de Apto Médico',
+          texto: 'Resumen del instructivo del GCBA que compartió el instituto.',
+          color: '#1d7aa3',
+        }}
+      >
+        <div className="apto" data-r="">
+          <ol>
+            <li>
+              <b>Pedí el turno por MiBA</b> con tu cuenta @bue.
+            </li>
+            <li>
+              <b>Con 96 horas de anticipación</b> como mínimo.
+            </li>
+            <li>
+              <b>El día del examen</b> llevá los requisitos que indica el instructivo.
+            </li>
+            <li>
+              <b>Plazo: 60 días</b> desde la toma de posesión.
+            </li>
+          </ol>
+          <p>
+            Consultas:{' '}
+            <a className="lnk" href="mailto:turno.aptodoc@bue.edu.ar">
+              turno.aptodoc@bue.edu.ar
+            </a>
+          </p>
+          <Nota>
+            El instructivo completo (PDF del GCBA) y el enlace oficial de MiBA se publican cuando el
+            instituto los confirme.
+          </Nota>
+        </div>
+      </Bloque>
       <Bloque
         id="b-repositorio"
         lateral={{

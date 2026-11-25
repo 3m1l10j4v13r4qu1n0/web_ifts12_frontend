@@ -12,8 +12,9 @@ import {
 import { TarjetaCarrera } from '../components/diseno/Tarjetas';
 import { identidadCarrera } from '../constants/identidadCarreras';
 import { useCarreras } from '../hooks/useCarreras';
+import { cantidadEnLetras, conModalidad, conTurno } from '../utils/textos';
 
-/** Listado de carreras (diseño aprobado): tarjetas + resumen de turno, modalidad y horario. */
+/** Listado de carreras: tarjetas (Gestión Parlamentaria primero) y resumen de turno, modalidad y horario. */
 function CarrerasPage() {
   const { carreras, total, cargando, error, recargar } = useCarreras();
   return (
@@ -23,7 +24,7 @@ function CarrerasPage() {
         eyebrow="Oferta académica"
         titulo="Carreras"
         color="#1d7aa3"
-        bajada={`Oferta académica del IFTS N.º 12${total ? `: ${total} tecnicaturas superiores` : ''}. Ingresá a cada carrera para ver turno, modalidad, plan de estudios, materias, resoluciones y cuerpo docente.`}
+        bajada={`Contamos con ${total ? cantidadEnLetras(total) : 'cinco'} tecnicaturas superiores. Ingresá a cada carrera para conocerlas y contar con toda la información que necesitás saber.`}
       />
       <section className="sec" style={{ paddingTop: 30 }}>
         <div className="wrap">
@@ -61,8 +62,10 @@ function CarrerasPage() {
                       return (
                         <tr key={carrera.id}>
                           <th scope="row">{carrera.nombre}</th>
-                          <td>{carrera.turno ?? <Pendiente />}</td>
-                          <td>{carrera.modalidad ?? <Pendiente />}</td>
+                          <td>{carrera.turno ? conTurno(carrera.turno) : <Pendiente />}</td>
+                          <td>
+                            {carrera.modalidad ? conModalidad(carrera.modalidad) : <Pendiente />}
+                          </td>
                           <td>{carrera.horario ?? <Pendiente />}</td>
                           <td>
                             <Link
@@ -70,7 +73,7 @@ function CarrerasPage() {
                               style={{ '--c': id.color } as Estilo}
                               to={`/carreras/${carrera.id}`}
                             >
-                              Ver ficha <Icono nombre="arrow" tamano={14} grosor={2.2} />
+                              Más información <Icono nombre="arrow" tamano={14} grosor={2.2} />
                               <span className="sr"> de {carrera.nombre}</span>
                             </Link>
                           </td>

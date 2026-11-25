@@ -59,7 +59,7 @@ describe('CarreraDetallePage', () => {
     vi.mocked(listarCuerpoDocente).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra la ficha con migas, título, presentación y los 6 bloques numerados', async () => {
+  it('muestra la ficha con el plan de estudios primero y sin números (25/11)', async () => {
     renderizar(`/carreras/${SLUG_AS}`);
     expect(
       await screen.findByRole('heading', { level: 1, name: /Análisis de Sistemas/ }),
@@ -72,21 +72,21 @@ describe('CarreraDetallePage', () => {
     expect(screen.getByText(/desarrollo de software/)).toBeInTheDocument();
     const bloques = screen.getAllByRole('heading', { level: 2 }).map((h) => h.textContent);
     expect(bloques).toEqual([
-      '01Presentación',
-      '02Modalidad y horarios',
-      '03Plan de estudios',
-      '04Materias y correlatividades',
-      '05Resoluciones',
-      '06Cuerpo docente',
+      'Plan de estudios',
+      'Presentación',
+      'Modalidad y horarios',
+      'Materias y correlatividades',
+      'Cuerpo docente',
     ]);
     const indice = screen.getByRole('navigation', { name: 'En esta carrera' });
-    expect(within(indice).getAllByRole('button')).toHaveLength(6);
+    expect(within(indice).getAllByRole('button')).toHaveLength(5);
+    expect(screen.queryByText(/Carrera 0\d/)).toBeNull();
   });
 
   it('muestra los datos oficiales del backend y “A confirmar” cuando vienen en null', async () => {
     renderizar(`/carreras/${SLUG_AS}`);
     expect(await screen.findByText('Técnico Superior en Análisis de Sistemas')).toBeInTheDocument();
-    expect(screen.getByText('RS-2023-6336-GCABA-MEDGC')).toBeInTheDocument();
+    expect(screen.getAllByText(/RS-2023-6336-GCABA-MEDGC/).length).toBeGreaterThan(0);
     expect(screen.getAllByText('3 años').length).toBeGreaterThan(0);
   });
 

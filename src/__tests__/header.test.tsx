@@ -41,25 +41,28 @@ describe('Header (diseño aprobado)', () => {
     vi.mocked(listarFaqs).mockReset().mockResolvedValue(FAQS_API_FIJA);
   });
 
-  it('enlaza la marca a Inicio y muestra los 9 accesos del menú (V1)', () => {
+  it('enlaza la marca a Inicio y muestra el menú de seis entradas (25/11)', () => {
     renderizar();
-    expect(screen.getByRole('link', { name: 'IFTS N.º 12 — Inicio' })).toHaveAttribute('href', '/');
+    expect(screen.getByRole('link', { name: 'IFTS N°12 — Inicio' })).toHaveAttribute('href', '/');
     const nav = screen.getByRole('navigation', { name: 'Navegación principal' });
     const enlaces = MENU_PRINCIPAL.map((item) =>
       within(nav).getByRole('link', { name: item.etiqueta }),
     );
-    expect(enlaces).toHaveLength(9);
+    expect(enlaces).toHaveLength(6);
     expect(MENU_PRINCIPAL.map((i) => i.etiqueta)).toEqual([
       'Inicio',
-      'Carreras',
-      'Ingresantes',
-      'Alumnos',
-      'Tutorías',
-      'Docentes',
       'Institucional',
+      'Carreras',
       'Novedades',
+      'Preguntas Frecuentes',
       'Contacto',
     ]);
+    const secundario = screen.getByRole('navigation', { name: 'Comunidad del instituto' });
+    expect(
+      within(secundario)
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual(['Alumnos', 'Docentes', 'Cómo Ingresar']);
   });
 
   it('arma el menú de Carreras con las carreras de la API', async () => {

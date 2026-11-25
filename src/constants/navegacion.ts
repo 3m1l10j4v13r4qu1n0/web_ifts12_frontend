@@ -11,16 +11,21 @@ export interface AccesoExterno {
   href: string;
 }
 
+/** Menú principal acordado el 25/11/2026 (en este orden). Tutoría sale del menú. */
 export const MENU_PRINCIPAL: readonly ItemNavegacion[] = [
   { etiqueta: 'Inicio', href: '/' },
-  { etiqueta: 'Carreras', href: '/carreras' },
-  { etiqueta: 'Ingresantes', href: '/ingresantes' },
-  { etiqueta: 'Alumnos', href: '/alumnos' },
-  { etiqueta: 'Tutorías', href: '/tutorias' },
-  { etiqueta: 'Docentes', href: '/docentes' },
   { etiqueta: 'Institucional', href: '/institucional' },
+  { etiqueta: 'Carreras', href: '/carreras' },
   { etiqueta: 'Novedades', href: '/noticias' },
+  { etiqueta: 'Preguntas Frecuentes', href: '/faq' },
   { etiqueta: 'Contacto', href: '/contacto' },
+];
+
+/** Menú secundario (barra superior): comunidad del instituto y futuros alumnos. */
+export const MENU_SECUNDARIO: readonly ItemNavegacion[] = [
+  { etiqueta: 'Alumnos', href: '/alumnos' },
+  { etiqueta: 'Docentes', href: '/docentes' },
+  { etiqueta: 'Cómo Ingresar', href: '/ingresantes' },
 ];
 
 // Direccion y horario institucional de la barra superior del header. Horario validado en la
@@ -38,22 +43,23 @@ export const ACCESOS_EXTERNOS: readonly AccesoExterno[] = [
 
 // Columnas del pie de pagina segun el Mapa del Sitio V2 y los wireframes.
 export const NAV_FOOTER_MAPA: readonly ItemNavegacion[] = [
-  { etiqueta: 'Carreras', href: '/carreras' },
-  { etiqueta: 'Ingresantes', href: '/ingresantes' },
-  { etiqueta: 'Alumnos', href: '/alumnos' },
   { etiqueta: 'Institucional', href: '/institucional' },
+  { etiqueta: 'Carreras', href: '/carreras' },
   { etiqueta: 'Novedades', href: '/noticias' },
   { etiqueta: 'Preguntas frecuentes', href: '/faq' },
   { etiqueta: 'Contacto', href: '/contacto' },
+  { etiqueta: 'Alumnos', href: '/alumnos' },
+  { etiqueta: 'Docentes', href: '/docentes' },
+  { etiqueta: 'Cómo Ingresar', href: '/ingresantes' },
 ];
 
 // Servicios del pie, alineados a la nueva estructura (Becas, Boleto y Mesas dejan de ser
 // secciones propias: las mesas se resaltan dentro del calendario de Estudiantes).
 export const NAV_FOOTER_SERVICIOS: readonly ItemNavegacion[] = [
-  { etiqueta: 'Tutorías', href: '/tutorias' },
   { etiqueta: 'Calendario académico', href: ENLACES.calendario },
-  { etiqueta: 'Trámites y constancias', href: '/alumnos#preguntas-estudiantes' },
-  { etiqueta: 'Docentes', href: '/docentes' },
+  { etiqueta: 'Trámites', href: '/alumnos#b-tramites' },
+  { etiqueta: 'Tutoría', href: '/tutorias' },
+  { etiqueta: 'Apto Médico (Docentes)', href: '/docentes#b-apto' },
 ];
 
 export const NAV_FOOTER_PLATAFORMAS: readonly AccesoExterno[] = [

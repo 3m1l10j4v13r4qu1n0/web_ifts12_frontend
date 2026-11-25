@@ -39,9 +39,10 @@ describe('InstitucionalPage', () => {
   it('muestra la barra de secciones con las seis anclas del menú', () => {
     renderConRouter(<InstitucionalPage />, { ruta: '/institucional' });
     for (const id of [
-      'b-nosotros',
       'b-autoridades',
       'b-plantel',
+      'b-bedelia',
+      'b-consejo',
       'b-estudios',
       'b-convivencia',
       'b-enlaces',
@@ -60,16 +61,30 @@ describe('InstitucionalPage', () => {
     expect(screen.queryByText(/Consejo Directivo/)).toBeNull();
     expect(screen.queryByText('Edith Olmedo Carmona')).toBeNull();
     const plantel = document.getElementById('b-plantel') as HTMLElement;
-    expect(within(plantel).getByText('Clara Moroni · Tutora')).toBeInTheDocument();
-    expect(within(plantel).getByRole('heading', { name: 'Equipo de Bedelía' })).toBeInTheDocument();
+    expect(within(plantel).getByRole('heading', { name: 'Equipo pedagógico' })).toBeInTheDocument();
+    expect(within(plantel).getByRole('heading', { name: 'Tutora' })).toBeInTheDocument();
+    expect(within(plantel).getByText('Clara Moroni')).toBeInTheDocument();
+    const bedelia = document.getElementById('b-bedelia') as HTMLElement;
+    expect(within(bedelia).getByRole('heading', { name: 'Equipo de Bedelía' })).toBeInTheDocument();
   });
 
-  it('no dice “está redactando”: marca Historia y misión como pendiente de envío', () => {
+  it('sin Historia, Misión ni Rol; Consejo de Convivencia pendiente de confirmar (25/11)', () => {
     renderConRouter(<InstitucionalPage />, { ruta: '/institucional' });
-    expect(
-      screen.getByText('El texto de Historia y misión está pendiente de envío por el instituto.'),
-    ).toBeInTheDocument();
-    expect(screen.queryByText(/redactando/)).toBeNull();
+    expect(screen.queryByText(/Historia y misión/)).toBeNull();
+    expect(screen.queryByText(/Rol en el sistema/)).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Consejo de Convivencia' })).toBeInTheDocument();
+  });
+
+  it('ordena Bedelía por apellido', async () => {
+    const { apellido } = await import('../pages/InstitucionalPage');
+    const nombres = ['Andrea Ezcurra', 'Esther Alonso', 'Julieta De Simone', 'Lorena Cini'];
+    expect(nombres.map(apellido)).toEqual(['Ezcurra', 'Alonso', 'De Simone', 'Cini']);
+    expect([...nombres].sort((a, b) => apellido(a).localeCompare(apellido(b), 'es'))).toEqual([
+      'Esther Alonso',
+      'Lorena Cini',
+      'Julieta De Simone',
+      'Andrea Ezcurra',
+    ]);
   });
 
   it('distingue error de personas y vacío de normativa', async () => {

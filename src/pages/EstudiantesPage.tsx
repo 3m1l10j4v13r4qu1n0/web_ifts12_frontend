@@ -1,17 +1,20 @@
 import { Link } from 'react-router-dom';
 import { DocumentosDiseno } from '../components/diseno/Documentos';
+import Icono from '../components/diseno/Icono';
 import {
   Bloque,
   Cargando,
   EncabezadoDiseno,
   ErrorCarga,
+  Pendiente,
   SubNav,
   Tarjeta,
   TituloSeccion,
   Vacio,
 } from '../components/diseno/Kit';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
-import { ENLACES } from '../constants/enlaces';
+import { CORREO_TUTORIA, ENLACES } from '../constants/enlaces';
+import { TRAMITES } from '../constants/tramites';
 import { useCalendario, useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
 import type { EventoCalendarioApi } from '../types/api/contenido.schema';
 
@@ -26,7 +29,10 @@ const rango = (e: EventoCalendarioApi) =>
     ? `${fecha(e.fecha_desde)} – ${fecha(e.fecha_hasta)}`
     : fecha(e.fecha_desde);
 
-/** Alumnos (antes «Estudiantes», 16/11): calendario oficial (API), preguntas frecuentes, otros trámites y plataformas. */
+/**
+ * Alumnos, en el orden acordado el 25/11/2026: Calendario académico, Trámites y Preguntas
+ * frecuentes; después el contacto de Tutoría (solo el correo institucional) y las plataformas.
+ */
 function EstudiantesPage() {
   const calendario = useCalendario();
   const docsCalendario = useDocumentos({ seccion: 'estudiantes' });
@@ -42,15 +48,16 @@ function EstudiantesPage() {
         migas={[{ etiqueta: 'Alumnos' }]}
         eyebrow="Alumnos"
         titulo="Alumnos"
-        color="#1e8a7e"
-        bajada="Calendario académico y todo lo que necesitás saber sobre cursada, inscripciones, trámites y contacto."
+        color="#2f61d6"
+        bajada="Calendario académico, trámites y preguntas frecuentes sobre la cursada."
       />
       <SubNav
         items={[
           ['b-cal', 'Calendario académico'],
+          ['b-tramites', 'Trámites'],
           ['b-faq', 'Preguntas frecuentes'],
-          ['b-otros', 'Otros trámites'],
-          ['b-plat', 'Plataformas'],
+          ['b-tutoria', 'Tutoría'],
+          ['b-plat', 'Campus y SIU'],
         ]}
       />
       <Bloque
@@ -61,7 +68,7 @@ function EstudiantesPage() {
           texto: eventos.length
             ? 'Fechas del calendario académico cargadas por el instituto. Las mesas de examen están resaltadas.'
             : 'Fechas del ciclo lectivo pendientes de confirmación por el instituto.',
-          color: '#1e8a7e',
+          color: '#2f61d6',
         }}
       >
         {calendario.isPending ? (
@@ -100,12 +107,30 @@ function EstudiantesPage() {
           </div>
         )}
       </Bloque>
+      <Bloque
+        id="b-tramites"
+        lateral={{
+          eyebrow: 'Trámites',
+          titulo: 'Constancias, pases y equivalencias',
+          texto: 'Cómo pedir cada trámite. Lo que todavía falta confirmar figura como pendiente.',
+          color: '#1d7aa3',
+        }}
+      >
+        <FaqAcordeon items={TRAMITES} mostrarCategoria={false} />
+        <p className="muted" style={{ marginTop: 14, fontSize: 15 }}>
+          ¿Otra consulta? Escribinos desde{' '}
+          <Link className="lnk" to="/contacto">
+            Contacto
+          </Link>
+          .
+        </p>
+      </Bloque>
       <section className="bloque" id="b-faq" aria-labelledby="b-faq-t">
         <div className="wrap">
           <TituloSeccion
             id="b-faq-t"
             eyebrow="Preguntas frecuentes"
-            color="#1e8a7e"
+            color="#2f61d6"
             texto="Todo sobre tu"
             enfasis="cursada"
           />
@@ -119,49 +144,33 @@ function EstudiantesPage() {
         </div>
       </section>
       <Bloque
-        id="b-otros"
+        id="b-tutoria"
         lateral={{
-          eyebrow: 'Otros trámites',
-          titulo: 'Becas, boleto y títulos',
-          texto: 'Información a confirmar por el instituto.',
+          eyebrow: 'Tutoría',
+          titulo: 'Contacto de Tutoría',
+          texto: 'Acompañamiento a lo largo de la cursada.',
           color: '#4aa3d4',
         }}
       >
-        <div className="cards">
-          <Tarjeta
-            datos={{
-              icono: 'award',
-              titulo: 'Becas',
-              texto: 'Tipos, requisitos y procedimiento.',
-              color: '#2f61d6',
-              pendiente: 'A confirmar',
-            }}
-          />
-          <Tarjeta
-            indice={1}
-            datos={{
-              icono: 'swap',
-              titulo: 'Boleto estudiantil',
-              texto: 'Cómo tramitarlo para colectivos y subte.',
-              color: '#1d7aa3',
-              pendiente: 'A confirmar',
-            }}
-          />
-          <Tarjeta
-            indice={2}
-            datos={{
-              icono: 'cap',
-              titulo: 'Trámite de títulos',
-              texto: 'Procedimiento de solicitud del título.',
-              color: '#1e8a7e',
-              pendiente: 'A confirmar',
-            }}
-          />
+        <div className="tut-correo" data-r="">
+          <span className="ci">
+            <Icono nombre="mail" />
+          </span>
+          <span>
+            <b>Correo institucional de Tutoría</b>
+            {CORREO_TUTORIA ? (
+              <a className="lnk" href={`mailto:${CORREO_TUTORIA}`}>
+                {CORREO_TUTORIA}
+              </a>
+            ) : (
+              <Pendiente>A confirmar por el instituto</Pendiente>
+            )}
+          </span>
         </div>
         <p className="muted" style={{ marginTop: 14, fontSize: 15 }}>
-          ¿Otra consulta? Escribinos desde{' '}
-          <Link className="lnk" to="/contacto">
-            Contacto
+          Qué es el espacio de Tutoría y cómo acompaña:{' '}
+          <Link className="lnk" to="/tutorias">
+            Tutoría
           </Link>
           .
         </p>

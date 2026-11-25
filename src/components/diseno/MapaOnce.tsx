@@ -1,5 +1,5 @@
 /**
- * Esquema de ubicación del IFTS N.º 12 (Misiones 26, Once). Reemplaza al SVG suelto, que se
+ * Esquema de ubicación del IFTS N°12 (Misiones 26, Once). Reemplaza al SVG suelto, que se
  * veía tosco: textos encimados y tipografías que no cargaban dentro de una imagen.
  *
  * Es un esquema orientativo, no un mapa a escala (norte arriba). Av. Rivadavia corre de este a
@@ -72,7 +72,7 @@ export function MapaOnce() {
       className="mapa-once"
       viewBox={`0 0 ${ANCHO} ${ALTO}`}
       role="img"
-      aria-label="Esquema de ubicación: el IFTS N.º 12 está en Misiones 26, a metros de Av. Rivadavia y a una cuadra y media de Plaza Miserere y la Estación Once. Subte A: estaciones Plaza Miserere y Alberti. Subte H: estación Once."
+      aria-label="Esquema de ubicación: el IFTS N°12 está en Misiones 26, a metros de Av. Rivadavia y a una cuadra y media de Plaza Miserere y la Estación Once. Subte A: estaciones Plaza Miserere y Alberti. Subte H: estación Once."
     >
       <rect width={ANCHO} height={ALTO} className="mo-fondo" />
 
@@ -194,7 +194,7 @@ export function MapaOnce() {
         Once
       </text>
 
-      {/* IFTS N.º 12: Misiones 26, apenas al sur de Rivadavia */}
+      {/* IFTS N°12: Misiones 26, apenas al sur de Rivadavia */}
       <circle cx={MISIONES} cy={RIVADAVIA + 26} r={10} className="mo-pulso pulse" />
       <g className="mo-pin pin">
         <path
@@ -206,7 +206,7 @@ export function MapaOnce() {
       <g className="mo-tarjeta">
         <rect x={222} y={RIVADAVIA + 28} width={132} height={42} rx={11} />
         <text x={288} y={RIVADAVIA + 46} className="mo-tarjeta-titulo">
-          IFTS N.º 12
+          IFTS N°12
         </text>
         <text x={288} y={RIVADAVIA + 61} className="mo-tarjeta-dato">
           Misiones 26

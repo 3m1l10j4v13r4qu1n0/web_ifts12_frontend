@@ -27,12 +27,13 @@ describe('EstudiantesPage', () => {
     vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra migas, título y la barra de secciones con el calendario primero', () => {
+  it('ordena los bloques: Calendario, Trámites y Preguntas frecuentes (25/11)', () => {
     renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     expect(screen.getByRole('heading', { level: 1, name: 'Alumnos' })).toBeInTheDocument();
     const titulos = screen.getAllByRole('heading', { level: 2 });
     expect(titulos[0]).toHaveAccessibleName(/^Ciclo lectivo/);
-    expect(titulos[1]).toHaveAccessibleName('Todo sobre tu cursada');
+    expect(titulos[1]).toHaveAccessibleName('Constancias, pases y equivalencias');
+    expect(titulos[2]).toHaveAccessibleName('Todo sobre tu cursada');
   });
 
   it('sin fechas cargadas no muestra filas genéricas: avisa que el calendario está pendiente', async () => {
@@ -74,13 +75,23 @@ describe('EstudiantesPage', () => {
     expect(screen.queryByRole('button', { name: /preinscribirme/ })).toBeNull();
   });
 
-  it('conserva Becas, Boleto y Títulos con estado honesto y las plataformas', () => {
+  it('agrupa los trámites (constancias, pases, equivalencias, becas, boleto, título) y las plataformas', () => {
     renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
-    const otros = document.getElementById('b-otros') as HTMLElement;
-    for (const titulo of ['Becas', 'Boleto estudiantil', 'Trámite de títulos']) {
-      expect(within(otros).getByRole('heading', { name: titulo })).toBeInTheDocument();
+    const tramites = document.getElementById('b-tramites') as HTMLElement;
+    for (const titulo of [
+      'Constancia de examen',
+      'Constancia de alumno regular',
+      'Pases',
+      'Equivalencias',
+      'Becas',
+      'Boleto estudiantil',
+      'Trámite de título',
+    ]) {
+      expect(within(tramites).getByRole('button', { name: titulo })).toBeInTheDocument();
     }
-    expect(within(otros).getAllByText('A confirmar')).toHaveLength(3);
+    const tutoria = document.getElementById('b-tutoria') as HTMLElement;
+    expect(within(tutoria).getByText('A confirmar por el instituto')).toBeInTheDocument();
+    expect(screen.queryByText(/clara\.moroni/)).toBeNull();
     expect(screen.getByRole('link', { name: /Campus Virtual Moodle/ })).toHaveAttribute(
       'target',
       '_blank',

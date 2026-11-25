@@ -2,7 +2,6 @@ import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { buscarCarreraPorSlug } from '../api/mappers/carrera.mapper';
 import { DocumentosDiseno } from '../components/diseno/Documentos';
-import { EsferasInfo } from '../components/diseno/EsferasInfo';
 import Icono from '../components/diseno/Icono';
 import {
   Cargando,
@@ -22,32 +21,36 @@ import { CuerpoDocente, MateriasDelPlan } from '../components/ui/ContenidoAcadem
 import { identidadCarrera } from '../constants/identidadCarreras';
 import { useCarreras } from '../hooks/useCarreras';
 import { useDocumentos } from '../hooks/useContenidoPublico';
+import { conTurno } from '../utils/textos';
 import PaginaNoEncontrada from './PaginaNoEncontrada';
 
+/** El plan de estudios va primero y reúne el plan y su resolución (reunión del 25/11/2026). */
 const SECCIONES: [string, string][] = [
+  ['s-plan', 'Plan de estudios'],
   ['s-pres', 'Presentación'],
   ['s-datos', 'Modalidad y horarios'],
-  ['s-plan', 'Plan de estudios'],
   ['s-mat', 'Materias y correlatividades'],
-  ['s-res', 'Resoluciones'],
   ['s-doc', 'Cuerpo docente'],
 ];
 
 function Seccion({
   id,
-  numero,
   titulo,
+  destacada = false,
   children,
 }: {
   id: string;
-  numero: string;
   titulo: string;
+  destacada?: boolean;
   children: ReactNode;
 }) {
   return (
-    <section className="cd-sec" id={id} aria-labelledby={`${id}-t`}>
+    <section
+      className={`cd-sec ${destacada ? 'cd-destacada' : ''}`}
+      id={id}
+      aria-labelledby={`${id}-t`}
+    >
       <h2 data-r="" id={`${id}-t`}>
-        <i aria-hidden="true">{numero}</i>
         {titulo}
       </h2>
       {children}
@@ -55,7 +58,7 @@ function Seccion({
   );
 }
 
-/** Ficha de carrera del diseño aprobado, con datos de carreras, planes, documentos y nómina. */
+/** Ficha de carrera: plan de estudios primero (con su resolución), datos, materias y nómina. */
 function CarreraDetallePage() {
   const { id } = useParams<{ id: string }>();
   const { carreras, cargando, error, recargar } = useCarreras();
@@ -85,7 +88,6 @@ function CarreraDetallePage() {
   if (carrera === undefined) return <PaginaNoEncontrada />;
 
   const identidad = identidadCarrera(carrera.id, carrera.nombre);
-  const indice = carreras.indexOf(carrera);
   const otras = carreras.filter((item) => item.id !== carrera.id);
   const docs = documentos.data ?? [];
   const planes = docs.filter((d) => d.tipo === 'plan');
@@ -119,7 +121,7 @@ function CarreraDetallePage() {
               <Icono nombre={identidad.icono} tamano={28} grosor={1.8} />
             </span>
             <span className="eyebrow" style={{ '--c': identidad.color } as Estilo}>
-              Carrera 0{indice + 1}
+              Tecnicatura superior
             </span>
           </div>
           <h1 className="split">
@@ -137,18 +139,28 @@ function CarreraDetallePage() {
               </Chip>
             )}
             {carrera.modalidad && (
-              <Chip color="#22a650">Modalidad {carrera.modalidad.toLowerCase()}</Chip>
+              <Chip color="#1d7aa3">Modalidad {carrera.modalidad.toLowerCase()}</Chip>
             )}
             {duracion && <Chip color="#4aa3d4">{duracion}</Chip>}
           </div>
-          <EsferasInfo />
         </div>
         <Ondas />
       </section>
       <section style={{ '--c': identidad.color } as Estilo}>
         <div className="wrap cd-layout">
           <div>
-            <Seccion id="s-pres" numero="01" titulo="Presentación">
+            <Seccion id="s-plan" titulo="Plan de estudios" destacada>
+              <p className="muted" data-r="" style={{ marginTop: 0, fontSize: 15.5 }}>
+                El plan de estudios y la resolución que lo aprueba
+                {carrera.resolucion ? ` (Res. ${carrera.resolucion})` : ''}.
+              </p>
+              <DocumentosDiseno
+                documentos={[...planes, ...resoluciones]}
+                consulta={documentos}
+                vacio="El plan de estudios y su resolución se publican cuando el instituto los valide."
+              />
+            </Seccion>
+            <Seccion id="s-pres" titulo="Presentación">
               {carrera.descripcionBreve ? (
                 <p className="lead" data-r="" style={{ maxWidth: 'none' }}>
                   {carrera.descripcionBreve}
@@ -160,7 +172,7 @@ function CarreraDetallePage() {
                 </Nota>
               )}
             </Seccion>
-            <Seccion id="s-datos" numero="02" titulo="Modalidad y horarios">
+            <Seccion id="s-datos" titulo="Modalidad y horarios">
               <div className="facts" data-r="">
                 <div>
                   <small>Título que otorga</small>
@@ -174,7 +186,13 @@ function CarreraDetallePage() {
                 </div>
                 <div>
                   <small>Turno</small>
-                  <b>{carrera.turno ?? <Pendiente>A confirmar por el instituto</Pendiente>}</b>
+                  <b>
+                    {carrera.turno ? (
+                      conTurno(carrera.turno)
+                    ) : (
+                      <Pendiente>A confirmar por el instituto</Pendiente>
+                    )}
+                  </b>
                 </div>
                 <div>
                   <small>Horario</small>
@@ -195,13 +213,11 @@ function CarreraDetallePage() {
                   </b>
                 </div>
                 <div>
-                  <small>Resolución</small>
+                  <small>Plan de estudios</small>
                   <b>
-                    {carrera.resolucion ?? (
-                      <button type="button" className="lnk" onClick={() => irA('s-res')}>
-                        Ver Resoluciones
-                      </button>
-                    )}
+                    <button type="button" className="lnk" onClick={() => irA('s-plan')}>
+                      {carrera.resolucion ? `Res. ${carrera.resolucion}` : 'Ver plan de estudios'}
+                    </button>
                   </b>
                 </div>
               </div>
@@ -213,24 +229,10 @@ function CarreraDetallePage() {
                 </p>
               )}
             </Seccion>
-            <Seccion id="s-plan" numero="03" titulo="Plan de estudios">
-              <DocumentosDiseno
-                documentos={planes}
-                consulta={documentos}
-                vacio="El archivo oficial del plan se publica cuando esté disponible."
-              />
-            </Seccion>
-            <Seccion id="s-mat" numero="04" titulo="Materias y correlatividades">
+            <Seccion id="s-mat" titulo="Materias y correlatividades">
               <MateriasDelPlan slug={carrera.id} />
             </Seccion>
-            <Seccion id="s-res" numero="05" titulo="Resoluciones">
-              <DocumentosDiseno
-                documentos={resoluciones}
-                consulta={documentos}
-                vacio="El archivo de la resolución de aprobación se publica cuando esté disponible."
-              />
-            </Seccion>
-            <Seccion id="s-doc" numero="06" titulo="Cuerpo docente">
+            <Seccion id="s-doc" titulo="Cuerpo docente">
               <CuerpoDocente carreraId={carrera.apiId} />
             </Seccion>
           </div>

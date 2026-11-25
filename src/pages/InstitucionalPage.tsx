@@ -14,15 +14,31 @@ import { SUBSECCIONES_INSTITUCIONAL } from '../components/layout/Header';
 import { useDocumentos, usePersonas } from '../hooks/useContenidoPublico';
 import type { PersonaApi } from '../types/api/contenido.schema';
 
-/** Grupos del archivo «Nosotros» del instituto, en el orden del documento. */
-const GRUPOS_PLANTEL: { id: string; titulo: string; color: string }[] = [
-  { id: 'equipo_pedagogico', titulo: 'Asesoría pedagógica y tutoría', color: '#1d7aa3' },
-  { id: 'jtp', titulo: 'Jefes de Trabajos Prácticos (JTP)', color: '#22a650' },
+/**
+ * Equipo pedagógico en el orden pedido por el instituto (25/11/2026): Asesora Pedagógica,
+ * Tutora, Jefes de Trabajos Prácticos y Ayudantes de Trabajos Prácticos.
+ */
+const GRUPOS_PEDAGOGICO: { id: string; titulo: string; color: string; filtro?: RegExp }[] = [
+  { id: 'equipo_pedagogico', titulo: 'Asesora Pedagógica', color: '#1d7aa3', filtro: /asesor/i },
+  { id: 'equipo_pedagogico', titulo: 'Tutora', color: '#2f61d6', filtro: /tutor/i },
+  { id: 'jtp', titulo: 'Jefes de Trabajos Prácticos (JTP)', color: '#123d80' },
   { id: 'atp', titulo: 'Ayudantes de Trabajos Prácticos (ATP)', color: '#4aa3d4' },
-  { id: 'bedelia', titulo: 'Equipo de Bedelía', color: '#0b2c5e' },
-  { id: 'administrativo', titulo: 'Plantel administrativo', color: '#1e8a7e' },
 ];
-const COLORES_AUTORIDADES = ['#2f61d6', '#1d7aa3', '#1e8a7e'];
+const COLORES_AUTORIDADES = ['#2f61d6', '#1d7aa3', '#123d80'];
+const PARTICULAS = new Set(['de', 'del', 'la', 'las', 'los', 'di', 'da', 'van', 'von']);
+
+/** Apellido para ordenar: la última palabra, o las dos últimas si hay partícula («De Simone»). */
+export function apellido(nombre: string): string {
+  const partes = nombre.trim().split(/\s+/);
+  if (partes.length >= 3 && PARTICULAS.has(partes[partes.length - 2].toLowerCase())) {
+    return partes.slice(-2).join(' ');
+  }
+  return partes[partes.length - 1] ?? nombre;
+}
+
+const porApellido = (a: PersonaApi, b: PersonaApi) =>
+  apellido(a.nombre).localeCompare(apellido(b.nombre), 'es') ||
+  a.nombre.localeCompare(b.nombre, 'es');
 
 function Grupo({
   titulo,
@@ -75,56 +91,14 @@ function InstitucionalPage() {
         eyebrow="El instituto"
         titulo="Institucional"
         color="#2f61d6"
-        bajada="Historia, autoridades, plantel, normativa y enlaces de interés del IFTS N.º 12."
+        bajada="Autoridades, equipo pedagógico, bedelía, Consejo de Convivencia, normativa y enlaces de interés del IFTS N°12."
       />
       <SubNav
         items={SUBSECCIONES_INSTITUCIONAL.map(
           ([etiqueta, ancla]) => [ancla, etiqueta] as [string, string],
         )}
       />
-      <Bloque
-        id="b-nosotros"
-        lateral={{
-          eyebrow: 'Nosotros',
-          titulo: 'Historia y misión',
-          texto:
-            'Historia, misión institucional y rol del IFTS N.º 12 en el sistema de educación pública técnica superior de CABA.',
-          color: '#2f61d6',
-        }}
-      >
-        <Nota>El texto de Historia y misión está pendiente de envío por el instituto.</Nota>
-        <div className="cards" style={{ marginTop: 16 }}>
-          <Tarjeta
-            datos={{
-              icono: 'star',
-              titulo: 'Historia',
-              texto: 'Origen y recorrido del instituto.',
-              color: '#2f61d6',
-              pendiente: 'Pendiente',
-            }}
-          />
-          <Tarjeta
-            indice={1}
-            datos={{
-              icono: 'spark',
-              titulo: 'Misión institucional',
-              texto: 'Propósito y valores del IFTS N.º 12.',
-              color: '#1d7aa3',
-              pendiente: 'Pendiente',
-            }}
-          />
-          <Tarjeta
-            indice={2}
-            datos={{
-              icono: 'building',
-              titulo: 'Rol en el sistema',
-              texto: 'El IFTS N.º 12 en la educación pública técnica superior de CABA.',
-              color: '#1e8a7e',
-              pendiente: 'Pendiente',
-            }}
-          />
-        </div>
-      </Bloque>
+      {/* Historia, Misión y Rol en el Sistema se retiraron a pedido del instituto (25/11/2026). */}
       <Bloque
         id="b-autoridades"
         lateral={{
@@ -149,7 +123,6 @@ function InstitucionalPage() {
                       } as Estilo
                     }
                   >
-                    <span className="orbx" aria-hidden="true" />
                     <small>{a.cargo}</small>
                     <b>{a.nombre}</b>
                     {a.detalle && <span className="lc-detalle">({a.detalle})</span>}
@@ -165,21 +138,64 @@ function InstitucionalPage() {
       <Bloque
         id="b-plantel"
         lateral={{
-          eyebrow: 'Plantel',
-          titulo: 'Plantel administrativo',
-          texto: 'Equipo pedagógico, de cátedra y de bedelía.',
-          color: '#1e8a7e',
+          eyebrow: 'Equipo',
+          titulo: 'Equipo pedagógico',
+          texto: 'Asesoría pedagógica, tutoría y equipo de cátedra.',
+          color: '#1d7aa3',
         }}
       >
         {estadoPersonas ??
-          GRUPOS_PLANTEL.map((g) => (
+          GRUPOS_PEDAGOGICO.map((g) => (
             <Grupo
-              key={g.id}
+              key={g.titulo}
               titulo={g.titulo}
               color={g.color}
-              personas={de(g.id)}
-              conCargo={g.id === 'equipo_pedagogico'}
+              personas={de(g.id).filter((p) => !g.filtro || g.filtro.test(p.cargo ?? ''))}
             />
+          ))}
+      </Bloque>
+      <Bloque
+        id="b-bedelia"
+        lateral={{
+          eyebrow: 'Bedelía',
+          titulo: 'Equipo de Bedelía',
+          texto: 'En orden alfabético por apellido.',
+          color: '#0b2c5e',
+        }}
+      >
+        {estadoPersonas ??
+          (de('bedelia').length > 0 ? (
+            <Grupo
+              titulo="Bedelía"
+              color="#0b2c5e"
+              personas={de('bedelia').slice().sort(porApellido)}
+            />
+          ) : (
+            <Nota>El equipo de Bedelía se publica cuando el instituto lo confirme.</Nota>
+          ))}
+      </Bloque>
+      <Bloque
+        id="b-consejo"
+        lateral={{
+          eyebrow: 'Convivencia',
+          titulo: 'Consejo de Convivencia',
+          texto: 'Integrantes del Consejo de Convivencia del instituto.',
+          color: '#2f61d6',
+        }}
+      >
+        {estadoPersonas ??
+          (de('consejo_convivencia').length > 0 ? (
+            <Grupo
+              titulo="Integrantes"
+              color="#2f61d6"
+              personas={de('consejo_convivencia')}
+              conCargo
+            />
+          ) : (
+            <Nota>
+              La composición vigente del Consejo de Convivencia se publica cuando el instituto la
+              confirme.
+            </Nota>
           ))}
       </Bloque>
       <Bloque
@@ -189,7 +205,7 @@ function InstitucionalPage() {
           titulo: 'Régimen de Estudios y Enseñanza',
           texto:
             'Reglamentación académica sobre asistencias, condiciones de regularidad, promociones y turnos de exámenes finales.',
-          color: '#22a650',
+          color: '#2f61d6',
         }}
       >
         <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -213,7 +229,7 @@ function InstitucionalPage() {
           eyebrow: 'Normativa',
           titulo: 'Régimen de Convivencia',
           texto:
-            'Código de convivencia institucional que rige la relación entre la comunidad educativa: estudiantes, cuerpo docente y bedelía.',
+            'Código de convivencia institucional que rige la relación entre la comunidad educativa: alumnos, cuerpo docente y bedelía.',
           color: '#0b2c5e',
         }}
       >

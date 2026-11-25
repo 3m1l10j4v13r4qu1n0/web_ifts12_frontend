@@ -9,7 +9,6 @@ import Icono from '../diseno/Icono';
 import { Pendiente } from '../diseno/Kit';
 import { LineasFlujo } from '../diseno/LineasFlujo';
 import { MapaOnce } from '../diseno/MapaOnce';
-import FormularioConsulta from '../ui/FormularioConsulta';
 
 const COLECTIVOS = [
   2, 5, 7, 8, 19, 31, 32, 41, 56, 57, 61, 62, 64, 68, 71, 75, 84, 86, 88, 90, 95, 98, 101, 103, 104,
@@ -18,7 +17,7 @@ const COLECTIVOS = [
 
 const mostrarAdmin = import.meta.env.VITE_MOSTRAR_ACCESO_ADMIN === 'true';
 
-/** Pie oscuro del diseño: contacto, cómo llegar, mapa, columnas, formulario y logos. */
+/** Pie oscuro: atención presencial, cómo llegar, mapa, columnas y logos (sin formulario). */
 function Footer() {
   return (
     <footer id="pie">
@@ -27,14 +26,14 @@ function Footer() {
         <div className="fgrid">
           <div>
             <h5>Contacto</h5>
-            <h2>Vení al 12</h2>
+            <h2>Atención presencial</h2>
             <div className="cinfo">
               <div>
                 <span className="ci">
                   <Icono nombre="pin" />
                 </span>
                 <span>
-                  <b>Misiones 26, Ciudad de Buenos Aires</b>Zona Once · Plaza Miserere
+                  <b>{DATOS_CONTACTO.direccionPostal}</b>Zona Once · Plaza Miserere
                 </span>
               </div>
               <div>
@@ -42,7 +41,7 @@ function Footer() {
                   <Icono nombre="clock" />
                 </span>
                 <span>
-                  <b>Atención administrativa</b>
+                  <b>Horario</b>
                   {DATOS_CONTACTO.horario}
                 </span>
               </div>
@@ -55,7 +54,7 @@ function Footer() {
                   {DATOS_CONTACTO.correo ? (
                     <a href={`mailto:${DATOS_CONTACTO.correo}`}>{DATOS_CONTACTO.correo}</a>
                   ) : (
-                    <Pendiente>Próximamente</Pendiente>
+                    <Pendiente>A confirmar</Pendiente>
                   )}
                 </span>
               </div>
@@ -132,33 +131,19 @@ function Footer() {
                   {item.etiqueta}
                 </a>
               ) : (
-                <span key={item.id}>{item.etiqueta} · próximamente</span>
+                <span key={item.id}>{item.etiqueta} · a confirmar</span>
               ),
             )}
           </nav>
         </div>
-        <div className="fform">
-          <h3>¿Tenés dudas? Escribinos</h3>
-          <p>
-            Para consultas de tutorías, escribí a la tutora desde la sección{' '}
-            <Link
-              className="lnk"
-              style={{ '--c': '#8fd0f0' } as React.CSSProperties}
-              to="/tutorias"
-            >
-              Tutorías
-            </Link>
-            .
-          </p>
-          <FormularioConsulta titulo="Consulta desde el pie" oscuro sinTitulo />
-        </div>
+        {/* El formulario del pie se retiró (25/11/2026): las consultas siguen en Contacto. */}
         <div className="fbot">
           <div className="logos">
             <span>
               <img src="/img/diseno/caba_blanco.png" alt="Gobierno de la Ciudad de Buenos Aires" />
             </span>
             <span>
-              <img src="/img/diseno/ifts12_blanco.png" alt="IFTS N.º 12" />
+              <img src="/img/diseno/ifts12_blanco.png" alt="IFTS N°12" />
             </span>
             <span>
               <img src="/img/diseno/upcn_blanco.png" alt="UPCN" />
@@ -170,7 +155,7 @@ function Footer() {
             </Link>
           )}
           <span>
-            © 2026 IFTS N.º 12 · Ministerio de Educación · Gobierno de la Ciudad de Buenos Aires
+            © 2026 IFTS N°12 · Ministerio de Educación · Gobierno de la Ciudad de Buenos Aires
           </span>
         </div>
         <p className="flegend">

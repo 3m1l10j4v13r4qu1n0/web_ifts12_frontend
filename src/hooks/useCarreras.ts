@@ -3,6 +3,7 @@ import { mapCarrerasApiACarreras } from '../api/mappers/carrera.mapper';
 import { listarTodasLasCarreras } from '../api/services/carrera.service';
 import type { Carrera } from '../types/domain/sitio.types';
 import { mensajeDeConsulta } from '../utils/mensajeDeConsulta';
+import { ordenarCarreras } from '../utils/textos';
 
 /**
  * Estado de la consulta de carreras, con los tres estados que la UI tiene que manejar.
@@ -35,7 +36,11 @@ export function useCarreras(): EstadoCarreras {
   });
 
   return {
-    carreras: consulta.data === undefined ? [] : mapCarrerasApiACarreras(consulta.data.items),
+    // Orden acordado el 25/11: primero el turno matutino (Gestión Parlamentaria), después por nombre.
+    carreras:
+      consulta.data === undefined
+        ? []
+        : ordenarCarreras(mapCarrerasApiACarreras(consulta.data.items)),
     total: consulta.data?.total ?? 0,
     cargando: consulta.isPending,
     error: consulta.error === null ? null : mensajeDeConsulta(consulta.error, 'las carreras'),

@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { ENLACES } from '../../constants/enlaces';
-import { MENU_PRINCIPAL } from '../../constants/navegacion';
+import { MENU_PRINCIPAL, MENU_SECUNDARIO } from '../../constants/navegacion';
 
 interface MobileMenuProps {
   abierto: boolean;
@@ -60,9 +60,11 @@ function MobileMenu({ abierto, onCerrar }: MobileMenuProps) {
         ))}
       </nav>
       <div className="ext">
-        <Link to="/faq" onClick={onCerrar}>
-          Preguntas frecuentes
-        </Link>
+        {MENU_SECUNDARIO.map((item) => (
+          <Link key={item.href} to={item.href} onClick={onCerrar}>
+            {item.etiqueta}
+          </Link>
+        ))}
         <a href={ENLACES.moodle} target="_blank" rel="noopener noreferrer">
           Campus ↗
         </a>

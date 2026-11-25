@@ -3,7 +3,7 @@ import { movimientoReducido } from './Kit';
 
 /**
  * Bienvenida del sitio (16/11): al abrir o recargar la web, un telón azul cubre la pantalla con
- * los logos del IFTS N.º 12 y de UPCN iluminados; espera a que las imágenes estén listas, los
+ * los logos del IFTS N°12 y de UPCN iluminados; espera a que las imágenes estén listas, los
  * deja ver unos segundos y después sube despacio, con un borde de líneas finas, y deja ver la web.
  *
  * Entre páginas no hay transición (pedido de Edith: el barrido le resultaba excesivo).
@@ -157,7 +157,7 @@ export function BienvenidaLogos() {
                   <img src="/img/diseno/caba.webp" alt="" />
                 </span>
                 <span className="telon-nombre">
-                  IFTS <b>12</b>
+                  IFTS<b>12</b>
                 </span>
               </div>
               <span className="telon-separador" />

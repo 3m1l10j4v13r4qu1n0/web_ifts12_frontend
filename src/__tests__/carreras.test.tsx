@@ -29,7 +29,7 @@ describe('CarrerasPage', () => {
     // El número no se fija en el copy: sale de la cantidad publicada (fixture con 2).
     expect(
       await screen.findByText(
-        /Oferta académica del IFTS N\.º 12: 2 tecnicaturas superiores\. Ingresá a cada carrera/,
+        /Contamos con dos tecnicaturas superiores\. Ingresá a cada carrera para conocerlas/,
       ),
     ).toBeInTheDocument();
   });

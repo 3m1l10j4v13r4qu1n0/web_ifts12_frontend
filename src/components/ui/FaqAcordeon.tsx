@@ -19,7 +19,8 @@ const colorCategoria: Record<FaqItem['categoria'], string> = {
 
 /** Convierte las URL del texto plano de la API en enlaces (sin interpretar HTML). */
 function conEnlaces(texto: string): ReactNode {
-  const partes = texto.split(/(https?:\/\/[^\s)]+)/g);
+  // La URL no se lleva el punto o la coma final de la oración.
+  const partes = texto.split(/(https?:\/\/[^\s)]*[^\s).,;:])/g);
   return partes.map((parte, i) =>
     /^https?:\/\//.test(parte) ? (
       // biome-ignore lint/suspicious/noArrayIndexKey: fragmentos estáticos del texto

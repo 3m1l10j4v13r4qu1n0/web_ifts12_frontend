@@ -13,18 +13,18 @@ import FaqAcordeon from '../components/ui/FaqAcordeon';
 import { ENLACES } from '../constants/enlaces';
 import { useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
 
-/** Ingresantes: requisitos, preinscripción GCBA y preguntas de ingreso (API). */
+/** Cómo Ingresar (antes «Ingresantes», 25/11/2026): requisitos, preinscripción GCBA y preguntas de ingreso. */
 function IngresantesPage() {
   const faqs = useFaqs('ingresantes');
   const documentos = useDocumentos({ seccion: 'ingresantes' });
   return (
     <main>
       <EncabezadoDiseno
-        migas={[{ etiqueta: 'Ingresantes' }]}
+        migas={[{ etiqueta: 'Cómo Ingresar' }]}
         eyebrow="Ingresantes"
-        titulo="Ingresantes"
+        titulo="Cómo Ingresar"
         color="#2f61d6"
-        bajada="Requisitos y pasos para preinscribirte en una tecnicatura del IFTS N.º 12."
+        bajada="Requisitos y pasos para preinscribirte en una tecnicatura del IFTS N°12."
       />
       <Bloque
         id="b-requisitos"
@@ -77,11 +77,6 @@ function IngresantesPage() {
               flexWrap: 'wrap',
             }}
           >
-            <div
-              className="sphere b"
-              aria-hidden="true"
-              style={{ width: 200, height: 200, right: -60, top: -80, opacity: 0.5 }}
-            />
             <div style={{ position: 'relative', maxWidth: 640 }}>
               <span className="eyebrow" style={{ '--c': '#8fd0f0' } as Estilo}>
                 Preinscripción online

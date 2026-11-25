@@ -2,14 +2,15 @@ import { Link } from 'react-router-dom';
 import { identidadCarrera, nombreSinPrefijo } from '../../constants/identidadCarreras';
 import type { Carrera, Noticia } from '../../types/domain/sitio.types';
 import { formatearFechaCorta } from '../../utils/fecha';
+import { conModalidad, conTurno } from '../../utils/textos';
 import formas from './formas.json';
 import Icono from './Icono';
 import { Chip, Enlace, type Estilo } from './Kit';
 
-/** Tarjeta de carrera (.cc) con color e ícono propios de cada tecnicatura. */
+/** Tarjeta de carrera (.cc): sin número (25/11/2026), con turno, modalidad y «Más información». */
 export function TarjetaCarrera({ carrera, indice }: { carrera: Carrera; indice: number }) {
   const id = identidadCarrera(carrera.id, carrera.nombre);
-  const cursada = [carrera.turno, carrera.horario].filter(Boolean).join(' · ');
+  const cursada = [conTurno(carrera.turno), carrera.horario].filter(Boolean).join(' · ');
   return (
     <Link
       to={`/carreras/${carrera.id}`}
@@ -22,9 +23,6 @@ export function TarjetaCarrera({ carrera, indice }: { carrera: Carrera; indice: 
         <span className="ico">
           <Icono nombre={id.icono} tamano={28} grosor={1.8} />
         </span>
-        <span className="idx" aria-hidden="true">
-          0{indice + 1}
-        </span>
       </div>
       <div style={{ position: 'relative', zIndex: 2 }}>
         <h3>
@@ -34,9 +32,12 @@ export function TarjetaCarrera({ carrera, indice }: { carrera: Carrera; indice: 
         {carrera.descripcionBreve && <p>{carrera.descripcionBreve}</p>}
       </div>
       <div className="ft">
-        <Chip color={id.color}>{cursada || 'Turno a confirmar'}</Chip>
+        <span className="chips-cc">
+          <Chip color={id.color}>{cursada || 'Turno a confirmar'}</Chip>
+          {carrera.modalidad && <Chip color="#1d7aa3">{conModalidad(carrera.modalidad)}</Chip>}
+        </span>
         <span className="lnk" style={{ '--c': id.color } as Estilo}>
-          Ver carrera <Icono nombre="arrow" tamano={16} grosor={2.2} />
+          Más información <Icono nombre="arrow" tamano={16} grosor={2.2} />
         </span>
       </div>
       <svg className="wave" viewBox="0 0 400 70" preserveAspectRatio="none" aria-hidden="true">

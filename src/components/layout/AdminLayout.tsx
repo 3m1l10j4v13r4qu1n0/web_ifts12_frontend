@@ -20,11 +20,11 @@ function AdminLayout({ children }: AdminLayoutProps) {
           <div className="flex items-center gap-3">
             <img
               src="/apple-touch-icon.png"
-              alt="IFTS N.º 12"
+              alt="IFTS N°12"
               className="h-10 w-10 rounded bg-white object-contain p-0.5"
             />
             <div>
-              <p className="text-base font-semibold leading-tight text-white">IFTS N.º 12</p>
+              <p className="text-base font-semibold leading-tight text-white">IFTS N°12</p>
               <p className="text-xs text-slate-300">Panel de administración</p>
             </div>
           </div>
@@ -41,7 +41,7 @@ function AdminLayout({ children }: AdminLayoutProps) {
 
       <footer className="border-t border-borde-suave bg-fondo px-4 py-4 sm:px-8 lg:px-[120px]">
         <p className="text-xs text-texto-suave">
-          IFTS N.º 12 · Panel de administración · acceso exclusivo para personal autorizado
+          IFTS N°12 · Panel de administración · acceso exclusivo para personal autorizado
         </p>
       </footer>
     </div>

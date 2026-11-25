@@ -3,11 +3,9 @@ import { Link } from 'react-router-dom';
 import { urlPublica } from '../api/endpoints';
 import { mapNovedadesApiANoticias } from '../api/mappers/novedad.mapper';
 import CarruselFotos, { type FotoCarrusel } from '../components/diseno/CarruselFotos';
-import { EsferasInfo } from '../components/diseno/EsferasInfo';
 import Icono from '../components/diseno/Icono';
 import {
   Cargando,
-  Chip,
   Enlace,
   ErrorCarga,
   type Estilo,
@@ -31,6 +29,7 @@ import { useCarreras } from '../hooks/useCarreras';
 import { useFaqs, useSliderInstitucional } from '../hooks/useContenidoPublico';
 import { useNovedades } from '../hooks/useNovedades';
 import type { FaqItem } from '../types/domain/sitio.types';
+import { cantidadEnLetras } from '../utils/textos';
 
 /** Novedades que entran en la Home (la sección se titula “del último mes”). */
 const NOVEDADES_HOME = 3;
@@ -71,21 +70,21 @@ const ACCESOS: DatosAcceso[] = [
     detalle: ENLACES.inscripcion ? 'Portal oficial de la Ciudad' : 'Enlace oficial a confirmar',
     href: ENLACES.inscripcion || '/ingresantes',
     icono: 'clip',
-    color: '#1e8a7e',
+    color: '#123d80',
   },
   {
-    titulo: 'Becas',
-    detalle: 'Información a confirmar',
-    href: '/alumnos#b-otros',
-    icono: 'award',
+    titulo: 'Preguntas frecuentes',
+    detalle: 'Ingreso, cursada y trámites',
+    href: '/faq',
+    icono: 'q',
     color: '#4aa3d4',
   },
   {
-    titulo: 'Constancias',
-    detalle: 'Alumnos › Preguntas frecuentes',
-    href: '/alumnos#b-faq',
+    titulo: 'Trámites',
+    detalle: 'Constancias, pases y equivalencias',
+    href: '/alumnos#b-tramites',
     icono: 'doc',
-    color: '#22a650',
+    color: '#2f61d6',
   },
   {
     titulo: 'Mesas de examen',
@@ -128,12 +127,6 @@ function HomePage() {
     [novedades.novedades],
   );
 
-  const turnos = useMemo(() => {
-    const set = new Map<string, string>();
-    for (const c of carreras.carreras) if (c.turno) set.set(c.turno, c.horario ?? '');
-    return [...set.entries()];
-  }, [carreras.carreras]);
-
   return (
     <main>
       <section className="hero">
@@ -143,7 +136,7 @@ function HomePage() {
               Ministerio de Educación · GCBA
             </span>
             <h1 className="split">
-              <span className="sr">Instituto de Formación Técnica Superior N.º 12</span>
+              <span className="sr">Instituto de Formación Técnica Superior N°12</span>
               <Partido
                 texto="Instituto de Formación Técnica Superior"
                 base={0.15}
@@ -152,27 +145,16 @@ function HomePage() {
               />
               <span className="sw" aria-hidden="true">
                 <span className="g" style={{ '--d': '.55s' } as Estilo}>
-                  N.º&nbsp;12
+                  N°12
                 </span>
               </span>
             </h1>
             <p className="sub" data-r="" style={{ '--d': '.55s' } as Estilo}>
-              Formación técnica superior, pública y de calidad, en el corazón de la Ciudad.
+              Formación técnica superior, pública y de calidad.
             </p>
-            {carreras.total > 0 && (
-              <div className="chips" data-r="" style={{ '--d': '.7s' } as Estilo}>
-                <Chip color="#2f61d6">{carreras.total} tecnicaturas</Chip>
-                {turnos.map(([turno, horario], i) => (
-                  <Chip key={turno} color={i % 2 ? '#0b2c5e' : '#1d7aa3'}>
-                    {turno}
-                    {horario ? ` · ${horario}` : ''}
-                  </Chip>
-                ))}
-              </div>
-            )}
             <div className="cta" data-r="" style={{ '--d': '.85s' } as Estilo}>
               <Link to="/carreras" className="btn">
-                Conocé las carreras <Flecha />
+                Ver carreras <Flecha />
               </Link>
               <Link to="/ingresantes" className="btn ghost">
                 Quiero inscribirme <Flecha />
@@ -196,11 +178,6 @@ function HomePage() {
                 Las fotos de actividades del instituto se publican acá.
               </Vacio>
             )}
-            <div className="upbadge">
-              <img src="/img/diseno/upcn.webp" alt="UPCN" />
-              <small>Entidad conveniante</small>
-            </div>
-            <EsferasInfo className="esferas-inicio" />
           </div>
         </div>
         <Ondas />
@@ -250,7 +227,7 @@ function HomePage() {
                 titulo: 'Preinscripción',
                 texto: 'Inscripción a las tecnicaturas a través del GCBA.',
                 href: '/ingresantes',
-                color: '#1e8a7e',
+                color: '#123d80',
                 accion: 'Cómo inscribirme',
               }}
             />
@@ -307,15 +284,18 @@ function HomePage() {
         <div className="wrap">
           <TituloSeccion
             id="t-carreras"
-            eyebrow={
-              carreras.total ? `Oferta académica · ${carreras.total} carreras` : 'Oferta académica'
-            }
-            texto="Carreras"
+            eyebrow="Oferta académica"
+            texto={`Contamos con ${carreras.total ? cantidadEnLetras(carreras.total) : 'cinco'}`}
+            enfasis="tecnicaturas superiores"
           >
             <Link to="/carreras" className="btn ghost sm" data-r="">
               Ver todas las carreras <Flecha />
             </Link>
           </TituloSeccion>
+          <p className="lead sec-bajada" data-r="">
+            Ingresá a cada carrera para conocerlas y contar con toda la información que necesitás
+            saber.
+          </p>
           {carreras.cargando ? (
             <Cargando que="las carreras" />
           ) : carreras.error ? (

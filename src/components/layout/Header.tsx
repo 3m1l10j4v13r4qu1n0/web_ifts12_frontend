@@ -1,30 +1,33 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { ENLACES } from '../../constants/enlaces';
+import { DATOS_CONTACTO } from '../../constants/enlaces';
 import { identidadCarrera, nombreSinPrefijo } from '../../constants/identidadCarreras';
-import { MENU_PRINCIPAL } from '../../constants/navegacion';
+import { MENU_PRINCIPAL, MENU_SECUNDARIO } from '../../constants/navegacion';
 import { useCarreras } from '../../hooks/useCarreras';
+import { conTurno } from '../../utils/textos';
 import Icono from '../diseno/Icono';
 import BuscadorGlobal from './BuscadorGlobal';
 import MobileMenu from './MobileMenu';
 
 /** Anclas de Institucional (bloques de la página). */
 export const SUBSECCIONES_INSTITUCIONAL = [
-  ['Nosotros', 'b-nosotros'],
   ['Autoridades', 'b-autoridades'],
-  ['Plantel administrativo', 'b-plantel'],
+  ['Equipo pedagógico', 'b-plantel'],
+  ['Equipo de Bedelía', 'b-bedelia'],
+  ['Consejo de Convivencia', 'b-consejo'],
   ['Régimen de Estudios y Enseñanza', 'b-estudios'],
   ['Régimen de Convivencia', 'b-convivencia'],
   ['Enlaces de interés', 'b-enlaces'],
 ] as const;
-const COLORES_SUB = ['#2f61d6', '#1d7aa3', '#1e8a7e', '#22a650', '#0b2c5e', '#4aa3d4'];
+const COLORES_SUB = ['#2f61d6', '#1d7aa3', '#123d80', '#4aa3d4', '#2f61d6', '#0b2c5e', '#1d7aa3'];
 
 /** Ocultar el encabezado al bajar solo si se activa el movimiento extendido. */
 const OCULTAR_AL_BAJAR = import.meta.env.VITE_ANIMACION_EXTENDIDA === 'true';
 
 /**
- * Encabezado del diseño aprobado: barra superior, marca, navegación de 9 accesos (V1)
- * con menús de Carreras e Institucional, buscador y menú móvil.
+ * Encabezado: barra superior con dirección, horario de atención y el menú secundario
+ * (Alumnos, Docentes, Cómo Ingresar); marca; menú principal de seis entradas (25/11/2026)
+ * con submenús de Carreras e Institucional; buscador y menú móvil.
  * Por defecto el encabezado queda siempre visible (revisión 13/11).
  */
 function Header() {
@@ -82,39 +85,35 @@ function Header() {
         <div className="wrap">
           <div className="info">
             <span>
-              <Icono nombre="pin" tamano={14} grosor={2} /> Misiones 26, CABA
+              <Icono nombre="pin" tamano={14} grosor={2} /> {DATOS_CONTACTO.direccionPostal}
             </span>
             <span>
-              <Icono nombre="clock" tamano={14} grosor={2} /> Lun a vie · 9 a 13 h y 18:30 a 22:30 h
+              <Icono nombre="clock" tamano={14} grosor={2} /> {DATOS_CONTACTO.horarioCorto}
             </span>
           </div>
-          <nav aria-label="Accesos rápidos">
-            <a className="k" href={ENLACES.moodle} target="_blank" rel="noopener noreferrer">
-              Campus
-            </a>
-            <a className="k" href={ENLACES.siu} target="_blank" rel="noopener noreferrer">
-              SIU Guaraní
-            </a>
-            {ENLACES.inscripcion ? (
-              <a className="k" href={ENLACES.inscripcion} target="_blank" rel="noopener noreferrer">
-                Preinscripción GCBA
-              </a>
-            ) : (
-              <Link to="/ingresantes">Preinscripción GCBA</Link>
-            )}
-            <Link to="/faq">Preguntas frecuentes</Link>
+          {/* Menú secundario acordado el 25/11: Alumnos, Docentes y Cómo Ingresar. */}
+          <nav aria-label="Comunidad del instituto">
+            {MENU_SECUNDARIO.map((item) => (
+              <NavLink
+                key={item.href}
+                to={item.href}
+                className={({ isActive }) => (isActive ? 'k on' : 'k')}
+              >
+                {item.etiqueta}
+              </NavLink>
+            ))}
           </nav>
         </div>
       </div>
       <header className={`main ${solido ? 'solid' : ''} ${oculto ? 'hide' : ''}`} id="hdr">
         <div className="wrap hbar">
-          <Link to="/" className="brand" aria-label="IFTS N.º 12 — Inicio">
+          <Link to="/" className="brand" aria-label="IFTS N°12 — Inicio">
             <span className="esc">
               <img src="/img/diseno/caba.webp" alt="" />
             </span>
             <span className="wm" aria-hidden="true">
               <b>
-                IFTS <em>12</em>
+                IFTS<em>12</em>
               </b>
               <small>
                 Instituto de Formación
@@ -145,7 +144,7 @@ function Header() {
                               {nombreSinPrefijo(carrera.nombre)}
                               {carrera.turno && (
                                 <small>
-                                  {carrera.turno}
+                                  {conTurno(carrera.turno)}
                                   {carrera.horario ? ` · ${carrera.horario}` : ''}
                                 </small>
                               )}

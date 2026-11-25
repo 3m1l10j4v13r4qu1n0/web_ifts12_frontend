@@ -17,22 +17,22 @@ export const ENLACES = {
   calendario: '/alumnos#calendario-academico',
 } as const;
 
-/** Canal único de Tutorías (devolución de Edith, 13/11/2026). */
-export const TUTORIAS = {
-  nombre: 'Clara Moroni',
-  correo: 'clara.moroni@bue.edu.ar',
-  asunto: 'Sitio Web - Tutorías - Tu Nombre y Apellido',
-} as const;
-
 /** Datos de contacto validados por el instituto (devolución de Edith). */
 export const DATOS_CONTACTO = {
   direccion: 'Misiones 26, Ciudad de Buenos Aires',
   direccionPostal: 'Misiones 26, C1083 ABB, CABA',
-  horario: 'Lunes a viernes de 9:00 a 13:00 h y de 18:30 a 22:30 h',
-  horarioCorto: 'L a V · 9 a 13 h y 18:30 a 22:30 h',
+  /** Atención presencial acordada en la reunión del 25/11/2026 (minuta): solo franja vespertina. */
+  horario: 'Lunes a viernes de 18:30 a 22:30 h',
+  horarioCorto: 'Atención presencial: L a V · 18:30 a 22:30 h',
   /** Destinatario institucional del formulario: pendiente de definición (AF, punto 11). */
   correo: import.meta.env.VITE_CORREO_INSTITUCIONAL ?? '',
   mapa: 'https://www.openstreetmap.org/search?query=Misiones%2026%2C%20Buenos%20Aires',
   mapaEmbebido:
     'https://www.openstreetmap.org/export/embed.html?bbox=-58.4105%2C-34.6125%2C-58.3995%2C-34.6055&layer=mapnik',
 } as const;
+
+/**
+ * Correo institucional de Tutoría: lo gestiona el instituto (minuta del 25/11/2026). Mientras
+ * no exista se muestra «a confirmar»; no se publica el correo personal de la tutora.
+ */
+export const CORREO_TUTORIA: string = import.meta.env.VITE_CORREO_TUTORIA ?? '';
