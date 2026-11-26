@@ -4,9 +4,10 @@ Fecha: 2026-11-26 · Estado: borrador
 
 ## Resumen
 
-Siete fichas. I1 e I2 arman la rama de entrega en local; I3 la verifica con el Backend; I4 es la
-coordinación con el profesor e Infra (sin código); I5 a I7 ocurren sobre TEST. Ninguna ficha
-reescribe el código del profesor: si una prueba falla, se informa antes de tocar nada.
+Fichas I1 a I8, más la subficha I6-1. I1 e I2 arman la rama de entrega en local; I3 la verifica
+con el Backend; I4 es la coordinación con el profesor e Infra (sin código); I5 a I7 ocurren sobre
+TEST. Ninguna ficha reescribe el código del profesor: si una prueba falla, se informa antes de
+tocar nada.
 
 **Prompt para OpenCode (una línea por ficha):**
 
@@ -33,6 +34,7 @@ reescribe el código del profesor: si una prueba falla, se informa antes de toca
 | I4 | Acuerdo de despliegue con el profesor e Infra | I3 | pendiente |
 | I5 | Correcciones de datos por el panel (AP, Apto Médico) | despliegue | pendiente |
 | I6 | QA en TEST y correcciones | despliegue | pendiente |
+| I6-1 | Espaciado de palabras en desplegables y títulos chicos | I3 | cerrada, mergeada sin push |
 | I7 | Contenidos de Edith (correcciones, preguntas por rol) | despliegue | pendiente |
 | I8 | Entrega del 19/12 | I6, I7 | pendiente |
 
@@ -121,6 +123,23 @@ reescribe el código del profesor: si una prueba falla, se informa antes de toca
 - Plan 04 del paquete del 18/11 y lista de control de la guía, sobre TEST.
 - Cada falla se registra con versión, pasos, esperado, observado y evidencia. Si es de Frontend,
   ficha propia `I6-n` en rama hija de la de entrega. Si es de datos, va al panel.
+
+### I6-1 · Espaciado de palabras en desplegables y títulos chicos
+
+- **Objetivo:** con Plus Jakarta Sans real, recuperar el espacio entre palabras en los títulos
+  chicos: «Boletoestudiantil» en Alumnos › Trámites y «¿Cómoaccedoal Campus Virtual?» en las
+  preguntas. Aplica al acordeón de FAQ y a los trámites de Alumnos y Docentes.
+- **Rama:** `fix/hu09-i6-1-espaciado-desplegables`, desde `feature/administrable-20261125`.
+- **Cambio:** `letter-spacing: normal` en `.fq > button, .fq > h3 > button`, `.h4`, `.q b`,
+  `.cal .row b`, `.facts b` y `.dl b`. Los H1/H2 grandes conservan el negativo; `.yr h4` (20 px),
+  `.lc b`, `.mmenu a` y los selectores sin render quedan afuera.
+- **Medición del espacio en «Boleto estudiantil»:** 2,75 px a 375 y 2,7 px a 1440 antes; 3,0 px en
+  ambos anchos después (ancho nativo del glifo espacio, con `word-spacing: 0`).
+- **Listo cuando:** `npx biome check src`, `npx tsc -b`, `npx vitest run` (226 pruebas) y
+  `npm run build` pasan; capturas antes/después de Inicio, Alumnos, FAQ y Docentes a 1440 y 375 px
+  con la tipografía real verificada (`document.fonts.load` / `check`) y `reducedMotion: 'reduce'`.
+- **Evidencia:** `/tmp/opencode/i6_1_antes_despues.tar.gz` (carpetas `antes/` y `despues/`). Merge
+  `--no-ff` a la rama de entrega, sin push.
 
 ### I7 · Contenidos de Edith
 

@@ -92,6 +92,12 @@ h4 {
   line-height: 1.08;
   color: var(--navy);
 }
+/* I6-1: los títulos chicos con clase .h4 (18-19 px, varias palabras) llevan el
+   espaciado normal para que Plus Jakarta Sans no pegue las palabras. Los H1/H2
+   grandes conservan el negativo de la regla anterior. .yr h4 queda afuera. */
+.h4 {
+  letter-spacing: normal;
+}
 .eyebrow {
   display: inline-flex;
   align-items: center;
@@ -1628,7 +1634,7 @@ body.menu .mmenu a {
   font-family: var(--display);
   font-size: 16.5px;
   color: var(--navy);
-  letter-spacing: -0.02em;
+  letter-spacing: normal;
   line-height: 1.2;
 }
 .q small {
@@ -1956,7 +1962,7 @@ body.menu .mmenu a {
   font-family: var(--display);
   font-weight: 700;
   font-size: clamp(16.5px, 1.4vw, 19px);
-  letter-spacing: -0.015em;
+  letter-spacing: normal;
   color: var(--navy);
 }
 .fq .pm {
@@ -2151,7 +2157,7 @@ body.menu .mmenu a {
   font-family: var(--display);
   font-size: 17px;
   color: var(--navy);
-  letter-spacing: -0.015em;
+  letter-spacing: normal;
 }
 @media (max-width: 640px) {
   .cal .row {
@@ -2209,7 +2215,7 @@ body.menu .mmenu a {
   font-family: var(--display);
   font-weight: 700;
   font-size: 17.5px;
-  letter-spacing: -0.015em;
+  letter-spacing: normal;
   line-height: 1.25;
   color: var(--navy);
 }
@@ -2425,7 +2431,7 @@ body.menu .mmenu a {
   font-weight: 700;
   font-size: 16.5px;
   color: var(--navy);
-  letter-spacing: -0.015em;
+  letter-spacing: normal;
 }
 .dl small {
   color: var(--muted);
