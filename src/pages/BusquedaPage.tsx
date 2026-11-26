@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import Icono from '../components/diseno/Icono';
 import { EncabezadoDiseno, Flecha, Vacio } from '../components/diseno/Kit';
 import { useCarreras } from '../hooks/useCarreras';
-import { useFaqs } from '../hooks/useContenidoPublico';
+import { useContenidoBuscable } from '../hooks/useContenidoPublico';
 import { useNovedades } from '../hooks/useNovedades';
 import { buscarContenidoLocal } from '../utils/busqueda';
 
@@ -23,7 +23,7 @@ function BusquedaPage() {
   const [pagina, setPagina] = useState(1);
   const { carreras } = useCarreras();
   const { novedades } = useNovedades();
-  const { faqs } = useFaqs();
+  const { faqs } = useContenidoBuscable();
 
   useEffect(() => {
     setBorrador(consulta);

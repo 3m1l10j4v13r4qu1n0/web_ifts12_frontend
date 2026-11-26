@@ -13,8 +13,7 @@ import {
   Vacio,
 } from '../components/diseno/Kit';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
-import { CORREO_TUTORIA, ENLACES } from '../constants/enlaces';
-import { TRAMITES } from '../constants/tramites';
+import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useCalendario, useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
 import type { EventoCalendarioApi } from '../types/api/contenido.schema';
 
@@ -37,6 +36,12 @@ function EstudiantesPage() {
   const calendario = useCalendario();
   const docsCalendario = useDocumentos({ seccion: 'estudiantes' });
   const faqs = useFaqs('estudiantes');
+  const tramites = useFaqs('tramites');
+  const docsTramites = useDocumentos({ seccion: 'tramites' });
+  const { dato } = useConfiguracion();
+  const correoTutoria = dato('tutoria_correo');
+  const campus = dato('url_campus');
+  const siu = dato('url_siu');
   const eventos = (calendario.data ?? [])
     .slice()
     .sort((a, b) => a.fecha_desde.localeCompare(b.fecha_desde));
@@ -46,10 +51,10 @@ function EstudiantesPage() {
     <main>
       <EncabezadoDiseno
         migas={[{ etiqueta: 'Alumnos' }]}
-        eyebrow="Alumnos"
+        eyebrow="Comunidad del instituto"
         titulo="Alumnos"
         color="#2f61d6"
-        bajada="Calendario académico, trámites y preguntas frecuentes sobre la cursada."
+        bajada={dato('alumnos_bajada')}
       />
       <SubNav
         items={[
@@ -57,7 +62,7 @@ function EstudiantesPage() {
           ['b-tramites', 'Trámites'],
           ['b-faq', 'Preguntas frecuentes'],
           ['b-tutoria', 'Tutoría'],
-          ['b-plat', 'Campus y SIU'],
+          ['b-plat', 'Campus y SIU Guaraní'],
         ]}
       />
       <Bloque
@@ -116,7 +121,20 @@ function EstudiantesPage() {
           color: '#1d7aa3',
         }}
       >
-        <FaqAcordeon items={TRAMITES} mostrarCategoria={false} />
+        {tramites.cargando ? (
+          <Cargando que="los trámites" />
+        ) : tramites.error ? (
+          <ErrorCarga que="los trámites" alReintentar={tramites.recargar} />
+        ) : tramites.faqs.length > 0 ? (
+          <FaqAcordeon items={tramites.faqs} mostrarCategoria={false} />
+        ) : (
+          <Vacio icono="doc" titulo="Los trámites se publican cuando el instituto los confirme." />
+        )}
+        {(docsTramites.data ?? []).length > 0 && (
+          <div style={{ marginTop: 18 }}>
+            <DocumentosDiseno consulta={docsTramites} vacio="" />
+          </div>
+        )}
         <p className="muted" style={{ marginTop: 14, fontSize: 15 }}>
           ¿Otra consulta? Escribinos desde{' '}
           <Link className="lnk" to="/contacto">
@@ -146,7 +164,7 @@ function EstudiantesPage() {
       <Bloque
         id="b-tutoria"
         lateral={{
-          eyebrow: 'Tutoría',
+          eyebrow: 'Acompañamiento',
           titulo: 'Contacto de Tutoría',
           texto: 'Acompañamiento a lo largo de la cursada.',
           color: '#4aa3d4',
@@ -158,9 +176,9 @@ function EstudiantesPage() {
           </span>
           <span>
             <b>Correo institucional de Tutoría</b>
-            {CORREO_TUTORIA ? (
-              <a className="lnk" href={`mailto:${CORREO_TUTORIA}`}>
-                {CORREO_TUTORIA}
+            {correoTutoria ? (
+              <a className="lnk" href={`mailto:${correoTutoria}`}>
+                {correoTutoria}
               </a>
             ) : (
               <Pendiente>A confirmar por el instituto</Pendiente>
@@ -179,7 +197,7 @@ function EstudiantesPage() {
         id="b-plat"
         lateral={{
           eyebrow: 'Plataformas',
-          titulo: 'Campus y SIU',
+          titulo: 'Campus Virtual y SIU Guaraní',
           texto: 'Servicios externos del instituto y de la Ciudad.',
           color: '#0b2c5e',
         }}
@@ -191,21 +209,21 @@ function EstudiantesPage() {
               titulo: 'Campus Virtual Moodle',
               texto: 'Aulas virtuales y materiales de cada materia.',
               color: '#2f61d6',
-              href: ENLACES.moodle || undefined,
+              href: campus || undefined,
               accion: 'Ingresar',
-              pendiente: ENLACES.moodle ? undefined : 'Enlace a confirmar',
+              pendiente: campus ? undefined : 'Enlace a confirmar',
             }}
           />
           <Tarjeta
             indice={1}
             datos={{
               icono: 'key',
-              titulo: 'SIU · Autogestión',
+              titulo: 'SIU Guaraní · Autogestión',
               texto: 'Inscripciones, constancias e historia académica.',
               color: '#1d7aa3',
-              href: ENLACES.siu || undefined,
+              href: siu || undefined,
               accion: 'Ingresar',
-              pendiente: ENLACES.siu ? undefined : 'Enlace a confirmar',
+              pendiente: siu ? undefined : 'Enlace a confirmar',
             }}
           />
         </div>

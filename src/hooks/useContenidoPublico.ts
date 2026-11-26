@@ -11,7 +11,6 @@ import {
   listarSlider,
   obtenerPlanPublico,
 } from '../api/services/contenido.service';
-import { esPreguntaRetirada } from '../constants/tramites';
 import type { FaqApi } from '../types/api/contenido.schema';
 import type { FaqCategoria, FaqItem } from '../types/domain/sitio.types';
 import { mensajeDeConsulta } from '../utils/mensajeDeConsulta';
@@ -52,22 +51,32 @@ export function mapFaq(faq: FaqApi): FaqItem {
   };
 }
 
+/** Categorías que son trámites (bloques de Alumnos y Docentes), no preguntas frecuentes. */
+export const CATEGORIAS_TRAMITE: readonly FaqCategoria[] = ['tramites', 'tramites_docentes'];
+
 /**
  * Preguntas frecuentes desde `GET /faqs`. Distingue carga, error de red y vacío: la UI
- * nunca muestra respuestas simuladas.
+ * nunca muestra respuestas simuladas. Sin categoría devuelve las preguntas frecuentes de
+ * todos los públicos, sin los trámites (que se cargan como categoría propia desde el panel).
  */
 export function useFaqs(categoria?: FaqCategoria) {
   const consulta = useQuery({ queryKey: ['faqs'], queryFn: listarFaqs, staleTime: CINCO_MINUTOS });
-  // Trámites y datos personales de Tutoría salen de las preguntas (reunión del 25/11/2026).
-  const todas = (consulta.data ?? [])
-    .map(mapFaq)
-    .filter((faq) => !esPreguntaRetirada(faq.pregunta));
+  const todas = (consulta.data ?? []).map(mapFaq);
   return {
-    faqs: categoria === undefined ? todas : todas.filter((faq) => faq.categoria === categoria),
+    faqs:
+      categoria === undefined
+        ? todas.filter((faq) => !CATEGORIAS_TRAMITE.includes(faq.categoria))
+        : todas.filter((faq) => faq.categoria === categoria),
     cargando: consulta.isPending,
     error: consulta.error === null ? null : mensajeDeConsulta(consulta.error, 'las preguntas'),
     recargar: () => void consulta.refetch(),
   };
+}
+
+/** Preguntas y trámites juntos, para el buscador (cada resultado lleva a su sección). */
+export function useContenidoBuscable() {
+  const consulta = useQuery({ queryKey: ['faqs'], queryFn: listarFaqs, staleTime: CINCO_MINUTOS });
+  return { faqs: (consulta.data ?? []).map(mapFaq) };
 }
 
 export function useDocumentos(filtros: { seccion?: string; tipo?: string; carrera_id?: number }) {

@@ -124,24 +124,46 @@ export function Ondas() {
 
 export type Miga = { etiqueta: string; href?: string };
 
+/**
+ * Ruta de navegación. La página actual no se muestra a la vista porque repetiría en chico el
+ * título grande que está justo debajo (pedido del 25/11/2026); queda para lectores de
+ * pantalla, con `aria-current`.
+ */
 export function Migas({ items }: { items: Miga[] }) {
   return (
     <nav className="crumbs" data-r="" aria-label="Ruta de navegación">
       <Link to="/">Inicio</Link>
-      {items.map((miga) => (
-        <span key={miga.etiqueta} style={{ display: 'contents' }}>
-          <Icono nombre="right" tamano={12} grosor={2} />
-          {miga.href ? (
+      {items.map((miga) =>
+        miga.href ? (
+          <span key={miga.etiqueta} style={{ display: 'contents' }}>
+            <Icono nombre="right" tamano={12} grosor={2} />
             <Link to={miga.href}>{miga.etiqueta}</Link>
-          ) : (
-            <span aria-current="page" style={{ color: 'var(--navy)', fontWeight: 600 }}>
-              {miga.etiqueta}
-            </span>
-          )}
-        </span>
-      ))}
+          </span>
+        ) : (
+          <span key={miga.etiqueta} className="sr" aria-current="page">
+            {miga.etiqueta}
+          </span>
+        ),
+      )}
     </nav>
   );
+}
+
+/**
+ * Antetítulo que no repite el encabezado (observación del 25/11/2026): si el eyebrow ya
+ * está contenido en el título («Contacto» / «Contacto», «Bedelía» / «Equipo de Bedelía»),
+ * no se muestra. Así cada sección conserva un solo título visible.
+ */
+export function antetituloUtil(eyebrow: string | undefined, titulo: string): string | undefined {
+  if (!eyebrow) return undefined;
+  const n = (s: string) =>
+    s
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/s\b/g, '')
+      .trim();
+  return n(titulo).includes(n(eyebrow)) ? undefined : eyebrow;
 }
 
 /** Encabezado de página interna (.phero) con esfera, anillo y ondas. */
@@ -155,7 +177,7 @@ export function EncabezadoDiseno({
   children,
 }: {
   migas: Miga[];
-  eyebrow: string;
+  eyebrow?: string;
   titulo: string;
   bajada?: ReactNode;
   color?: string;
@@ -166,9 +188,11 @@ export function EncabezadoDiseno({
     <section className={`phero ${largo ? 'long' : ''}`}>
       <div className="wrap">
         <Migas items={migas} />
-        <span className="eyebrow" style={{ '--c': color } as Estilo} data-r="">
-          {eyebrow}
-        </span>
+        {antetituloUtil(eyebrow, titulo) && (
+          <span className="eyebrow" style={{ '--c': color } as Estilo} data-r="">
+            {eyebrow}
+          </span>
+        )}
         <h1 className="split">
           <Partido texto={titulo} base={0.1} paso={0.05} />
         </h1>
@@ -229,7 +253,7 @@ export function Lateral({
   color,
   idTitulo,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   titulo: string;
   texto?: ReactNode;
   color?: string;
@@ -237,9 +261,11 @@ export function Lateral({
 }) {
   return (
     <div className="side" data-r="l">
-      <span className="eyebrow" style={{ '--c': color ?? 'var(--teal)' } as Estilo}>
-        {eyebrow}
-      </span>
+      {antetituloUtil(eyebrow, titulo) && (
+        <span className="eyebrow" style={{ '--c': color ?? 'var(--teal)' } as Estilo}>
+          {eyebrow}
+        </span>
+      )}
       <h2 id={idTitulo}>{titulo}</h2>
       {texto && <p>{texto}</p>}
     </div>
@@ -443,7 +469,7 @@ export function TituloSeccion({
   id,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   texto: string;
   enfasis?: string;
   color?: string;
@@ -451,16 +477,19 @@ export function TituloSeccion({
   children?: ReactNode;
 }) {
   const palabras = texto.split(' ').length;
+  const antetitulo = antetituloUtil(eyebrow, enfasis ? `${texto} ${enfasis}` : texto);
   return (
     <div className="shead">
       <div className="l">
-        <span
-          className="eyebrow"
-          data-r=""
-          style={color ? ({ '--c': color } as Estilo) : undefined}
-        >
-          {eyebrow}
-        </span>
+        {antetitulo && (
+          <span
+            className="eyebrow"
+            data-r=""
+            style={color ? ({ '--c': color } as Estilo) : undefined}
+          >
+            {antetitulo}
+          </span>
+        )}
         <h2 className="h2 split" id={id}>
           <span className="sr">{enfasis ? `${texto} ${enfasis}` : texto}</span>
           <Partido texto={texto} paso={0.08} conTextoAccesible={false} />

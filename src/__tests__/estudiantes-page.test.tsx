@@ -75,20 +75,27 @@ describe('EstudiantesPage', () => {
     expect(screen.queryByRole('button', { name: /preinscribirme/ })).toBeNull();
   });
 
-  it('agrupa los trámites (constancias, pases, equivalencias, becas, boleto, título) y las plataformas', () => {
+  it('muestra los trámites que llegan de la API (categoría «tramites») y las plataformas', async () => {
+    const tramite = (id: number, pregunta: string) => ({
+      id,
+      pregunta,
+      respuesta: 'Texto cargado desde el panel.',
+      orden: id,
+      categoria: 'tramites' as const,
+    });
+    vi.mocked(listarFaqs).mockResolvedValue([
+      ...FAQS_API_FIJA,
+      tramite(101, 'Constancia de examen'),
+      tramite(102, 'Pases'),
+    ]);
     renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     const tramites = document.getElementById('b-tramites') as HTMLElement;
-    for (const titulo of [
-      'Constancia de examen',
-      'Constancia de alumno regular',
-      'Pases',
-      'Equivalencias',
-      'Becas',
-      'Boleto estudiantil',
-      'Trámite de título',
-    ]) {
-      expect(within(tramites).getByRole('button', { name: titulo })).toBeInTheDocument();
+    for (const titulo of ['Constancia de examen', 'Pases']) {
+      expect(await within(tramites).findByRole('button', { name: titulo })).toBeInTheDocument();
     }
+    // Los trámites no se repiten como preguntas frecuentes de Alumnos.
+    const faq = document.getElementById('b-faq') as HTMLElement;
+    expect(within(faq).queryByRole('button', { name: 'Pases' })).toBeNull();
     const tutoria = document.getElementById('b-tutoria') as HTMLElement;
     expect(within(tutoria).getByText('A confirmar por el instituto')).toBeInTheDocument();
     expect(screen.queryByText(/clara\.moroni/)).toBeNull();
@@ -96,6 +103,14 @@ describe('EstudiantesPage', () => {
       'target',
       '_blank',
     );
+    expect(screen.getByRole('link', { name: /SIU Guaraní/ })).toHaveAttribute('target', '_blank');
+  });
+
+  it('sin trámites cargados lo dice, sin inventar texto', async () => {
+    renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
+    expect(
+      await screen.findByText('Los trámites se publican cuando el instituto los confirme.'),
+    ).toBeInTheDocument();
   });
 });
 

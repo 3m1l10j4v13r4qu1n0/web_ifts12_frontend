@@ -128,7 +128,8 @@ describe('FormularioConsulta', () => {
       expect(registrarConsulta).toHaveBeenCalledWith({
         nombre: 'Ana',
         email: 'ana@example.invalid',
-        mensaje: 'Ingreso\n\nHola',
+        asunto: 'Ingreso',
+        mensaje: 'Hola',
       }),
     );
   });

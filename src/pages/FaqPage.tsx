@@ -9,6 +9,7 @@ const ETIQUETAS: Record<string, string> = {
   ingresantes: 'Ingresantes',
   estudiantes: 'Alumnos',
   docentes: 'Docentes',
+  egresados: 'Egresados',
   institucional: 'Institucional',
   contacto: 'Contacto',
 };
@@ -30,7 +31,6 @@ function FaqPage() {
     <main>
       <EncabezadoDiseno
         migas={[{ etiqueta: 'Preguntas frecuentes' }]}
-        eyebrow="FAQ"
         titulo="Preguntas frecuentes"
         color="#2f61d6"
         bajada="Todas las respuestas sobre inscripción, cursada, trámites y contacto en un solo lugar."

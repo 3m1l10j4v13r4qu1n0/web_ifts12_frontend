@@ -13,7 +13,6 @@ import {
   Nota,
   Ondas,
   Partido,
-  Tarjeta,
   TituloSeccion,
   Vacio,
 } from '../components/diseno/Kit';
@@ -24,8 +23,8 @@ import {
   TarjetaNovedad,
 } from '../components/diseno/Tarjetas';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
-import { ENLACES } from '../constants/enlaces';
 import { useCarreras } from '../hooks/useCarreras';
+import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useFaqs, useSliderInstitucional } from '../hooks/useContenidoPublico';
 import { useNovedades } from '../hooks/useNovedades';
 import type { FaqItem } from '../types/domain/sitio.types';
@@ -42,71 +41,67 @@ function faqsDestacadas(faqs: FaqItem[]): FaqItem[] {
   return elegidas.length >= 4 ? elegidas : faqs.slice(0, 4);
 }
 
-const ACCESOS: DatosAcceso[] = [
-  ...(ENLACES.moodle
-    ? [
-        {
-          titulo: 'Campus Virtual Moodle',
-          detalle: 'Aula virtual del instituto',
-          href: ENLACES.moodle,
-          icono: 'laptop',
-          color: '#2f61d6',
-        },
-      ]
-    : []),
-  ...(ENLACES.siu
-    ? [
-        {
-          titulo: 'SIU · Autogestión',
-          detalle: 'Sistema de autogestión académica',
-          href: ENLACES.siu,
-          icono: 'key',
-          color: '#1d7aa3',
-        },
-      ]
-    : []),
-  {
-    titulo: 'Preinscripción GCBA',
-    detalle: ENLACES.inscripcion ? 'Portal oficial de la Ciudad' : 'Enlace oficial a confirmar',
-    href: ENLACES.inscripcion || '/ingresantes',
-    icono: 'clip',
-    color: '#123d80',
-  },
-  {
-    titulo: 'Preguntas frecuentes',
-    detalle: 'Ingreso, cursada y trámites',
-    href: '/faq',
-    icono: 'q',
-    color: '#4aa3d4',
-  },
-  {
-    titulo: 'Trámites',
-    detalle: 'Constancias, pases y equivalencias',
-    href: '/alumnos#b-tramites',
-    icono: 'doc',
-    color: '#2f61d6',
-  },
-  {
-    titulo: 'Mesas de examen',
-    detalle: 'En el calendario académico',
-    href: '/alumnos#b-cal',
-    icono: 'check',
-    color: '#0b2c5e',
-  },
-  {
-    titulo: 'Calendario académico',
-    detalle: 'Alumnos › Calendario',
-    href: '/alumnos#b-cal',
-    icono: 'cal',
-    color: '#1d7aa3',
-  },
-];
+/**
+ * Accesos rápidos de Inicio. Campus y SIU se conservan (decisión del profesor, 25/11/2026);
+ * se quitaron los duplicados: «Mesas de examen» y «Calendario» llevaban al mismo lugar, y
+ * Preinscripción ya está en el botón «Quiero inscribirme» de la portada.
+ */
+function accesosRapidos(campus: string, siu: string): DatosAcceso[] {
+  return [
+    ...(campus
+      ? [
+          {
+            titulo: 'Campus Virtual Moodle',
+            detalle: 'Aulas y materiales de cada materia',
+            href: campus,
+            icono: 'laptop',
+            color: '#2f61d6',
+          },
+        ]
+      : []),
+    ...(siu
+      ? [
+          {
+            titulo: 'SIU Guaraní · Autogestión',
+            detalle: 'Inscripciones e historia académica',
+            href: siu,
+            icono: 'key',
+            color: '#1d7aa3',
+          },
+        ]
+      : []),
+    {
+      titulo: 'Calendario y mesas de examen',
+      detalle: 'Fechas del ciclo lectivo',
+      href: '/alumnos#b-cal',
+      icono: 'cal',
+      color: '#0b2c5e',
+    },
+    {
+      titulo: 'Trámites',
+      detalle: 'Constancias, pases y equivalencias',
+      href: '/alumnos#b-tramites',
+      icono: 'doc',
+      color: '#123d80',
+    },
+    {
+      titulo: 'Tutoría',
+      detalle: 'Acompañamiento en la cursada',
+      href: '/tutorias',
+      icono: 'users',
+      color: '#4aa3d4',
+    },
+  ];
+}
 
 function HomePage() {
   const slider = useSliderInstitucional();
   const faqs = useFaqs();
   const carreras = useCarreras();
   const novedades = useNovedades();
+  const { dato } = useConfiguracion();
+  const campus = dato('url_campus');
+  const accesos = accesosRapidos(campus, dato('url_siu'));
 
   const fotos: FotoCarrusel[] = (slider.data ?? [])
     .slice()
@@ -150,7 +145,7 @@ function HomePage() {
               </span>
             </h1>
             <p className="sub" data-r="" style={{ '--d': '.55s' } as Estilo}>
-              Formación técnica superior, pública y de calidad.
+              {dato('inicio_bajada')}
             </p>
             <div className="cta" data-r="" style={{ '--d': '.85s' } as Estilo}>
               <Link to="/carreras" className="btn">
@@ -183,79 +178,27 @@ function HomePage() {
         <Ondas />
       </section>
 
-      {ENLACES.moodle && (
+      {campus && (
         <div className="wrap">
           <div className="campus" data-r="s">
             <span className="bi">
               <Icono nombre="laptop" tamano={24} />
             </span>
             <p>
-              <b>Campus virtual</b>Accedé al campus para iniciar o continuar tu cursada.
+              <b>Campus virtual</b>
+              {dato('inicio_campus_texto')}
             </p>
-            <a className="btn sm" href={ENLACES.moodle} target="_blank" rel="noopener noreferrer">
+            <a className="btn sm" href={campus} target="_blank" rel="noopener noreferrer">
               Ingresar al campus <Flecha externo />
             </a>
           </div>
         </div>
       )}
 
-      <section className="sec" style={{ paddingBottom: 40 }} aria-labelledby="t-destacados">
+      {/* Novedades va inmediatamente después del bloque de Campus (profesor, 25/11/2026). */}
+      <section className="sec" style={{ paddingTop: 48 }} aria-labelledby="t-novedades">
         <div className="wrap">
-          <TituloSeccion
-            id="t-destacados"
-            eyebrow="Accesos destacados"
-            texto="Lo que más"
-            enfasis="se busca"
-          />
-          <div className="cards">
-            {ENLACES.moodle && (
-              <Tarjeta
-                datos={{
-                  icono: 'laptop',
-                  titulo: 'Campus virtual',
-                  texto: 'Acceso al aula virtual y a la cursada.',
-                  href: ENLACES.moodle,
-                  color: '#2f61d6',
-                  accion: 'Ingresar',
-                }}
-              />
-            )}
-            <Tarjeta
-              indice={1}
-              datos={{
-                icono: 'clip',
-                titulo: 'Preinscripción',
-                texto: 'Inscripción a las tecnicaturas a través del GCBA.',
-                href: '/ingresantes',
-                color: '#123d80',
-                accion: 'Cómo inscribirme',
-              }}
-            />
-            <Tarjeta
-              indice={2}
-              datos={{
-                icono: 'cap',
-                titulo: 'Carreras',
-                texto: carreras.total
-                  ? `Oferta académica del instituto: ${carreras.total} tecnicaturas.`
-                  : 'Oferta académica del instituto.',
-                href: '/carreras',
-                color: '#1d7aa3',
-                accion: 'Ver carreras',
-              }}
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="sec" style={{ paddingTop: 40 }} aria-labelledby="t-novedades">
-        <div className="wrap">
-          <TituloSeccion
-            id="t-novedades"
-            eyebrow="Novedades"
-            texto="Novedades del"
-            enfasis="último mes"
-          >
+          <TituloSeccion id="t-novedades" texto="Novedades del" enfasis="último mes">
             <Link to="/noticias" className="btn ghost sm" data-r="">
               Ver todas las novedades <Flecha />
             </Link>
@@ -293,8 +236,7 @@ function HomePage() {
             </Link>
           </TituloSeccion>
           <p className="lead sec-bajada" data-r="">
-            Ingresá a cada carrera para conocerlas y contar con toda la información que necesitás
-            saber.
+            {dato('carreras_bajada')}
           </p>
           {carreras.cargando ? (
             <Cargando que="las carreras" />
@@ -314,14 +256,9 @@ function HomePage() {
 
       <section className="sec" aria-labelledby="t-accesos">
         <div className="wrap">
-          <TituloSeccion
-            id="t-accesos"
-            eyebrow="Accesos rápidos"
-            texto="Todo a"
-            enfasis="un clic"
-          />
+          <TituloSeccion id="t-accesos" texto="Accesos" enfasis="rápidos" />
           <div className="quick in-flow">
-            {ACCESOS.map((acceso, i) => (
+            {accesos.map((acceso, i) => (
               <AccesoRapido key={acceso.titulo} datos={acceso} indice={i} />
             ))}
           </div>
@@ -330,12 +267,7 @@ function HomePage() {
 
       <section className="sec" style={{ paddingTop: 20 }} aria-labelledby="t-faq">
         <div className="wrap" style={{ maxWidth: 900 }}>
-          <TituloSeccion
-            id="t-faq"
-            eyebrow="Preguntas frecuentes"
-            texto="Respuestas sobre ingreso,"
-            enfasis="cursada y trámites"
-          />
+          <TituloSeccion id="t-faq" texto="Preguntas" enfasis="frecuentes" />
           {faqs.cargando ? (
             <Cargando que="las preguntas frecuentes" />
           ) : faqs.error ? (

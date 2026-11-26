@@ -4,10 +4,9 @@ import { useId } from 'react';
  * Líneas de flujo: reemplazan a las ondas (pedido de Edith, 16/11/2026).
  *
  * Tres capas de líneas finas que se abren y se juntan como una cinta, con los colores
- * del diseño (celeste y azules; sin verde, pedido del 16/11). Cada capa se desplaza a distinta velocidad y
- * algunas líneas llevan un destello que las recorre. Las curvas se calculan una sola vez:
- * son periódicas (1440 unidades) para que el desplazamiento no tenga cortes.
- * Con «reducir movimiento» quedan quietas (diseno.css).
+ * del diseño (celeste y azules; sin verde, pedido del 16/11). Desde la reunión del 25/11/2026
+ * son estáticas: no se desplazan ni llevan destellos (no hay animación en el componente ni en
+ * diseno.css). Las curvas se calculan una sola vez.
  */
 
 const PERIODO = 1440;
@@ -138,16 +137,12 @@ function Capa({
   grosor,
   opacidad,
   clase,
-  luces,
-  colorLuz,
 }: {
   trazos: string[];
   degradado: string;
   grosor: number;
   opacidad: (i: number) => number;
   clase: string;
-  luces?: number[];
-  colorLuz?: string;
 }) {
   return (
     <g className={`lf-capa ${clase}`}>
@@ -162,20 +157,6 @@ function Capa({
           strokeLinecap="round"
           opacity={opacidad(i)}
           vectorEffect="non-scaling-stroke"
-        />
-      ))}
-      {luces?.map((i, n) => (
-        <path
-          key={`luz-${i}`}
-          className="lf-luz"
-          d={trazos[i]}
-          fill="none"
-          stroke={colorLuz}
-          strokeWidth={grosor + 1.2}
-          strokeLinecap="round"
-          pathLength={1000}
-          vectorEffect="non-scaling-stroke"
-          style={{ animationDelay: `${-n * 3.1}s`, animationDuration: `${11 + n * 2.5}s` }}
         />
       ))}
     </g>
@@ -229,8 +210,6 @@ export function LineasFlujo({
           grosor={1.25}
           clase="lf-medio"
           opacidad={(i) => (tono === 'claro' ? 0.55 : 0.7) - Math.abs(i - 3.5) * 0.05}
-          luces={[1, 4, 8]}
-          colorLuz={p.luz}
         />
         <Capa
           trazos={FRENTE}
@@ -238,8 +217,6 @@ export function LineasFlujo({
           grosor={1.6}
           clase="lf-frente"
           opacidad={(i) => (tono === 'claro' ? 0.7 : 0.85) - Math.abs(i - 2.5) * 0.06}
-          luces={[1, 5]}
-          colorLuz={p.luz}
         />
       </svg>
     </div>

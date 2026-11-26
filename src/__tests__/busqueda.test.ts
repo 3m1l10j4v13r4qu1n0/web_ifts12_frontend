@@ -102,3 +102,22 @@ describe('buscarContenidoLocal', () => {
     expect(resultados.some((r) => r.seccion === 'Novedades')).toBe(false);
   });
 });
+
+describe('buscador · trámites (25/11)', () => {
+  it('los trámites llevan a su bloque de Alumnos o Docentes, no a /faq', () => {
+    const resultados = buscarContenidoLocal('equivalencias', {
+      carreras: [],
+      novedades: [],
+      faqs: [
+        { id: 't1', categoria: 'tramites', pregunta: 'Equivalencias', respuesta: 'Escribí a…' },
+        {
+          id: 't2',
+          categoria: 'tramites_docentes',
+          pregunta: 'Licencias médicas',
+          respuesta: 'equivalencias no aplica',
+        },
+      ],
+    });
+    expect(resultados.map((r) => r.href)).toEqual(['/alumnos#b-tramites', '/docentes#b-tramites']);
+  });
+});

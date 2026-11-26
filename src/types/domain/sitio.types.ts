@@ -2,6 +2,9 @@ export type FaqCategoria =
   | 'ingresantes'
   | 'estudiantes'
   | 'docentes'
+  | 'egresados'
+  | 'tramites'
+  | 'tramites_docentes'
   | 'institucional'
   | 'contacto';
 
@@ -27,6 +30,8 @@ export interface Carrera {
   modalidad?: string;
   /** `id` numérico de la API, para pedir documentos de la carrera. */
   apiId?: number;
+  /** Orden de publicación cargado en el panel (migración 0004). */
+  orden?: number;
 }
 
 export interface Noticia {

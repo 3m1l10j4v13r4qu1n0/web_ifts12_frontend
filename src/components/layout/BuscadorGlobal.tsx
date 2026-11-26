@@ -1,7 +1,7 @@
 import { type KeyboardEvent, useEffect, useId, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useCarreras } from '../../hooks/useCarreras';
-import { useFaqs } from '../../hooks/useContenidoPublico';
+import { useContenidoBuscable } from '../../hooks/useContenidoPublico';
 import { useNovedades } from '../../hooks/useNovedades';
 import { buscarContenidoLocal } from '../../utils/busqueda';
 import Icono from '../diseno/Icono';
@@ -31,7 +31,7 @@ function BuscadorGlobal({ abierto, onCerrar }: BuscadorGlobalProps) {
   const navigate = useNavigate();
   const { carreras } = useCarreras();
   const { novedades } = useNovedades();
-  const { faqs } = useFaqs();
+  const { faqs } = useContenidoBuscable();
 
   const resultados = useMemo(
     () =>

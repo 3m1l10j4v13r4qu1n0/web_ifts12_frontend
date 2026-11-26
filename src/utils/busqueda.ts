@@ -93,13 +93,24 @@ export function buscarContenidoLocal(
 
   for (const faq of faqs) {
     if (coincideTexto(faq.pregunta) || coincideTexto(faq.respuesta)) {
+      // Los trámites (25/11/2026) llevan a su bloque en Alumnos o Docentes, no a /faq.
+      const destino =
+        faq.categoria === 'tramites'
+          ? { seccion: 'Trámites', href: '/alumnos#b-tramites', descripcion: 'Trámite de Alumnos' }
+          : faq.categoria === 'tramites_docentes'
+            ? {
+                seccion: 'Trámites docentes',
+                href: '/docentes#b-tramites',
+                descripcion: 'Trámite docente',
+              }
+            : { seccion: 'Preguntas frecuentes', href: '/faq', descripcion: 'Pregunta frecuente' };
       resultados.push({
         id: `faq-${faq.id}`,
         titulo: faq.pregunta,
-        descripcion: 'Pregunta frecuente',
-        seccion: 'Preguntas frecuentes',
-        href: '/faq',
-        contexto: ['Preguntas frecuentes'],
+        descripcion: destino.descripcion,
+        seccion: destino.seccion,
+        href: destino.href,
+        contexto: [destino.seccion],
       });
     }
   }

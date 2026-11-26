@@ -3754,43 +3754,8 @@ fieldset.ftabs {
   height: 100%;
   overflow: hidden;
 }
-.lineas-claro .lf-luz {
-  filter: drop-shadow(0 0 3px rgba(74, 163, 212, 0.75));
-}
-.lf-capa {
-  animation: lf-desliza 96s linear infinite;
-  will-change: transform;
-}
-.lf-medio {
-  animation-duration: 68s;
-  animation-direction: reverse;
-}
-.lf-frente {
-  animation-duration: 52s;
-}
-.lf-brisa {
-  animation-duration: 130s;
-  animation-direction: reverse;
-}
-@keyframes lf-desliza {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-1440px);
-  }
-}
-.lf-luz {
-  stroke-dasharray: 26 974;
-  stroke-dashoffset: 1000;
-  opacity: 0.95;
-  animation: lf-luz 12s linear infinite;
-}
-@keyframes lf-luz {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
+/* Líneas quietas (reunión del 25/11/2026): sin desplazamiento, sin destellos ni luces que
+   recorran los trazos. Las capas quedan fijas; no hay @keyframes para estas líneas. */
 /* Fundido suave del encabezado al blanco de la página, debajo de las líneas. */
 .hero::after,
 .phero::after,
@@ -3822,9 +3787,6 @@ footer .lineas-oscuro {
   height: 190px;
   -webkit-mask-image: linear-gradient(180deg, #000 0, #000 45%, transparent 100%);
   mask-image: linear-gradient(180deg, #000 0, #000 45%, transparent 100%);
-}
-footer .lineas-oscuro .lf-luz {
-  filter: drop-shadow(0 0 3px rgba(143, 208, 240, 0.9));
 }
 footer::before {
   content: "";
@@ -4536,13 +4498,6 @@ footer > .wrap {
   position: relative;
 }
 
-/* Líneas quietas (reunión del 25/11/2026): sin desplazamiento ni luces que las recorren. */
-.lineas .lf-capa {
-  animation: none;
-}
-.lineas .lf-luz {
-  display: none;
-}
 /* Bajada bajo el título de la sección de carreras de Inicio (texto pedido el 25/11/2026). */
 .sec-bajada {
   margin: -18px 0 30px;
@@ -4596,4 +4551,14 @@ footer > .wrap {
   background: #2f61d6;
   color: #fff;
   flex: none;
+}
+/* Enlace con aspecto de texto que desplaza a otra parte de la página (Contacto → pie). */
+button.lnk {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  min-height: 44px;
 }

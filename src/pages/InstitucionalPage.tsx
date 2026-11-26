@@ -8,9 +8,9 @@ import {
   type Estilo,
   Nota,
   SubNav,
-  Tarjeta,
 } from '../components/diseno/Kit';
 import { SUBSECCIONES_INSTITUCIONAL } from '../components/layout/Header';
+import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useDocumentos, usePersonas } from '../hooks/useContenidoPublico';
 import type { PersonaApi } from '../types/api/contenido.schema';
 
@@ -81,7 +81,11 @@ function InstitucionalPage() {
   ) : personas.isError ? (
     <ErrorCarga que="las autoridades y el plantel" alReintentar={() => void personas.refetch()} />
   ) : null;
-  const docs = normativa.data ?? [];
+  const { dato } = useConfiguracion();
+  // Los enlaces de interés son documentos de tipo «Enlace oficial» de la sección Institucional
+  // (se cargan desde el panel); la normativa es el resto.
+  const docs = (normativa.data ?? []).filter((d) => d.tipo !== 'enlace');
+  const enlaces = (normativa.data ?? []).filter((d) => d.tipo === 'enlace');
   const esEstudios = (titulo: string) => /r[eé]gimen de estudios/i.test(titulo);
 
   return (
@@ -91,7 +95,7 @@ function InstitucionalPage() {
         eyebrow="El instituto"
         titulo="Institucional"
         color="#2f61d6"
-        bajada="Autoridades, equipo pedagógico, bedelía, Consejo de Convivencia, normativa y enlaces de interés del IFTS N°12."
+        bajada={dato('institucional_bajada')}
       />
       <SubNav
         items={SUBSECCIONES_INSTITUCIONAL.map(
@@ -242,31 +246,19 @@ function InstitucionalPage() {
       <Bloque
         id="b-enlaces"
         lateral={{
-          eyebrow: 'Enlaces',
           titulo: 'Enlaces de interés institucional',
-          texto: 'Enlaces externos.',
+          texto: 'Sitios externos relacionados con el instituto.',
           color: '#4aa3d4',
         }}
       >
-        <div className="cards">
-          <Tarjeta
-            datos={{
-              icono: 'spark',
-              titulo: 'Ciudad Bilingüe',
-              color: '#2f61d6',
-              pendiente: 'Enlace oficial a confirmar',
-            }}
-          />
-          <Tarjeta
-            indice={1}
-            datos={{
-              icono: 'building',
-              titulo: 'Centro de Simulación',
-              color: '#1d7aa3',
-              pendiente: 'Enlace oficial a confirmar',
-            }}
-          />
-        </div>
+        {enlaces.length > 0 ? (
+          <DocumentosDiseno consulta={normativa} documentos={enlaces} vacio="" />
+        ) : (
+          <Nota>
+            Los enlaces de interés (Ciudad Bilingüe, Centro de Simulación) se publican cuando el
+            instituto confirme sus direcciones.
+          </Nota>
+        )}
       </Bloque>
     </main>
   );

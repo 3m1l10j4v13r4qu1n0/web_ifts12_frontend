@@ -11,7 +11,9 @@ export type RecursoAdmin =
   | 'documentos'
   | 'calendario'
   | 'personas'
-  | 'cuerpo-docente';
+  | 'cuerpo-docente'
+  | 'configuracion'
+  | 'contacto';
 export interface RegistroAdmin {
   id?: number;
   docente_id?: number;
@@ -52,6 +54,8 @@ export interface CampoAdmin {
   ayuda?: string;
   /** Muestra el campo como columna de la tabla. */
   columna?: boolean;
+  /** Se muestra pero no se edita ni se envía (p. ej. el mensaje de una consulta). */
+  soloLectura?: boolean;
 }
 export interface SeccionAdmin {
   id: RecursoAdmin;
@@ -59,6 +63,10 @@ export interface SeccionAdmin {
   campos: CampoAdmin[];
   estado?: 'activa' | 'activo';
   /** Agrupa las pestañas del panel. */
-  grupo?: 'academico' | 'contenidos';
+  grupo?: 'academico' | 'contenidos' | 'sitio' | 'consultas';
   descripcion?: string;
+  /** Sin botón «Crear registro» (las consultas llegan desde el formulario público). */
+  sinAlta?: boolean;
+  /** Sin baja: el registro se gestiona con su estado (consultas). */
+  sinBaja?: boolean;
 }

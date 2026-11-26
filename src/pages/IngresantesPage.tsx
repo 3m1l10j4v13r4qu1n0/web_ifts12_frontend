@@ -10,21 +10,28 @@ import {
   Tarjeta,
 } from '../components/diseno/Kit';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
-import { ENLACES } from '../constants/enlaces';
+import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
 
-/** Cómo Ingresar (antes «Ingresantes», 25/11/2026): requisitos, preinscripción GCBA y preguntas de ingreso. */
+/**
+ * Inscripción a las carreras (ruta /ingresantes): requisitos, preinscripción y preguntas de
+ * ingreso. Se titula «Inscripción» y no «Cómo Ingresar» para no confundirla con un inicio
+ * de sesión (profesor, 25/11/2026); se llega con «Quiero inscribirme» de Inicio y desde el pie.
+ */
 function IngresantesPage() {
+  const { dato } = useConfiguracion();
+  const inscripcion = dato('url_preinscripcion');
+  const instructivo = dato('url_instructivo_preinscripcion');
   const faqs = useFaqs('ingresantes');
   const documentos = useDocumentos({ seccion: 'ingresantes' });
   return (
     <main>
       <EncabezadoDiseno
-        migas={[{ etiqueta: 'Cómo Ingresar' }]}
-        eyebrow="Ingresantes"
-        titulo="Cómo Ingresar"
+        migas={[{ etiqueta: 'Inscripción' }]}
+        eyebrow="Futuros alumnos"
+        titulo="Inscripción a las carreras"
         color="#2f61d6"
-        bajada="Requisitos y pasos para preinscribirte en una tecnicatura del IFTS N°12."
+        bajada={dato('inscripcion_bajada')}
       />
       <Bloque
         id="b-requisitos"
@@ -41,8 +48,7 @@ function IngresantesPage() {
             datos={{
               icono: 'award',
               titulo: 'Título secundario',
-              texto:
-                'Título o certificado de título en trámite vigente. Si terminaste el secundario en el extranjero, también la convalidación de tu título.',
+              texto: dato('requisito_titulo'),
               color: '#2f61d6',
             }}
           />
@@ -51,8 +57,7 @@ function IngresantesPage() {
             datos={{
               icono: 'user',
               titulo: 'Documento de identidad',
-              texto:
-                'DNI argentino. Estudiantes extranjeros: pasaporte o documentación equivalente, según corresponda.',
+              texto: dato('requisito_documento'),
               color: '#1d7aa3',
             }}
           />
@@ -92,10 +97,7 @@ function IngresantesPage() {
               >
                 Inscribite desde el portal del Gobierno de la Ciudad
               </h2>
-              <p style={{ color: '#d6ebf7' }}>
-                Sistema de preinscripción de la Agencia de Aprendizaje a lo Largo de la Vida ·
-                Educación Técnica Superior.
-              </p>
+              <p style={{ color: '#d6ebf7' }}>{dato('preinscripcion_texto')}</p>
             </div>
             <div
               style={{
@@ -106,11 +108,11 @@ function IngresantesPage() {
                 alignItems: 'flex-start',
               }}
             >
-              {ENLACES.inscripcion ? (
+              {inscripcion ? (
                 <a
                   className="btn"
                   style={{ '--bg': '#fff', '--fg': 'var(--navy)' } as Estilo}
-                  href={ENLACES.inscripcion}
+                  href={inscripcion}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -122,11 +124,11 @@ function IngresantesPage() {
               ) : (
                 <Pendiente>Enlace oficial a confirmar por el instituto</Pendiente>
               )}
-              {ENLACES.instructivoInscripcion && (
+              {instructivo && (
                 <a
                   className="lnk"
                   style={{ '--c': '#8fd0f0' } as Estilo}
-                  href={ENLACES.instructivoInscripcion}
+                  href={instructivo}
                   target="_blank"
                   rel="noopener noreferrer"
                 >
@@ -143,7 +145,7 @@ function IngresantesPage() {
           lateral={{
             eyebrow: 'Documentos',
             titulo: 'Instructivos y formularios',
-            color: '#1e8a7e',
+            color: '#1d7aa3',
           }}
         >
           <DocumentosDiseno consulta={documentos} vacio="" />

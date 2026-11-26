@@ -36,10 +36,18 @@ export function cantidadEnLetras(n: number): string {
 }
 
 /**
- * Orden de las carreras pedido por el instituto: primero las del turno matutino (Gestión
- * Parlamentaria) y después el resto por nombre.
+ * Orden de las carreras. Manda el `orden` que se carga en el panel (migración 0004); si el
+ * backend todavía no lo tiene, se usa el criterio pedido por el instituto: primero el turno
+ * matutino (Gestión Parlamentaria) y después el resto por nombre.
  */
-export function ordenarCarreras<T extends { nombre: string; turno?: string }>(carreras: T[]): T[] {
+export function ordenarCarreras<T extends { nombre: string; turno?: string; orden?: number }>(
+  carreras: T[],
+): T[] {
   const peso = (c: T) => (/ma[ñn]ana|matutin/i.test(c.turno ?? '') ? 0 : 1);
-  return [...carreras].sort((a, b) => peso(a) - peso(b) || a.nombre.localeCompare(b.nombre, 'es'));
+  const conOrden = carreras.some((c) => typeof c.orden === 'number');
+  return [...carreras].sort(
+    (a, b) =>
+      (conOrden ? (a.orden ?? 100) - (b.orden ?? 100) : peso(a) - peso(b)) ||
+      a.nombre.localeCompare(b.nombre, 'es'),
+  );
 }

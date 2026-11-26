@@ -44,9 +44,25 @@ export const CATEGORIAS_FAQ = [
   'ingresantes',
   'estudiantes',
   'docentes',
+  'egresados',
+  'tramites',
+  'tramites_docentes',
   'institucional',
   'contacto',
 ] as const;
+
+/**
+ * `GET /configuracion` (migración 0004, 25/11/2026): datos y textos institucionales que se
+ * editan desde el panel. `valor: null` = dato a confirmar por el instituto.
+ */
+export const zConfiguracionApi = z.object({
+  id: z.number(),
+  clave: z.string().min(1),
+  valor: z.string().nullable(),
+  grupo: z.string().optional(),
+  tipo: z.string().optional(),
+});
+export type ConfiguracionApi = z.infer<typeof zConfiguracionApi>;
 
 export const zFaqApi = z.object({
   id: z.number(),

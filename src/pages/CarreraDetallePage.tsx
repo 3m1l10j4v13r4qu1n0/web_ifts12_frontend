@@ -4,6 +4,7 @@ import { buscarCarreraPorSlug } from '../api/mappers/carrera.mapper';
 import { DocumentosDiseno } from '../components/diseno/Documentos';
 import Icono from '../components/diseno/Icono';
 import {
+  antetituloUtil,
   Cargando,
   Chip,
   EncabezadoDiseno,
@@ -120,9 +121,11 @@ function CarreraDetallePage() {
             >
               <Icono nombre={identidad.icono} tamano={28} grosor={1.8} />
             </span>
-            <span className="eyebrow" style={{ '--c': identidad.color } as Estilo}>
-              Tecnicatura superior
-            </span>
+            {antetituloUtil('Tecnicatura superior', carrera.nombre) && (
+              <span className="eyebrow" style={{ '--c': identidad.color } as Estilo}>
+                Tecnicatura superior
+              </span>
+            )}
           </div>
           <h1 className="split">
             <Partido texto={carrera.nombre} base={0.1} paso={0.05} />

@@ -36,6 +36,8 @@ export const zCarreraApi = z.object({
   turno: z.string().nullable().optional(),
   horario: z.string().nullable().optional(),
   modalidad: z.string().nullable().optional(),
+  // Orden de publicación editable (migración 0004). Ausente en un backend anterior.
+  orden: z.number().int().nullable().optional(),
   activa: z.boolean(),
   created_at: z.string(),
   updated_at: z.string(),

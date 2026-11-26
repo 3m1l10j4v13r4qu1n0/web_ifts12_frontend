@@ -14,7 +14,9 @@ describe('IngresantesPage', () => {
 
   it('muestra requisitos y el enlace oficial de preinscripción confirmado', () => {
     renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
-    expect(screen.getByRole('heading', { level: 1, name: 'Cómo Ingresar' })).toBeInTheDocument();
+    expect(
+      screen.getByRole('heading', { level: 1, name: 'Inscripción a las carreras' }),
+    ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Título secundario' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Documento de identidad' })).toBeInTheDocument();
     const enlace = screen.getByRole('link', { name: /Link de preinscripción/ });

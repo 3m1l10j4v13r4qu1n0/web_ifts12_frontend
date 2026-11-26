@@ -96,6 +96,7 @@ export function mapCarreraApiACarrera(carrera: CarreraApi): Carrera {
     horario: carrera.horario ?? undefined,
     modalidad: carrera.modalidad ?? undefined,
     apiId: carrera.id,
+    orden: carrera.orden ?? undefined,
   };
 }
 

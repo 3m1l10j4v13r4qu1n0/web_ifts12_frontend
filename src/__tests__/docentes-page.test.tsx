@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { listarDocumentos } from '../api/services/contenido.service';
+import { listarDocumentos, listarFaqs } from '../api/services/contenido.service';
 import DocentesPage from '../pages/DocentesPage';
 import { renderConRouter } from '../test-utils';
 
@@ -9,21 +9,37 @@ vi.mock('../api/services/contenido.service');
 describe('DocentesPage', () => {
   beforeEach(() => {
     vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
+    vi.mocked(listarFaqs).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra los cuatro trámites con estado honesto y los accesos externos', () => {
+  it('muestra los trámites docentes de la API (Apto Médico primero) y los accesos externos', async () => {
+    vi.mocked(listarFaqs).mockResolvedValue([
+      {
+        id: 201,
+        pregunta: 'Solicitud de Apto Médico',
+        respuesta: '1. Pedí el turno por MiBA con tu cuenta @bue.',
+        orden: 1,
+        categoria: 'tramites_docentes',
+      },
+      {
+        id: 202,
+        pregunta: 'Licencias médicas',
+        respuesta: 'Información a confirmar por el instituto.',
+        orden: 2,
+        categoria: 'tramites_docentes',
+      },
+    ]);
     renderConRouter(<DocentesPage />, { ruta: '/docentes' });
-    for (const t of [
-      'Cronograma presencialidad / virtualidad',
-      'Declaración jurada (DDJJ)',
-      'Licencias médicas',
-      'Oferta de cargos de IFTS',
-    ]) {
-      expect(screen.getByRole('heading', { name: t })).toBeInTheDocument();
-    }
-    expect(screen.getAllByText('A confirmar')).toHaveLength(4);
+    const tramites = document.getElementById('b-tramites') as HTMLElement;
+    const botones = await within(tramites).findAllByRole('button');
+    expect(botones.map((b) => b.textContent)).toEqual(
+      expect.arrayContaining([
+        expect.stringContaining('Solicitud de Apto Médico'),
+        expect.stringContaining('Licencias médicas'),
+      ]),
+    );
     const accesos = screen.getByRole('region', { name: 'Accesos para docentes' });
-    expect(within(accesos).getByRole('link', { name: /Campus virtual/ })).toHaveAttribute(
+    expect(within(accesos).getByRole('link', { name: /Campus Virtual/ })).toHaveAttribute(
       'target',
       '_blank',
     );

@@ -5,6 +5,8 @@ import { endpoints } from '../endpoints';
 export interface Consulta {
   nombre: string;
   email: string;
+  /** Campo propio desde la migración 0004 del backend (se ve en Panel › Consultas). */
+  asunto?: string;
   mensaje: string;
 }
 

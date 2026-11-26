@@ -1,36 +1,35 @@
 import { Link } from 'react-router-dom';
-import Icono from '../components/diseno/Icono';
 import {
   EncabezadoDiseno,
   type Estilo,
   Flecha,
-  Pendiente,
+  irA,
   TituloSeccion,
 } from '../components/diseno/Kit';
-import { MapaOnce } from '../components/diseno/MapaOnce';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
 import FormularioConsulta from '../components/ui/FormularioConsulta';
-import { DATOS_CONTACTO } from '../constants/enlaces';
+import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useFaqs } from '../hooks/useContenidoPublico';
 
-/** Contacto: formulario general (se registra en la base), datos y derivación a Tutorías. */
+/**
+ * Contacto: formulario general (se registra en la base y se gestiona desde el panel) y
+ * derivación a Alumnos. Dirección, horario, correo y mapa no se repiten acá: están en el pie
+ * de todas las páginas (observación del 25/11/2026 sobre información duplicada).
+ */
 function ContactoPage() {
   const faqs = useFaqs('contacto');
+  const { dato } = useConfiguracion();
   return (
     <main>
       <EncabezadoDiseno
         migas={[{ etiqueta: 'Contacto' }]}
-        eyebrow="Contacto"
         titulo="Contacto"
         color="#0b2c5e"
-        bajada="Consultas generales y de ingreso."
+        bajada={dato('contacto_bajada')}
       />
       <section className="bloque" style={{ border: 0 }} aria-labelledby="t-escribinos">
         <div className="wrap cd-layout">
           <div>
-            <span className="eyebrow" data-r="">
-              Escribinos
-            </span>
             <h2
               className="h2"
               id="t-escribinos"
@@ -52,21 +51,13 @@ function ContactoPage() {
           </div>
           <aside className="cd-aside" aria-label="Datos de contacto">
             <div className="abox" data-r="r">
-              <h3 className="h4">Datos institucionales</h3>
-              <p style={{ marginBottom: 8 }}>
-                <b>{DATOS_CONTACTO.direccionPostal}</b>
-                <br />
-                Zona Once · Plaza Miserere
+              <h3 className="h4">Atención presencial</h3>
+              <p style={{ marginBottom: 10 }}>
+                Dirección, horario, correo y cómo llegar están al pie de esta página.
               </p>
-              <p style={{ marginBottom: 8 }}>Atención presencial: {DATOS_CONTACTO.horario}</p>
-              <p>
-                Correo institucional:{' '}
-                {DATOS_CONTACTO.correo ? (
-                  <a href={`mailto:${DATOS_CONTACTO.correo}`}>{DATOS_CONTACTO.correo}</a>
-                ) : (
-                  <Pendiente>A confirmar</Pendiente>
-                )}
-              </p>
+              <button type="button" className="lnk" onClick={() => irA('pie')}>
+                Ver datos de atención <Flecha />
+              </button>
             </div>
             <div
               className="abox dark"
@@ -81,32 +72,13 @@ function ContactoPage() {
                 Ir a Alumnos <Flecha />
               </Link>
             </div>
-            <div className="abox" data-r="r" style={{ '--d': '.12s' } as Estilo}>
-              <h3 className="h4">Ubicación</h3>
-              <div className="map" style={{ marginBottom: 12 }}>
-                <MapaOnce />
-              </div>
-              <a
-                className="lnk"
-                href="https://www.google.com/maps/search/?api=1&query=Misiones+26,+Ciudad+de+Buenos+Aires"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Cómo llegar <Icono nombre="ext" tamano={16} grosor={2.2} />
-              </a>
-            </div>
           </aside>
         </div>
       </section>
       {faqs.faqs.length > 0 && (
         <section className="bloque" aria-labelledby="t-faq-contacto">
           <div className="wrap" style={{ maxWidth: 900 }}>
-            <TituloSeccion
-              id="t-faq-contacto"
-              eyebrow="Preguntas frecuentes"
-              texto="Preguntas de"
-              enfasis="contacto"
-            />
+            <TituloSeccion id="t-faq-contacto" texto="Preguntas" enfasis="frecuentes" />
             <FaqAcordeon items={faqs.faqs} mostrarCategoria={false} />
           </div>
         </section>

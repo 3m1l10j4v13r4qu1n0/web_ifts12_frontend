@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { DATOS_CONTACTO } from '../../constants/enlaces';
 import { identidadCarrera, nombreSinPrefijo } from '../../constants/identidadCarreras';
 import { MENU_PRINCIPAL, MENU_SECUNDARIO } from '../../constants/navegacion';
 import { useCarreras } from '../../hooks/useCarreras';
+import { useConfiguracion } from '../../hooks/useConfiguracion';
 import { conTurno } from '../../utils/textos';
 import Icono from '../diseno/Icono';
 import BuscadorGlobal from './BuscadorGlobal';
@@ -26,12 +26,13 @@ const OCULTAR_AL_BAJAR = import.meta.env.VITE_ANIMACION_EXTENDIDA === 'true';
 
 /**
  * Encabezado: barra superior con dirección, horario de atención y el menú secundario
- * (Alumnos, Docentes, Cómo Ingresar); marca; menú principal de seis entradas (25/11/2026)
+ * (Alumnos y Docentes); marca; menú principal de seis entradas (25/11/2026)
  * con submenús de Carreras e Institucional; buscador y menú móvil.
  * Por defecto el encabezado queda siempre visible (revisión 13/11).
  */
 function Header() {
   const { carreras } = useCarreras();
+  const { dato } = useConfiguracion();
   const { pathname } = useLocation();
   const [solido, setSolido] = useState(false);
   const [oculto, setOculto] = useState(false);
@@ -85,13 +86,16 @@ function Header() {
         <div className="wrap">
           <div className="info">
             <span>
-              <Icono nombre="pin" tamano={14} grosor={2} /> {DATOS_CONTACTO.direccionPostal}
+              <Icono nombre="pin" tamano={14} grosor={2} /> {dato('direccion_postal')}
             </span>
-            <span>
-              <Icono nombre="clock" tamano={14} grosor={2} /> {DATOS_CONTACTO.horarioCorto}
-            </span>
+            {dato('horario_atencion_corto') && (
+              <span>
+                <Icono nombre="clock" tamano={14} grosor={2} /> Atención presencial:{' '}
+                {dato('horario_atencion_corto')}
+              </span>
+            )}
           </div>
-          {/* Menú secundario acordado el 25/11: Alumnos, Docentes y Cómo Ingresar. */}
+          {/* Barra azul: solo Alumnos y Docentes (decisión final del profesor, 25/11). */}
           <nav aria-label="Comunidad del instituto">
             {MENU_SECUNDARIO.map((item) => (
               <NavLink

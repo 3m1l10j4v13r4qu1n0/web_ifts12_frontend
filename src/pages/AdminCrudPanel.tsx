@@ -178,6 +178,7 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
     event.preventDefault();
     const payload: ValoresAdmin = {};
     for (const campo of campos) {
+      if (campo.soloLectura) continue;
       const valor = valores[campo.clave];
       payload[campo.clave] =
         campo.tipo === 'boolean'
@@ -210,7 +211,19 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
       const opcion = campo.opciones.find((item) => item.valor === registro[campo.clave]);
       if (opcion) return opcion.etiqueta;
     }
-    return String(registro[campo.clave] ?? '');
+    const valor = String(registro[campo.clave] ?? '');
+    // Fechas con hora (p. ej. cuándo llegó una consulta) en formato local legible.
+    if (/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/.test(valor)) {
+      const fecha = new Date(`${valor.slice(0, 19)}Z`);
+      if (!Number.isNaN(fecha.getTime())) {
+        return fecha.toLocaleString('es-AR', {
+          dateStyle: 'short',
+          timeStyle: 'short',
+          timeZone: 'America/Argentina/Buenos_Aires',
+        });
+      }
+    }
+    return valor;
   }
 
   const columnas = (
@@ -224,13 +237,17 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
     id: claveRegistro(seccion.id, registro),
     celdas: {
       ...Object.fromEntries(columnas.map((campo) => [campo.clave, etiquetaCampo(campo, registro)])),
-      estado: seccion.estado
-        ? registro[seccion.estado] === false
-          ? 'Inactivo'
-          : registro.publicada === false
-            ? 'Borrador'
-            : 'Activo'
-        : 'Vinculado',
+      ...(seccion.sinBaja
+        ? {}
+        : {
+            estado: seccion.estado
+              ? registro[seccion.estado] === false
+                ? 'Inactivo'
+                : registro.publicada === false
+                  ? 'Borrador'
+                  : 'Activo'
+              : 'Vinculado',
+          }),
     },
   }));
 
@@ -243,9 +260,11 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
             <p className="mt-1 max-w-2xl text-sm text-texto-suave">{seccion.descripcion}</p>
           )}
         </div>
-        <Button disabled={ocupado} onClick={() => abrir(null)}>
-          Crear registro
-        </Button>
+        {!seccion.sinAlta && (
+          <Button disabled={ocupado} onClick={() => abrir(null)}>
+            Crear registro
+          </Button>
+        )}
       </div>
       {error && (
         <p role="alert" className="rounded border border-red-200 bg-red-50 p-3">
@@ -275,7 +294,18 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
                   requerido={campo.requerido}
                   ayuda={campo.ayuda}
                 >
-                  {campo.tipo === 'archivo' || campo.tipo === 'imagen' ? (
+                  {campo.soloLectura ? (
+                    campo.tipo === 'textarea' ? (
+                      <Textarea
+                        id={id}
+                        value={String(valores[campo.clave] ?? '')}
+                        readOnly
+                        rows={5}
+                      />
+                    ) : (
+                      <Input id={id} value={String(valores[campo.clave] ?? '')} readOnly />
+                    )
+                  ) : campo.tipo === 'archivo' || campo.tipo === 'imagen' ? (
                     <CampoArchivo
                       id={id}
                       campo={campo}
@@ -365,7 +395,7 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
         <TablaAdmin
           columnas={[
             ...columnas.map((campo) => ({ clave: campo.clave, etiqueta: campo.etiqueta })),
-            { clave: 'estado', etiqueta: 'Estado' },
+            ...(seccion.sinBaja ? [] : [{ clave: 'estado', etiqueta: 'Estado' }]),
           ]}
           filas={filas}
           acciones={(fila) => {
@@ -376,20 +406,23 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
             return (
               <div className="flex justify-end gap-2">
                 <Button variante="secundario" disabled={ocupado} onClick={() => abrir(registro)}>
-                  Editar
+                  {seccion.sinAlta ? 'Ver y gestionar' : 'Editar'}
                 </Button>
-                <Button
-                  variante="secundario"
-                  disabled={
-                    ocupado || (seccion.estado !== undefined && registro[seccion.estado] === false)
-                  }
-                  onClick={() => {
-                    eliminar.reset();
-                    setBaja(registro);
-                  }}
-                >
-                  {seccion.estado ? 'Dar de baja' : 'Quitar vínculo'}
-                </Button>
+                {!seccion.sinBaja && (
+                  <Button
+                    variante="secundario"
+                    disabled={
+                      ocupado ||
+                      (seccion.estado !== undefined && registro[seccion.estado] === false)
+                    }
+                    onClick={() => {
+                      eliminar.reset();
+                      setBaja(registro);
+                    }}
+                  >
+                    {seccion.estado ? 'Dar de baja' : 'Quitar vínculo'}
+                  </Button>
+                )}
               </div>
             );
           }}
@@ -399,7 +432,11 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
           <Estado
             tipo="empty"
             titulo="Sin registros"
-            mensaje="Todavía no hay registros en esta sección."
+            mensaje={
+              seccion.sinAlta
+                ? 'Todavía no llegaron consultas desde el formulario.'
+                : 'Todavía no hay registros en esta sección.'
+            }
           />
         )
       )}
@@ -427,6 +464,8 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
 const GRUPOS_ADMIN = [
   { id: 'academico', etiqueta: 'Información académica' },
   { id: 'contenidos', etiqueta: 'Contenidos del sitio' },
+  { id: 'sitio', etiqueta: 'Datos del sitio' },
+  { id: 'consultas', etiqueta: 'Consultas recibidas' },
 ];
 
 function AdminCrudPanel() {

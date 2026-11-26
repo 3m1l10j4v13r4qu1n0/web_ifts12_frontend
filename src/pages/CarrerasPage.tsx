@@ -12,11 +12,13 @@ import {
 import { TarjetaCarrera } from '../components/diseno/Tarjetas';
 import { identidadCarrera } from '../constants/identidadCarreras';
 import { useCarreras } from '../hooks/useCarreras';
+import { useConfiguracion } from '../hooks/useConfiguracion';
 import { cantidadEnLetras, conModalidad, conTurno } from '../utils/textos';
 
 /** Listado de carreras: tarjetas (Gestión Parlamentaria primero) y resumen de turno, modalidad y horario. */
 function CarrerasPage() {
   const { carreras, total, cargando, error, recargar } = useCarreras();
+  const { dato } = useConfiguracion();
   return (
     <main>
       <EncabezadoDiseno
@@ -24,7 +26,7 @@ function CarrerasPage() {
         eyebrow="Oferta académica"
         titulo="Carreras"
         color="#1d7aa3"
-        bajada={`Contamos con ${total ? cantidadEnLetras(total) : 'cinco'} tecnicaturas superiores. Ingresá a cada carrera para conocerlas y contar con toda la información que necesitás saber.`}
+        bajada={`Contamos con ${total ? cantidadEnLetras(total) : 'cinco'} tecnicaturas superiores. ${dato('carreras_bajada')}`}
       />
       <section className="sec" style={{ paddingTop: 30 }}>
         <div className="wrap">
@@ -42,7 +44,7 @@ function CarrerasPage() {
                 ))}
               </div>
               <div style={{ margin: '70px 0 24px' }}>
-                <TituloSeccion eyebrow="Resumen" texto="Turno, modalidad" enfasis="y horarios" />
+                <TituloSeccion texto="Turno, modalidad" enfasis="y horarios" />
               </div>
               <div className="rtable" data-r="">
                 <table>

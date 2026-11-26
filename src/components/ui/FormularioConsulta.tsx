@@ -100,7 +100,8 @@ function FormularioConsulta({
     enviarConsulta({
       nombre: nombre.trim(),
       email: correo.trim(),
-      mensaje: asunto ? `${asunto}\n\n${consulta.trim()}` : consulta.trim(),
+      ...(asunto ? { asunto } : {}),
+      mensaje: consulta.trim(),
     });
   }
 

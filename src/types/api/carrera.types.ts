@@ -49,6 +49,8 @@ export interface CarreraApi {
   turno?: string | null;
   horario?: string | null;
   modalidad?: string | null;
+  /** Orden de publicación (migración 0004); ausente en backends anteriores. */
+  orden?: number | null;
   activa: boolean;
   created_at: string;
   updated_at: string;

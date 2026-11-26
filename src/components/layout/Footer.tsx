@@ -1,10 +1,6 @@
 import { Link } from 'react-router-dom';
-import { DATOS_CONTACTO } from '../../constants/enlaces';
-import {
-  NAV_FOOTER_MAPA,
-  NAV_FOOTER_PLATAFORMAS,
-  NAV_FOOTER_SERVICIOS,
-} from '../../constants/navegacion';
+import { NAV_FOOTER_MAPA, NAV_FOOTER_SERVICIOS } from '../../constants/navegacion';
+import { useConfiguracion } from '../../hooks/useConfiguracion';
 import Icono from '../diseno/Icono';
 import { Pendiente } from '../diseno/Kit';
 import { LineasFlujo } from '../diseno/LineasFlujo';
@@ -19,6 +15,13 @@ const mostrarAdmin = import.meta.env.VITE_MOSTRAR_ACCESO_ADMIN === 'true';
 
 /** Pie oscuro: atención presencial, cómo llegar, mapa, columnas y logos (sin formulario). */
 function Footer() {
+  const { dato } = useConfiguracion();
+  const correo = dato('correo_institucional');
+  const plataformas = [
+    { id: 'campus', etiqueta: 'Campus Virtual Moodle', href: dato('url_campus') },
+    { id: 'siu', etiqueta: 'SIU Guaraní · Autogestión', href: dato('url_siu') },
+    { id: 'inscripcion', etiqueta: 'Preinscripción GCBA', href: dato('url_preinscripcion') },
+  ];
   return (
     <footer id="pie">
       <LineasFlujo tono="oscuro" />
@@ -33,7 +36,8 @@ function Footer() {
                   <Icono nombre="pin" />
                 </span>
                 <span>
-                  <b>{DATOS_CONTACTO.direccionPostal}</b>Zona Once · Plaza Miserere
+                  <b>{dato('direccion_postal')}</b>
+                  {dato('direccion_referencia')}
                 </span>
               </div>
               <div>
@@ -42,7 +46,7 @@ function Footer() {
                 </span>
                 <span>
                   <b>Horario</b>
-                  {DATOS_CONTACTO.horario}
+                  {dato('horario_atencion') || <Pendiente>A confirmar</Pendiente>}
                 </span>
               </div>
               <div>
@@ -51,8 +55,8 @@ function Footer() {
                 </span>
                 <span>
                   <b>Correo institucional</b>
-                  {DATOS_CONTACTO.correo ? (
-                    <a href={`mailto:${DATOS_CONTACTO.correo}`}>{DATOS_CONTACTO.correo}</a>
+                  {correo ? (
+                    <a href={`mailto:${correo}`}>{correo}</a>
                   ) : (
                     <Pendiente>A confirmar</Pendiente>
                   )}
@@ -98,7 +102,7 @@ function Footer() {
             <a
               className="lnk"
               style={{ '--c': '#8fd0f0', marginTop: 14 } as React.CSSProperties}
-              href="https://www.google.com/maps/search/?api=1&query=Misiones+26,+Ciudad+de+Buenos+Aires"
+              href={dato('mapa_url')}
               target="_blank"
               rel="noopener noreferrer"
             >
@@ -125,7 +129,7 @@ function Footer() {
           </nav>
           <nav aria-label="Plataformas externas en el pie">
             <h5>Plataformas externas</h5>
-            {NAV_FOOTER_PLATAFORMAS.map((item) =>
+            {plataformas.map((item) =>
               item.href ? (
                 <a key={item.id} href={item.href} target="_blank" rel="noopener noreferrer">
                   {item.etiqueta}

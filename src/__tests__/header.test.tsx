@@ -62,7 +62,9 @@ describe('Header (diseño aprobado)', () => {
       within(secundario)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['Alumnos', 'Docentes', 'Cómo Ingresar']);
+    ).toEqual(['Alumnos', 'Docentes']);
+    // Decisión final del profesor (25/11): ni «Cómo Ingresar» ni SIU/Campus en la barra azul.
+    expect(within(secundario).queryByRole('link', { name: /Ingresar|SIU|Campus/ })).toBeNull();
   });
 
   it('arma el menú de Carreras con las carreras de la API', async () => {
