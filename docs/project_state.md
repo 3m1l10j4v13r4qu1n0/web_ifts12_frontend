@@ -30,11 +30,14 @@ fase: fase-10
   referencia, superadas por el paquete del 25/11. No se trajeron
   `.opencode/rules/capa-decorativa.md`, `scripts/paridad/` ni
   `documentacion/referencia_visual_v2/`.
-- **I3 cerrada (26/11/2026):** lista de control §3 pasada en local con el Backend `ed66d37`
-  (base con migraciones 0001–0004 y `cargar_contenido_edith`), 18 resultados en
-  `/tmp/opencode/i3_resultados.json` y capturas en `/tmp/opencode/i3_capturas.tar.gz`. Informe
-  punto por punto (18/18 verdes) en `docs/04_user_stories/HU-09/hu_09_pruebas.md` §3. Sin cambios
-  en código; los tres rojos iniciales eran del arnés de prueba y se re-verificaron en verde.
+- **I3 cerrada (26/11/2026):** lista de control §3 rehecha sobre la punta actual `1d23524` con el
+  Backend `ed66d37` (base `backend-i3-work/ifts12.sqlite`, migraciones 0001–0004 y
+  `cargar_contenido_edith`). 16/16 resultados OK, sin fallas, en
+  `/tmp/opencode/i3_punta/resultados.json`; informe punto por punto en
+  `docs/04_user_stories/HU-09/hu_09_pruebas.md` §3, que reemplaza la pasada anterior sobre
+  `854077e` (18 resultados, capturas en `/tmp/opencode/i3_capturas.tar.gz`). Credenciales en
+  memoria, sin claves en la evidencia y dato horario restaurado. Sin cambios en código: los rojos
+  intermedios fueron del arnés y se re-verificaron.
 - **I6-1 e I6-1b cerradas (26/11/2026):** con Plus Jakarta Sans real, `letter-spacing: normal` en
   seis reglas de títulos chicos (`.fq`, `.h4`, `.q b`, `.cal .row b`, `.facts b`, `.dl b`) y,
   después de revisar que 3,0 px seguía chico, `word-spacing: 0.1em` en las mismas reglas. H1/H2 y

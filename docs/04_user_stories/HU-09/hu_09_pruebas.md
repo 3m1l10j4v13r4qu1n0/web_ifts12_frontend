@@ -36,42 +36,45 @@ levantar, pruebas hechas y pendientes.
   están en la entrega: quedaron en commits locales que no se usan.
 - Rutas heredadas: `/estudiantes` redirige a `/alumnos` conservando el ancla.
 
-## 3. Informe de la lista de control (I3)
+## 3. Informe de la lista de control (I3) — punta actual
 
-**Resultado: 18/18 verdes, sin rojos.** Ejecutado el 26/11/2026 sobre `854077e` (código de I1,
-antes de I6-1 e I6-1b, que solo cambiaron espaciado CSS).
+**Resultado: 16/16 OK, sin fallas.** Ejecutado el 26/11/2026 sobre la punta de
+`feature/administrable-20261125` (`1d23524`, con I6-1 e I6-1b ya mergeadas). Esta pasada deja sin
+efecto el informe anterior de esta sección, corrido sobre `854077e` (código de I1).
 
-**Armado:** Backend `ed66d37614d841660a6b407d3509d2227a95e7ad` clonado desde `backend.bundle` en
+**Armado:** copia del Backend `ed66d37614d841660a6b407d3509d2227a95e7ad` en
 `/tmp/opencode/backend-i3`, con migraciones 0001–0004 y `cargar_contenido_edith` (0 altas). El
-Backend se levantó en el puerto 5051 (el 5000 estaba ocupado) con CORS
-`http://127.0.0.1:4173,http://localhost:4173`; el preview del Front en 4173 con las cinco variables
-`VITE_*` en `true` (`API_BASE_URL`, `ADMIN_HABILITADO`, `NOVEDADES_HABILITADAS`,
-`CONTACTO_HABILITADO`, `MOSTRAR_ACCESO_ADMIN`). Los usuarios Admin y Editor se crearon con
-`python -m scripts.create_user`; las credenciales se generaron en memoria, sin imprimirlas ni
-guardarlas. El dato editado se restauró a `L a V · 18:30 a 22:30 h`.
+servidor atiende en `127.0.0.1:5051` y usa `sqlite:////tmp/opencode/backend-i3-work/ifts12.sqlite`
+(base leída del entorno del proceso que escucha ese puerto). El preview del Front está en
+`127.0.0.1:4173`, reconstruido desde `1d23524` con las cinco variables `VITE_*` en `true`
+(`API_BASE_URL`, `ADMIN_HABILITADO`, `NOVEDADES_HABILITADAS`, `CONTACTO_HABILITADO`,
+`MOSTRAR_ACCESO_ADMIN`); sirve el CSS `index-CpKtvP4p.css`. Los usuarios Admin y Editor se crearon
+con `scripts.create_user`, con credenciales generadas en memoria: no se imprimieron ni guardaron, y
+la evidencia no contiene claves ni tokens. Al final se consultó `configuracion` otra vez y el dato
+editado estaba restaurado en `L a V · 18:30 a 22:30 h`.
 
 | # | Punto de la lista de control | Resultado | Evidencia |
 |---|---|---|---|
-| 1 | Salud del Backend | 🟢 | `health`: `status: ok`, «Servidor Backend IFTS N°12 operativo». |
-| 2 | Especificación de la API | 🟢 | `apispec`: 39 rutas / 101 operaciones. |
-| 3 | Swagger UI | 🟢 | `/apidocs`: HTTP 200. |
-| 4 | Datos del sitio | 🟢 | `configuracion`: 25 datos, `total=25`. |
-| 5 | Barra azul | 🟢 | Solo `["Alumnos","Docentes"]`. |
-| 6 | Orden de la Home | 🟢 | Campus (índice 279) antes que Novedades (índice 290). |
-| 7 | Líneas quietas | 🟢 | 2 elementos `.lineas` con `animation: none` y duración `1e-06s` bajo `reducedMotion: 'reduce'`. |
-| 8 | Trámites de Alumnos | 🟢 | 7: Constancia de examen, Constancia de alumno regular, Pases, Equivalencias, Becas, Boleto estudiantil, Trámite de título. |
-| 9 | Trámites de Docentes | 🟢 | 5: Apto Médico, Cronograma presencialidad/virtualidad, DDJJ, Licencias médicas, Oferta de cargos de IFTS. |
-| 10 | `/faq` sin trámites | 🟢 | Pestañas `Todas / Alumnos / Ingresantes`; 0 de 12 preguntas de trámites visibles; 16 preguntas en pantalla. |
-| 11 | Descarga del plan en la ficha | 🟢 | 2 enlaces a `plan-gp.pdf`; HTTP 200, 211490 bytes, firma `%PDF`; el click descarga el archivo. |
-| 12 | Convivencia y Res. 3/2025 | 🟢 | Ambos textos presentes; PDFs con HTTP 200, 134047 y 1083206 bytes, firma `%PDF`. |
-| 13 | Formulario de contacto | 🟢 | «Consulta registrada. El instituto la verá en su sistema; esta confirmación no implica el envío de un correo». |
-| 14 | Panel: ingreso Administrador | 🟢 | Panel de administración abierto. |
-| 15 | Panel Admin: editar/ver/restaurar | 🟢 | Valor original `L a V · 18:30 a 22:30 h`; cambio visible en el sitio y valor restaurado. |
-| 16 | Panel: ingreso Editor | 🟢 | Panel de administración abierto. |
-| 17 | Panel Editor: editar/ver/restaurar | 🟢 | Valor original `L a V · 18:30 a 22:30 h`; cambio visible en el sitio y valor restaurado. |
-| 18 | «Consultas recibidas» | 🟢 | Grupo activo, fila con nombre y mensaje «Consulta de verificacion I3 - 26/11/2026» en el detalle. |
+| 1 | `GET /api/v1/health` | OK | HTTP 200 · `status=ok` · «Servidor Backend IFTS N°12 operativo». |
+| 2 | `GET /apispec_1.json` | OK | HTTP 200 · 39 rutas / 101 operaciones (esperado 39/101). |
+| 3 | `GET /api/v1/configuracion?size=100` | OK | HTTP 200 · `total=25` (esperado 25) · 25 items en la página. |
+| 4 | Barra azul solo con Alumnos y Docentes | OK | Enlaces `["Alumnos","Docentes"]`, texto `rgb(255,255,255)` sobre fondo `rgb(11,44,94)`. |
+| 5 | En Inicio, Campus y después Novedades | OK | Índices en el texto: Campus 700 < Novedades 789. |
+| 6 | Líneas sin animación | OK | 2 elementos `.lineas` con `animation: none` y duración `1e-06s` (`reducedMotion: 'reduce'`). |
+| 7 | Alumnos › Trámites con 7 | OK | 7: Constancia de examen, Constancia de alumno regular, Pases, Equivalencias, Becas, Boleto estudiantil, Trámite de título. |
+| 8 | Docentes › Trámites con 5 | OK | 5: Apto Médico, Cronograma presencialidad/virtualidad, DDJJ, Licencias médicas, Oferta de cargos de IFTS. |
+| 9 | `/faq` sin trámites | OK | 12 preguntas de trámite en la API, 0 visibles en `/faq`; pestañas `["Todas","Alumnos","Ingresantes"]`. |
+| 10 | Plan en PDF de una ficha | OK | `plan-gp.pdf` en `/carreras/gestion-parlamentaria`: HTTP 200, `application/pdf`, 211490 bytes. |
+| 11 | Código de Convivencia en PDF | OK | `codigo-de-convivencia.pdf`: HTTP 200, `application/pdf`, 134047 bytes. |
+| 12 | Res. 3/2025 en PDF | OK | `resolucion-rectoria-3-2025.pdf`: HTTP 200, `application/pdf`, 1083206 bytes. |
+| 13 | Panel con Administrador | OK | `h1` «Panel de administración», rol «· Administrador»; horario editado visible en el sitio y restaurado a `L a V · 18:30 a 22:30 h`. |
+| 14 | Panel con Editor | OK | `h1` «Panel de administración», rol «· Editor»; horario editado visible en el sitio y restaurado al valor original. |
+| 15 | «Consultas recibidas» visible en el panel | OK | Sección visible, 7 filas; el detalle muestra el mensaje «Consulta de verificacion I3 punta actual 26/11/2026». |
+| 16 | Formulario de Contacto | OK | `POST /api/v1/contacto` → HTTP 201 · «Consulta registrada. El instituto la verá en su sistema; esta confirmación no implica el envío de un correo». |
 
-**Evidencia:** resultados crudos en `/tmp/opencode/i3_resultados.json`; 22 capturas JPG (calidad 70,
-1440 y 375 px, `reducedMotion: 'reduce'`, esperando a que no quede «Cargando») en
-`/tmp/opencode/i3_capturas.tar.gz`. Los tres rojos de la primera pasada eran del arnés de prueba,
-no del sitio: se re-verificaron los puntos y quedaron verdes. No se corrigió código durante I3.
+**Evidencia:** resultados crudos y sin credenciales en `/tmp/opencode/i3_punta/resultados.json`, con el
+arnés en `/tmp/opencode/i3_punta/verificar.cjs`. En el armado hubo fallas del arnés —checkbox de
+privacidad sin marcar, `DATABASE_URL` leído de otro proceso, tablas consultadas antes de cargar y el
+mensaje buscado en `innerText` en vez del `<textarea>`—; se corrigieron solo en `/tmp` y se volvió a
+correr hasta el resultado final. No se cambió código del proyecto ni se corrigió falla del sitio. Las
+capturas de la pasada anterior (sobre `854077e`) siguen en `/tmp/opencode/i3_capturas.tar.gz`.
