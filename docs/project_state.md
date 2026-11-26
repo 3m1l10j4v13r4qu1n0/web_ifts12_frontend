@@ -30,6 +30,17 @@ fase: fase-10
   referencia, superadas por el paquete del 25/11. No se trajeron
   `.opencode/rules/capa-decorativa.md`, `scripts/paridad/` ni
   `documentacion/referencia_visual_v2/`.
+- **I3 cerrada (26/11/2026):** lista de control §3 pasada en local con el Backend `ed66d37`
+  (base con migraciones 0001–0004 y `cargar_contenido_edith`), 18 resultados en
+  `/tmp/opencode/i3_resultados.json` y capturas en `/tmp/opencode/i3_capturas.tar.gz`. Sin cambios
+  en código; los tres rojos iniciales eran del arnés de prueba y se re-verificaron en verde.
+- **I6-1 cerrada (26/11/2026):** con Plus Jakarta Sans real, `letter-spacing: normal` en seis
+  reglas de títulos chicos (`.fq`, `.h4`, `.q b`, `.cal .row b`, `.facts b`, `.dl b`); H1/H2 y
+  `.yr h4` quedan igual. Commits `7ee6d9f` (CSS) y `774ab68` (guard de regresión), mergeados con
+  `--no-ff` desde `fix/hu09-i6-1-espaciado-desplegables`, sin push. El espacio en «Boleto
+  estudiantil» pasó de 2,7–2,75 px a 3,0 px (ancho nativo del glifo); antes/después a 1440 y 375
+  en `/tmp/opencode/i6_1_antes_despues.tar.gz`. Verificación en verde: biome, tsc, 226 pruebas y
+  build.
 - **Fuentes vigentes:** `docs/01_global/acuerdo_reunion_2026_11_25.md` y
   `docs/01_global/consolidacion_feedback_2026_11_26.md`. Detalle y fichas pendientes en
   `docs/04_user_stories/HU-09/`.
@@ -923,6 +934,11 @@ Detalle con dueño y qué se necesita de vuelta en
   en ambos).
 
 ## HUs cerradas desde la última auditoría
+
+El derivado del disco marca HU-09 como «sin veredicto» porque se creó después de la auditoría del
+19/11, pero **no se cuenta como cerrada**: siguen pendientes las fichas I4–I8. El contador declarado
+se mantiene en 0 hasta que la HU se cierre de verdad (no alcanza el umbral de 3 para proponer
+auditoría).
 
 0 — auditoría semántica de HU-01…HU-06 cerrada el 19/11/2026 en
 `docs/06_audits/audit_2026-11-19.md` (3 `cumple`, 3 `parcial`, sin omisiones); contador reiniciado

@@ -45,9 +45,8 @@ pueda desplegar en TEST junto con el Backend `ed66d37`.
 
 ## Criterios de aceptación
 
-- **CA-09-01 · Mismo código.** Dada la rama de entrega, cuando la comparo con `246f761`, entonces
-  no hay diferencias fuera de la documentación y los archivos del proceso (`docs/`, `inbox/`,
-  `.opencode/`, `AGENTS.md`, `documentacion/`).
+- **CA-09-01 · Mismo código.** Al cerrar la I1, sin diferencias con `246f761`; los cambios propios
+  posteriores se registran en la tabla “Cambios sobre el paquete del profesor”.
 - **CA-09-02 · Historia conservada.** La rama de entrega desciende de
   `infra/fix/integracion-test-20261031` (`d1afcf8`) y conserva los 17 commits del profesor con su
   autoría (`-x`).
@@ -63,6 +62,17 @@ pueda desplegar en TEST junto con el Backend `ed66d37`.
   (con el expediente como procedencia) y el PDF del Apto Médico está publicado en Docentes.
 - **CA-09-08 · Entrega documentada.** La entrega incluye rama, SHA, cambios por archivo, cómo
   levantarla y pruebas hechas separadas de las pendientes.
+
+## Cambios sobre el paquete del profesor
+
+La rama de entrega arranca con el código idéntico a `246f761` (CA-09-01). Después de la I1 se
+hicieron estos cambios propios, todos con rama hija y merge sin push:
+
+| Commit | Archivo | Motivo |
+|---|---|---|
+| `854077e` | `docs/` (varios) | I2: se incorpora la documentación vigente del paquete del 25/11 en la rama de entrega. |
+| `7ee6d9f` | `src/styles/diseno.css` | I6-1: se reemplaza el `letter-spacing` negativo por `normal` en seis reglas de títulos chicos (desplegables de FAQ, tarjetas, calendario, ficha y enlaces) para que Plus Jakarta Sans no pegue las palabras. H1/H2, `.yr h4` y selectores sin render quedan igual. |
+| `774ab68` | `src/__tests__/espaciado-desplegables.test.ts` | I6-1: guard de regresión sin valores fijos; exige ausencia de espaciado negativo en esas reglas y conservación en los H1 grandes. |
 
 ## Pendiente (no bloquea la HU)
 
