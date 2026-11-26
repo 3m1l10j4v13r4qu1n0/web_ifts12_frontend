@@ -94,9 +94,7 @@ describe('InstitucionalPage', () => {
       'No pudimos cargar las autoridades',
     );
     expect(
-      await screen.findByText(
-        /Régimen de Estudios y Enseñanza se publica cuando el instituto lo envíe/,
-      ),
+      await screen.findByText(/Todavía no hay un documento publicado en este bloque/),
     ).toBeInTheDocument();
   });
 });

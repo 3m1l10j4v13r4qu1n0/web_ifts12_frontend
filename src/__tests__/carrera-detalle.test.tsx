@@ -98,10 +98,34 @@ describe('CarreraDetallePage', () => {
     expect(await screen.findByText(/nómina del cuerpo docente/)).toBeInTheDocument();
   });
 
-  it('lista plan y resoluciones desde los documentos administrados', async () => {
+  it('si plan y resolución son el mismo PDF muestra una sola tarjeta (26/11)', async () => {
     vi.mocked(listarDocumentos).mockResolvedValue([
       DOC_PLAN,
       { ...DOC_PLAN, id: 2, tipo: 'resolucion', titulo: 'Resolución de aprobación del plan' },
+    ]);
+    renderizar(`/carreras/${SLUG_AS}`);
+    const unico = await screen.findByRole('link', {
+      name: /Plan de estudios y resolución de aprobación/,
+    });
+    expect(unico.getAttribute('href')).toMatch(/\/api\/v1\/archivos\/1\/plan-as\.pdf$/);
+    expect(screen.getAllByText(/PDF · 200 KB/).length).toBe(1);
+  });
+
+  it('lista plan y resoluciones desde los documentos administrados', async () => {
+    vi.mocked(listarDocumentos).mockResolvedValue([
+      DOC_PLAN,
+      {
+        ...DOC_PLAN,
+        id: 2,
+        tipo: 'resolucion',
+        titulo: 'Resolución de aprobación del plan',
+        url: '/api/v1/archivos/2/resolucion-as.pdf',
+        archivo: {
+          ...(DOC_PLAN.archivo as NonNullable<typeof DOC_PLAN.archivo>),
+          id: 2,
+          url: '/api/v1/archivos/2/resolucion-as.pdf',
+        },
+      },
     ]);
     renderizar(`/carreras/${SLUG_AS}`);
     const plan = await screen.findByRole('link', {
@@ -194,9 +218,10 @@ describe('CarreraDetallePage', () => {
       'href',
       '/ingresantes',
     );
+    // La carrera viaja al formulario (26/11): /contacto?carrera=<slug>.
     expect(screen.getByRole('link', { name: /formulario de consulta/ })).toHaveAttribute(
       'href',
-      '/contacto',
+      `/contacto?carrera=${SLUG_AS}`,
     );
     expect(screen.getByRole('link', { name: 'Administración Pública' })).toHaveAttribute(
       'href',

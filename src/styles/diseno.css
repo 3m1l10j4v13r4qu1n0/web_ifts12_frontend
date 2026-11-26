@@ -4574,3 +4574,17 @@ button.lnk {
   cursor: pointer;
   min-height: 44px;
 }
+/* Contacto (26/11/2026): carrera de origen de la consulta y aviso informativo de datos. */
+.contexto-consulta {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #eaf4fb;
+  color: var(--navy);
+  font-size: 15px;
+}
+.aviso-datos {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}

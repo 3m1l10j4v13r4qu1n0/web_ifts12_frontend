@@ -13,7 +13,14 @@ interface FormularioConsultaProps {
   titulo?: string;
   ayuda?: string;
   conAsunto?: boolean;
-  conPrivacidad?: boolean;
+  /**
+   * Aviso sobre el uso de los datos, con enlace a la página de privacidad. Es informativo:
+   * mientras la política no esté aprobada por el instituto no se exige aceptarla
+   * (revisión del 26/11/2026). El texto sale de Panel › Datos del sitio.
+   */
+  avisoDatos?: string;
+  /** Contexto de la consulta (p. ej. la carrera desde «Consultar por esta carrera»). */
+  contexto?: string;
   etiquetaMensaje?: string;
   /** Variante del pie (fondo oscuro). */
   oscuro?: boolean;
@@ -26,7 +33,6 @@ interface ErroresCampos {
   correo?: string;
   asunto?: string;
   consulta?: string;
-  privacidad?: string;
 }
 
 /**
@@ -40,7 +46,8 @@ function FormularioConsulta({
   titulo = '¿Tenés dudas? Escribinos',
   ayuda,
   conAsunto = false,
-  conPrivacidad = false,
+  avisoDatos,
+  contexto,
   etiquetaMensaje = 'Consulta',
   oscuro = false,
   sinTitulo = false,
@@ -50,7 +57,6 @@ function FormularioConsulta({
   const [correo, setCorreo] = useState('');
   const [asunto, setAsunto] = useState('');
   const [consulta, setConsulta] = useState('');
-  const [privacidad, setPrivacidad] = useState(false);
   const [errores, setErrores] = useState<ErroresCampos>({});
   const aviso = useRef<HTMLParagraphElement>(null);
   const { enviada, enviando, error, enviarConsulta, limpiarEstado } = useConsulta();
@@ -66,7 +72,6 @@ function FormularioConsulta({
     setCorreo('');
     setAsunto('');
     setConsulta('');
-    setPrivacidad(false);
     setErrores({});
     aviso.current?.focus();
   }, [enviada]);
@@ -82,7 +87,6 @@ function FormularioConsulta({
     else if (!EMAIL_RE.test(correo.trim())) campos.correo = 'Ingresá un correo electrónico válido';
     if (conAsunto && asunto === '') campos.asunto = 'Seleccioná un asunto';
     if (consulta.trim() === '') campos.consulta = `Escribí tu ${etiquetaMensaje.toLowerCase()}`;
-    if (conPrivacidad && !privacidad) campos.privacidad = 'Aceptá la política de privacidad';
     return campos;
   }
 
@@ -100,7 +104,9 @@ function FormularioConsulta({
     enviarConsulta({
       nombre: nombre.trim(),
       email: correo.trim(),
-      ...(asunto ? { asunto } : {}),
+      ...(asunto || contexto
+        ? { asunto: [asunto, contexto].filter(Boolean).join(' · ').slice(0, 120) }
+        : {}),
       mensaje: consulta.trim(),
     });
   }
@@ -110,7 +116,6 @@ function FormularioConsulta({
     setCorreo('');
     setAsunto('');
     setConsulta('');
-    setPrivacidad(false);
     setErrores({}); // también retira aria-invalid
     limpiarEstado();
   }
@@ -135,6 +140,11 @@ function FormularioConsulta({
       )}
       <fieldset disabled={!habilitado || enviando} style={{ border: 0, display: 'grid', gap: 14 }}>
         <legend className="sr">{titulo}</legend>
+        {contexto && (
+          <p className="contexto-consulta" data-r="">
+            Consulta sobre: <b>{contexto.replace(/^Carrera:\s*/, '')}</b>
+          </p>
+        )}
         <div className="two">
           <label htmlFor={`${id}-nombre`}>
             Nombre y apellido *
@@ -193,27 +203,13 @@ function FormularioConsulta({
           />
           <ErrorCampo campo="consulta" />
         </label>
-        {conPrivacidad && (
-          <div>
-            <label className="chk" htmlFor={`${id}-privacidad`}>
-              <input
-                id={`${id}-privacidad`}
-                type="checkbox"
-                checked={privacidad}
-                onChange={(e) => setPrivacidad(e.target.checked)}
-                aria-invalid={errores.privacidad ? true : undefined}
-                aria-describedby={describir('privacidad')}
-              />
-              <span>
-                Acepto la{' '}
-                <Link to="/privacidad" className="lnk">
-                  política de privacidad
-                </Link>{' '}
-                *
-              </span>
-            </label>
-            <ErrorCampo campo="privacidad" />
-          </div>
+        {avisoDatos && (
+          <p className="muted aviso-datos" id={`${id}-aviso-datos`}>
+            {avisoDatos}{' '}
+            <Link to="/privacidad" className="lnk">
+              Ver aviso de privacidad
+            </Link>
+          </p>
         )}
         <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
           <button className="btn sm" type="submit" disabled={enviando}>

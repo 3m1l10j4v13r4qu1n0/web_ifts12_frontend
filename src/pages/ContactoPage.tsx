@@ -1,4 +1,4 @@
-import { Link } from 'react-router-dom';
+import { Link, useSearchParams } from 'react-router-dom';
 import {
   EncabezadoDiseno,
   type Estilo,
@@ -8,6 +8,7 @@ import {
 } from '../components/diseno/Kit';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
 import FormularioConsulta from '../components/ui/FormularioConsulta';
+import { useCarreras } from '../hooks/useCarreras';
 import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useFaqs } from '../hooks/useContenidoPublico';
 
@@ -19,6 +20,10 @@ import { useFaqs } from '../hooks/useContenidoPublico';
 function ContactoPage() {
   const faqs = useFaqs('contacto');
   const { dato } = useConfiguracion();
+  // «Consultar por esta carrera» llega con ?carrera=<slug>: la carrera viaja en el asunto.
+  const [parametros] = useSearchParams();
+  const { carreras } = useCarreras();
+  const carrera = carreras.find((c) => c.id === parametros.get('carrera'));
   return (
     <main>
       <EncabezadoDiseno
@@ -39,12 +44,14 @@ function ContactoPage() {
               Dejanos tu consulta
             </h2>
             <p className="muted" data-r="" style={{ marginBottom: 18 }}>
-              Campos obligatorios marcados con *. La consulta queda registrada para el instituto.
+              Campos obligatorios marcados con *. La consulta queda registrada para el instituto; el
+              sitio no envía correos automáticos.
             </p>
             <FormularioConsulta
               titulo="Formulario de contacto"
               conAsunto
-              conPrivacidad
+              avisoDatos={dato('contacto_aviso_datos')}
+              contexto={carrera ? `Carrera: ${carrera.nombre}` : undefined}
               etiquetaMensaje="Mensaje"
               sinTitulo
             />

@@ -12,14 +12,14 @@ describe('IngresantesPage', () => {
     vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('muestra requisitos y el enlace oficial de preinscripción confirmado', () => {
+  it('muestra requisitos y el enlace oficial de preinscripción confirmado', async () => {
     renderConRouter(<IngresantesPage />, { ruta: '/ingresantes' });
     expect(
       screen.getByRole('heading', { level: 1, name: 'Inscripción a las carreras' }),
     ).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Título secundario' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Documento de identidad' })).toBeInTheDocument();
-    const enlace = screen.getByRole('link', { name: /Link de preinscripción/ });
+    const enlace = await screen.findByRole('link', { name: /Link de preinscripción/ });
     expect(enlace).toHaveAttribute(
       'href',
       'https://guarani-autogestionagencia.bue.edu.ar/preinscripcion/',

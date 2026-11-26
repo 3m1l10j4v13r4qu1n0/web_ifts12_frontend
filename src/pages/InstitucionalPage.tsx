@@ -216,7 +216,7 @@ function InstitucionalPage() {
           <DocumentosDiseno
             consulta={normativa}
             documentos={docs.filter((d) => esEstudios(d.titulo))}
-            vacio="El documento del Régimen de Estudios y Enseñanza se publica cuando el instituto lo envíe."
+            vacio="Todavía no hay un documento publicado en este bloque."
           />
           <Nota>
             Las condiciones de regularidad (asistencia y aprobación) están explicadas en las{' '}

@@ -19,7 +19,7 @@ import { useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
  * de sesión (profesor, 25/11/2026); se llega con «Quiero inscribirme» de Inicio y desde el pie.
  */
 function IngresantesPage() {
-  const { dato } = useConfiguracion();
+  const { dato, aConfirmar } = useConfiguracion();
   const inscripcion = dato('url_preinscripcion');
   const instructivo = dato('url_instructivo_preinscripcion');
   const faqs = useFaqs('ingresantes');
@@ -121,9 +121,9 @@ function IngresantesPage() {
                     <Icono nombre="ext" tamano={14} grosor={2.5} />
                   </span>
                 </a>
-              ) : (
+              ) : aConfirmar('url_preinscripcion') ? (
                 <Pendiente>Enlace oficial a confirmar por el instituto</Pendiente>
-              )}
+              ) : null}
               {instructivo && (
                 <a
                   className="lnk"

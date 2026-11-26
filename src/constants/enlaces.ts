@@ -13,8 +13,8 @@ export const ENLACES = {
   /** Instructivo paso a paso de la preinscripción (pendiente). */
   instructivoInscripcion: import.meta.env.VITE_INSTRUCTIVO_INSCRIPCION_URL ?? '',
   constancias: '',
-  mesasExamen: '/alumnos#calendario-academico',
-  calendario: '/alumnos#calendario-academico',
+  mesasExamen: '/alumnos#b-cal',
+  calendario: '/alumnos#b-cal',
 } as const;
 
 /** Datos de contacto validados por el instituto (devolución de Edith). */

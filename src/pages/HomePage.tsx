@@ -42,23 +42,13 @@ function faqsDestacadas(faqs: FaqItem[]): FaqItem[] {
 }
 
 /**
- * Accesos rápidos de Inicio. Campus y SIU se conservan (decisión del profesor, 25/11/2026);
- * se quitaron los duplicados: «Mesas de examen» y «Calendario» llevaban al mismo lugar, y
- * Preinscripción ya está en el botón «Quiero inscribirme» de la portada.
+ * Accesos rápidos de Inicio. Campus tiene su propio bloque destacado justo arriba de
+ * Novedades, así que no se repite acá (revisión del 26/11/2026); SIU sí va acá. Tampoco se
+ * repiten «Mesas de examen» (mismo destino que Calendario) ni Preinscripción («Quiero
+ * inscribirme» de la portada).
  */
-function accesosRapidos(campus: string, siu: string): DatosAcceso[] {
+function accesosRapidos(siu: string): DatosAcceso[] {
   return [
-    ...(campus
-      ? [
-          {
-            titulo: 'Campus Virtual Moodle',
-            detalle: 'Aulas y materiales de cada materia',
-            href: campus,
-            icono: 'laptop',
-            color: '#2f61d6',
-          },
-        ]
-      : []),
     ...(siu
       ? [
           {
@@ -101,7 +91,7 @@ function HomePage() {
   const novedades = useNovedades();
   const { dato } = useConfiguracion();
   const campus = dato('url_campus');
-  const accesos = accesosRapidos(campus, dato('url_siu'));
+  const accesos = accesosRapidos(dato('url_siu'));
 
   const fotos: FotoCarrusel[] = (slider.data ?? [])
     .slice()
@@ -127,9 +117,11 @@ function HomePage() {
       <section className="hero">
         <div className="wrap">
           <div>
-            <span className="eyebrow" data-r="">
-              Ministerio de Educación · GCBA
-            </span>
+            {dato('inicio_antetitulo') && (
+              <span className="eyebrow" data-r="">
+                {dato('inicio_antetitulo')}
+              </span>
+            )}
             <h1 className="split">
               <span className="sr">Instituto de Formación Técnica Superior N°12</span>
               <Partido
@@ -144,9 +136,11 @@ function HomePage() {
                 </span>
               </span>
             </h1>
-            <p className="sub" data-r="" style={{ '--d': '.55s' } as Estilo}>
-              {dato('inicio_bajada')}
-            </p>
+            {dato('inicio_bajada') && (
+              <p className="sub" data-r="" style={{ '--d': '.55s' } as Estilo}>
+                {dato('inicio_bajada')}
+              </p>
+            )}
             <div className="cta" data-r="" style={{ '--d': '.85s' } as Estilo}>
               <Link to="/carreras" className="btn">
                 Ver carreras <Flecha />
@@ -235,9 +229,11 @@ function HomePage() {
               Ver todas las carreras <Flecha />
             </Link>
           </TituloSeccion>
-          <p className="lead sec-bajada" data-r="">
-            {dato('carreras_bajada')}
-          </p>
+          {dato('carreras_bajada') && (
+            <p className="lead sec-bajada" data-r="">
+              {dato('carreras_bajada')}
+            </p>
+          )}
           {carreras.cargando ? (
             <Cargando que="las carreras" />
           ) : carreras.error ? (

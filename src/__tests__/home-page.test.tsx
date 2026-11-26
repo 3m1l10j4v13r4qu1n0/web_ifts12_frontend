@@ -19,8 +19,9 @@ describe('HomePage (decisión del profesor, 25/11)', () => {
     vi.mocked(listarTodasLasCarreras).mockReset().mockResolvedValue(PAGINA_CARRERAS_API_FIJA);
   });
 
-  it('Novedades va inmediatamente después del bloque de Campus, sin «Lo que más se busca»', () => {
+  it('Novedades va inmediatamente después del bloque de Campus, sin «Lo que más se busca»', async () => {
     const { container } = renderConRouter(<HomePage />, { ruta: '/' });
+    await screen.findByRole('link', { name: /Ingresar al campus/ });
     const campus = container.querySelector('.campus');
     expect(campus).not.toBeNull();
     const siguiente = campus?.closest('.wrap')?.nextElementSibling;
@@ -28,8 +29,11 @@ describe('HomePage (decisión del profesor, 25/11)', () => {
     expect(screen.queryByText(/Lo que más/)).toBeNull();
   });
 
-  it('conserva «Quiero inscribirme» y los accesos a Campus y SIU', () => {
-    renderConRouter(<HomePage />, { ruta: '/' });
+  it('conserva «Quiero inscribirme», el bloque Campus y SIU, sin repetir Campus en los accesos', async () => {
+    const { container } = renderConRouter(<HomePage />, { ruta: '/' });
+    await screen.findByRole('link', { name: /Ingresar al campus/ });
+    const accesos = container.querySelector('.quick') as HTMLElement;
+    expect(accesos.textContent).not.toMatch(/Campus/);
     expect(screen.getByRole('link', { name: /Quiero inscribirme/ })).toHaveAttribute(
       'href',
       '/ingresantes',

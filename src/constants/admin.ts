@@ -20,6 +20,7 @@ const SECCIONES_DOCUMENTO = opciones([
   ['tutorias', 'Tutorías (material de apoyo)'],
   ['docentes', 'Docentes'],
   ['tramites', 'Trámites de Alumnos (formularios)'],
+  ['tramites_docentes', 'Trámites docentes (instructivos, p. ej. Apto Médico)'],
   ['institucional', 'Institucional (normativa y enlaces de interés)'],
 ]);
 const TIPOS_DOCUMENTO = opciones([

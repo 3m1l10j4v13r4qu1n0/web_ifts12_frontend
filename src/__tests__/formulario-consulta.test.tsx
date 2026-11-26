@@ -97,7 +97,7 @@ describe('FormularioConsulta', () => {
   });
 
   it('Limpiar vacía los campos y retira aria-invalid', () => {
-    renderizar({ conAsunto: true, conPrivacidad: true, etiquetaMensaje: 'Mensaje' });
+    renderizar({ conAsunto: true, etiquetaMensaje: 'Mensaje' });
     enviar();
     expect(nombre()).toHaveAttribute('aria-invalid', 'true');
     fireEvent.change(nombre(), { target: { value: 'Algo' } });
@@ -107,22 +107,25 @@ describe('FormularioConsulta', () => {
     expect(screen.queryByText('Completá tu nombre')).toBeNull();
   });
 
-  it('en Contacto valida asunto y privacidad, sin opción Tutorías y con enlace a la política', async () => {
-    renderizar({ conAsunto: true, conPrivacidad: true, etiquetaMensaje: 'Mensaje' });
+  it('en Contacto valida el asunto, informa el uso de datos sin exigir aceptar una política pendiente', async () => {
+    renderizar({
+      conAsunto: true,
+      avisoDatos: 'Guardamos tu nombre, tu correo y tu mensaje solo para responder la consulta.',
+      etiquetaMensaje: 'Mensaje',
+    });
     const asunto = screen.getByLabelText(/Asunto/);
     expect(screen.queryByRole('option', { name: /Tutor/ })).toBeNull();
-    expect(screen.getByRole('link', { name: 'política de privacidad' })).toHaveAttribute(
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Ver aviso de privacidad' })).toHaveAttribute(
       'href',
       '/privacidad',
     );
     enviar();
     expect(screen.getByText('Seleccioná un asunto')).toBeInTheDocument();
-    expect(screen.getByText('Aceptá la política de privacidad')).toBeInTheDocument();
     fireEvent.change(nombre(), { target: { value: 'Ana' } });
     fireEvent.change(correo(), { target: { value: 'ana@example.invalid' } });
     fireEvent.change(asunto, { target: { value: 'Ingreso' } });
     fireEvent.change(screen.getByLabelText(/Mensaje \*/), { target: { value: 'Hola' } });
-    fireEvent.click(screen.getByLabelText(/Acepto la/));
     enviar();
     await waitFor(() =>
       expect(registrarConsulta).toHaveBeenCalledWith({
@@ -131,6 +134,29 @@ describe('FormularioConsulta', () => {
         asunto: 'Ingreso',
         mensaje: 'Hola',
       }),
+    );
+  });
+
+  it('conserva la carrera de origen en el asunto (Consultar por esta carrera)', async () => {
+    renderizar({
+      conAsunto: true,
+      contexto: 'Carrera: Tecnicatura Superior en Gestión Parlamentaria',
+      etiquetaMensaje: 'Mensaje',
+    });
+    expect(screen.getByText(/Consulta sobre:/)).toHaveTextContent(
+      'Tecnicatura Superior en Gestión Parlamentaria',
+    );
+    fireEvent.change(nombre(), { target: { value: 'Ana' } });
+    fireEvent.change(correo(), { target: { value: 'ana@example.invalid' } });
+    fireEvent.change(screen.getByLabelText(/Asunto/), { target: { value: 'Ingreso' } });
+    fireEvent.change(screen.getByLabelText(/Mensaje \*/), { target: { value: 'Hola' } });
+    enviar();
+    await waitFor(() =>
+      expect(registrarConsulta).toHaveBeenCalledWith(
+        expect.objectContaining({
+          asunto: 'Ingreso · Carrera: Tecnicatura Superior en Gestión Parlamentaria',
+        }),
+      ),
     );
   });
 });

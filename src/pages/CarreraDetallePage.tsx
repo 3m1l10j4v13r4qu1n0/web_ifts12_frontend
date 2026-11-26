@@ -6,7 +6,6 @@ import Icono from '../components/diseno/Icono';
 import {
   antetituloUtil,
   Cargando,
-  Chip,
   EncabezadoDiseno,
   ErrorCarga,
   type Estilo,
@@ -21,9 +20,38 @@ import {
 import { CuerpoDocente, MateriasDelPlan } from '../components/ui/ContenidoAcademico';
 import { identidadCarrera } from '../constants/identidadCarreras';
 import { useCarreras } from '../hooks/useCarreras';
+import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useDocumentos } from '../hooks/useContenidoPublico';
+import type { DocumentoApi } from '../types/api/contenido.schema';
 import { conTurno } from '../utils/textos';
 import PaginaNoEncontrada from './PaginaNoEncontrada';
+
+/**
+ * En Gestión Parlamentaria y Políticas Culturales la resolución está dentro del mismo PDF del
+ * plan: dos tarjetas descargaban el mismo archivo. Se muestra una sola, con un título que lo
+ * dice (revisión del 26/11/2026). Los registros siguen separados en el panel.
+ */
+export function unirMismoArchivo(documentos: DocumentoApi[]): DocumentoApi[] {
+  const vistos = new Map<string, DocumentoApi>();
+  const resultado: DocumentoApi[] = [];
+  for (const documento of documentos) {
+    const clave = documento.archivo
+      ? `archivo-${documento.archivo.id}`
+      : (documento.url ?? `id-${documento.id}`);
+    const previo = vistos.get(clave);
+    if (previo) {
+      if (previo.tipo !== documento.tipo) {
+        const unido = { ...previo, titulo: 'Plan de estudios y resolución de aprobación' };
+        resultado[resultado.indexOf(previo)] = unido;
+        vistos.set(clave, unido);
+      }
+      continue;
+    }
+    vistos.set(clave, documento);
+    resultado.push(documento);
+  }
+  return resultado;
+}
 
 /** El plan de estudios va primero y reúne el plan y su resolución (reunión del 25/11/2026). */
 const SECCIONES: [string, string][] = [
@@ -63,6 +91,7 @@ function Seccion({
 function CarreraDetallePage() {
   const { id } = useParams<{ id: string }>();
   const { carreras, cargando, error, recargar } = useCarreras();
+  const { dato } = useConfiguracion();
   const carrera = id === undefined ? undefined : buscarCarreraPorSlug(carreras, id);
   const documentos = useDocumentos({ seccion: 'carreras', carrera_id: carrera?.apiId });
 
@@ -93,6 +122,7 @@ function CarreraDetallePage() {
   const docs = documentos.data ?? [];
   const planes = docs.filter((d) => d.tipo === 'plan');
   const resoluciones = docs.filter((d) => d.tipo === 'resolucion');
+  const documentosPlan = unirMismoArchivo([...planes, ...resoluciones]);
   const hibrida = carrera.modalidad?.toLowerCase().startsWith('híbrida');
   const duracion =
     carrera.duracion ??
@@ -130,22 +160,8 @@ function CarreraDetallePage() {
           <h1 className="split">
             <Partido texto={carrera.nombre} base={0.1} paso={0.05} />
           </h1>
-          <div
-            className="chips"
-            data-r=""
-            style={{ display: 'flex', gap: 10, flexWrap: 'wrap', '--d': '.4s' } as Estilo}
-          >
-            {carrera.turno && (
-              <Chip color={identidad.color}>
-                Turno {carrera.turno.toLowerCase()}
-                {carrera.horario ? ` · ${carrera.horario}` : ''}
-              </Chip>
-            )}
-            {carrera.modalidad && (
-              <Chip color="#1d7aa3">Modalidad {carrera.modalidad.toLowerCase()}</Chip>
-            )}
-            {duracion && <Chip color="#4aa3d4">{duracion}</Chip>}
-          </div>
+          {/* Turno, horario, modalidad y duración se muestran una sola vez, en «Modalidad y
+              horarios» (revisión del 26/11/2026: no repetirlos en la cabecera). */}
         </div>
         <Ondas />
       </section>
@@ -158,7 +174,7 @@ function CarreraDetallePage() {
                 {carrera.resolucion ? ` (Res. ${carrera.resolucion})` : ''}.
               </p>
               <DocumentosDiseno
-                documentos={[...planes, ...resoluciones]}
+                documentos={documentosPlan}
                 consulta={documentos}
                 vacio="El plan de estudios y su resolución se publican cuando el instituto los valide."
               />
@@ -215,20 +231,10 @@ function CarreraDetallePage() {
                     )}
                   </b>
                 </div>
-                <div>
-                  <small>Plan de estudios</small>
-                  <b>
-                    <button type="button" className="lnk" onClick={() => irA('s-plan')}>
-                      {carrera.resolucion ? `Res. ${carrera.resolucion}` : 'Ver plan de estudios'}
-                    </button>
-                  </b>
-                </div>
               </div>
-              {hibrida && (
+              {hibrida && dato('carreras_modalidad_hibrida_texto') && (
                 <p className="muted" data-r="" style={{ marginTop: 14, fontSize: 15 }}>
-                  La modalidad híbrida combina clases presenciales y virtuales. Las actividades
-                  virtuales pueden ser sincrónicas (en tiempo real) o asincrónicas, con materiales
-                  en el campus institucional.
+                  {dato('carreras_modalidad_hibrida_texto')}
                 </p>
               )}
             </Seccion>
@@ -242,16 +248,22 @@ function CarreraDetallePage() {
           <aside className="cd-aside" aria-label="Accesos de la carrera">
             <div className="abox dark" data-r="r" style={{ '--c': identidad.color } as Estilo}>
               <h3 className="h4">¿Querés inscribirte?</h3>
-              <p style={{ color: '#d6ebf7', fontSize: 15, marginBottom: 14 }}>
-                La preinscripción es online, en el portal del Gobierno de la Ciudad.
-              </p>
+              {dato('ficha_preinscripcion_texto') && (
+                <p style={{ color: '#d6ebf7', fontSize: 15, marginBottom: 14 }}>
+                  {dato('ficha_preinscripcion_texto')}
+                </p>
+              )}
               <Link to="/ingresantes" className="btn sm ghost">
                 Cómo inscribirme <Flecha />
               </Link>
             </div>
             <div className="abox" data-r="r" style={{ '--d': '.03s' } as Estilo}>
               <h3 className="h4">Consultar por esta carrera</h3>
-              <Link className="lnk" style={{ '--c': identidad.color } as Estilo} to="/contacto">
+              <Link
+                className="lnk"
+                style={{ '--c': identidad.color } as Estilo}
+                to={`/contacto?carrera=${encodeURIComponent(carrera.id)}`}
+              >
                 Ir al formulario de consulta <Icono nombre="arrow" tamano={16} grosor={2.2} />
               </Link>
             </div>

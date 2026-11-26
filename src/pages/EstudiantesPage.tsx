@@ -38,7 +38,7 @@ function EstudiantesPage() {
   const faqs = useFaqs('estudiantes');
   const tramites = useFaqs('tramites');
   const docsTramites = useDocumentos({ seccion: 'tramites' });
-  const { dato } = useConfiguracion();
+  const { dato, aConfirmar } = useConfiguracion();
   const correoTutoria = dato('tutoria_correo');
   const campus = dato('url_campus');
   const siu = dato('url_siu');
@@ -170,21 +170,23 @@ function EstudiantesPage() {
           color: '#4aa3d4',
         }}
       >
-        <div className="tut-correo" data-r="">
-          <span className="ci">
-            <Icono nombre="mail" />
-          </span>
-          <span>
-            <b>Correo institucional de Tutoría</b>
-            {correoTutoria ? (
-              <a className="lnk" href={`mailto:${correoTutoria}`}>
-                {correoTutoria}
-              </a>
-            ) : (
-              <Pendiente>A confirmar por el instituto</Pendiente>
-            )}
-          </span>
-        </div>
+        {(correoTutoria || aConfirmar('tutoria_correo')) && (
+          <div className="tut-correo" data-r="">
+            <span className="ci">
+              <Icono nombre="mail" />
+            </span>
+            <span>
+              <b>Correo institucional de Tutoría</b>
+              {correoTutoria ? (
+                <a className="lnk" href={`mailto:${correoTutoria}`}>
+                  {correoTutoria}
+                </a>
+              ) : (
+                <Pendiente>A confirmar por el instituto</Pendiente>
+              )}
+            </span>
+          </div>
+        )}
         <p className="muted" style={{ marginTop: 14, fontSize: 15 }}>
           Qué es el espacio de Tutoría y cómo acompaña:{' '}
           <Link className="lnk" to="/tutorias">
@@ -203,29 +205,33 @@ function EstudiantesPage() {
         }}
       >
         <div className="cards">
-          <Tarjeta
-            datos={{
-              icono: 'laptop',
-              titulo: 'Campus Virtual Moodle',
-              texto: 'Aulas virtuales y materiales de cada materia.',
-              color: '#2f61d6',
-              href: campus || undefined,
-              accion: 'Ingresar',
-              pendiente: campus ? undefined : 'Enlace a confirmar',
-            }}
-          />
-          <Tarjeta
-            indice={1}
-            datos={{
-              icono: 'key',
-              titulo: 'SIU Guaraní · Autogestión',
-              texto: 'Inscripciones, constancias e historia académica.',
-              color: '#1d7aa3',
-              href: siu || undefined,
-              accion: 'Ingresar',
-              pendiente: siu ? undefined : 'Enlace a confirmar',
-            }}
-          />
+          {(campus || aConfirmar('url_campus')) && (
+            <Tarjeta
+              datos={{
+                icono: 'laptop',
+                titulo: 'Campus Virtual Moodle',
+                texto: 'Aulas virtuales y materiales de cada materia.',
+                color: '#2f61d6',
+                href: campus || undefined,
+                accion: 'Ingresar',
+                pendiente: campus ? undefined : 'Enlace a confirmar',
+              }}
+            />
+          )}
+          {(siu || aConfirmar('url_siu')) && (
+            <Tarjeta
+              indice={1}
+              datos={{
+                icono: 'key',
+                titulo: 'SIU Guaraní · Autogestión',
+                texto: 'Inscripciones, constancias e historia académica.',
+                color: '#1d7aa3',
+                href: siu || undefined,
+                accion: 'Ingresar',
+                pendiente: siu ? undefined : 'Enlace a confirmar',
+              }}
+            />
+          )}
         </div>
       </Bloque>
     </main>

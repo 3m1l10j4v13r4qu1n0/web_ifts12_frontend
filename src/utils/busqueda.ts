@@ -1,5 +1,5 @@
 import { slugDesdeNovedad } from '../api/mappers/novedad.mapper';
-import { MENU_PRINCIPAL } from '../constants/navegacion';
+import { MENU_PRINCIPAL, MENU_SECUNDARIO } from '../constants/navegacion';
 import type { NovedadApi } from '../types/api/novedad.types';
 import type { Carrera, FaqItem } from '../types/domain/sitio.types';
 
@@ -30,6 +30,28 @@ export interface ContenidoBuscable {
   faqs?: FaqItem[];
 }
 
+/**
+ * Secciones que no están en el menú principal pero existen en el sitio (revisión del
+ * 26/11/2026: «tutoria» no encontraba la página de Tutoría). Cada una con palabras clave.
+ */
+const SECCIONES_EXTRA: readonly { etiqueta: string; href: string; claves: string }[] = [
+  ...MENU_SECUNDARIO.map((item) => ({ etiqueta: item.etiqueta, href: item.href, claves: '' })),
+  { etiqueta: 'Tutoría', href: '/tutorias', claves: 'tutorias acompañamiento orientacion' },
+  {
+    etiqueta: 'Inscripción a las carreras',
+    href: '/ingresantes',
+    claves: 'inscribirme preinscripcion ingresantes requisitos ingreso',
+  },
+  { etiqueta: 'Calendario académico', href: '/alumnos#b-cal', claves: 'mesas examen fechas' },
+  { etiqueta: 'Trámites de Alumnos', href: '/alumnos#b-tramites', claves: 'constancias pases' },
+  {
+    etiqueta: 'Trámites docentes',
+    href: '/docentes#b-tramites',
+    claves: 'apto medico ddjj licencias instructivo',
+  },
+  { etiqueta: 'Política de privacidad', href: '/privacidad', claves: 'datos personales' },
+];
+
 function normalizar(texto: string): string {
   return texto
     .toLowerCase()
@@ -58,6 +80,19 @@ export function buscarContenidoLocal(
         titulo: item.etiqueta,
         descripcion: 'Sección del sitio',
         seccion: item.etiqueta,
+        href: item.href,
+        contexto: ['Secciones del sitio', item.etiqueta],
+      });
+    }
+  }
+
+  for (const item of SECCIONES_EXTRA) {
+    if (coincideTexto(item.etiqueta) || (item.claves && coincideTexto(item.claves))) {
+      resultados.push({
+        id: `seccion-${item.href}`,
+        titulo: item.etiqueta,
+        descripcion: 'Sección del sitio',
+        seccion: 'Secciones del sitio',
         href: item.href,
         contexto: ['Secciones del sitio', item.etiqueta],
       });

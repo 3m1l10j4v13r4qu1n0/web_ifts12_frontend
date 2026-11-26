@@ -85,9 +85,11 @@ function Header() {
       <div className="topbar">
         <div className="wrap">
           <div className="info">
-            <span>
-              <Icono nombre="pin" tamano={14} grosor={2} /> {dato('direccion_postal')}
-            </span>
+            {dato('direccion_postal') && (
+              <span>
+                <Icono nombre="pin" tamano={14} grosor={2} /> {dato('direccion_postal')}
+              </span>
+            )}
             {dato('horario_atencion_corto') && (
               <span>
                 <Icono nombre="clock" tamano={14} grosor={2} /> Atención presencial:{' '}
