@@ -34,13 +34,16 @@ fase: fase-10
   (base con migraciones 0001–0004 y `cargar_contenido_edith`), 18 resultados en
   `/tmp/opencode/i3_resultados.json` y capturas en `/tmp/opencode/i3_capturas.tar.gz`. Sin cambios
   en código; los tres rojos iniciales eran del arnés de prueba y se re-verificaron en verde.
-- **I6-1 cerrada (26/11/2026):** con Plus Jakarta Sans real, `letter-spacing: normal` en seis
-  reglas de títulos chicos (`.fq`, `.h4`, `.q b`, `.cal .row b`, `.facts b`, `.dl b`); H1/H2 y
-  `.yr h4` quedan igual. Commits `7ee6d9f` (CSS) y `774ab68` (guard de regresión), mergeados con
-  `--no-ff` desde `fix/hu09-i6-1-espaciado-desplegables`, sin push. El espacio en «Boleto
-  estudiantil» pasó de 2,7–2,75 px a 3,0 px (ancho nativo del glifo); antes/después a 1440 y 375
-  en `/tmp/opencode/i6_1_antes_despues.tar.gz`. Verificación en verde: biome, tsc, 226 pruebas y
-  build.
+- **I6-1 e I6-1b cerradas (26/11/2026):** con Plus Jakarta Sans real, `letter-spacing: normal` en
+  seis reglas de títulos chicos (`.fq`, `.h4`, `.q b`, `.cal .row b`, `.facts b`, `.dl b`) y,
+  después de revisar que 3,0 px seguía chico, `word-spacing: 0.1em` en las mismas reglas. H1/H2 y
+  `.yr h4` quedan igual. Commits `7ee6d9f` (CSS), `774ab68` (guard de regresión) y `9b5d531`
+  (I6-1b), mergeados con `--no-ff` desde `fix/hu09-i6-1-espaciado-desplegables` y
+  `fix/hu09-i6-1b-espacio-palabras`, sin push. El espacio en «Boleto estudiantil» pasó de
+  2,7–2,75 px a 3,0 px y finalmente a 4,64 px (375) / 4,89 px (1440). Capturas con todas las
+  tipografías cargadas (`document.fonts.ready`) en `/tmp/opencode/i6_1b_antes_despues.tar.gz`;
+  el enlace «Contacto» se verificó visible en el DOM y no se corrigió. Verificación en verde:
+  biome, tsc, 226 pruebas y build.
 - **Fuentes vigentes:** `docs/01_global/acuerdo_reunion_2026_11_25.md` y
   `docs/01_global/consolidacion_feedback_2026_11_26.md`. Detalle y fichas pendientes en
   `docs/04_user_stories/HU-09/`.
