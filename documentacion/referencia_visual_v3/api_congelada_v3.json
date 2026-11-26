@@ -1,0 +1,6098 @@
+{
+ "/calendario?page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/carreras?page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "horario": "9:00 a 13:00 h",
+     "id": 4,
+     "modalidad": null,
+     "nombre": "Tecnicatura Superior en Gestión Parlamentaria",
+     "orden": 1,
+     "planes": [
+      {
+       "activo": true,
+       "carrera_id": 4,
+       "codigo": null,
+       "created_at": "2026-10-31T05:11:36",
+       "duracion": "3 años",
+       "duracion_anios": 3,
+       "id": 4,
+       "nombre": "Tecnicatura Superior en Gestión Parlamentaria",
+       "resolucion": "2408-SED-2005",
+       "updated_at": "2026-11-16T16:25:22",
+       "vigente_desde": null,
+       "vigente_hasta": null
+      }
+     ],
+     "titulo_otorgado": "Técnico Superior en Gestión Parlamentaria",
+     "turno": "Matutino",
+     "updated_at": "2026-11-26T00:32:38"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "horario": "18:30 a 22:30 h",
+     "id": 3,
+     "modalidad": "Híbrida",
+     "nombre": "Tecnicatura Superior en Administración Pública",
+     "orden": 2,
+     "planes": [
+      {
+       "activo": true,
+       "carrera_id": 3,
+       "codigo": null,
+       "created_at": "2026-10-31T05:11:36",
+       "duracion": "5 cuatrimestres",
+       "duracion_anios": null,
+       "id": 3,
+       "nombre": "Tecnicatura Superior en Administración Pública",
+       "resolucion": null,
+       "updated_at": "2026-11-16T16:25:22",
+       "vigente_desde": null,
+       "vigente_hasta": null
+      }
+     ],
+     "titulo_otorgado": "Técnico/a Superior en Administración Pública",
+     "turno": "Vespertino",
+     "updated_at": "2026-11-26T00:32:38"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "horario": "18:30 a 22:30 h",
+     "id": 5,
+     "modalidad": "Híbrida",
+     "nombre": "Tecnicatura Superior en Administración y Gestión de Políticas Culturales",
+     "orden": 3,
+     "planes": [
+      {
+       "activo": true,
+       "carrera_id": 5,
+       "codigo": null,
+       "created_at": "2026-10-31T05:11:36",
+       "duracion": null,
+       "duracion_anios": null,
+       "id": 5,
+       "nombre": "Tecnicatura Superior en Administración y Gestión de Políticas Culturales",
+       "resolucion": null,
+       "updated_at": "2026-10-31T05:11:36",
+       "vigente_desde": null,
+       "vigente_hasta": null
+      }
+     ],
+     "titulo_otorgado": "Técnico Superior en Administración y Gestión de Políticas Culturales",
+     "turno": "Vespertino",
+     "updated_at": "2026-11-26T00:32:38"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": "Formación para analizar los negocios y procesos del cliente, definir requerimientos y funcionalidades del software, y gestionar proyectos informáticos.",
+     "horario": "18:30 a 22:30 h",
+     "id": 1,
+     "modalidad": "Híbrida",
+     "nombre": "Tecnicatura Superior en Análisis de Sistemas",
+     "orden": 4,
+     "planes": [
+      {
+       "activo": true,
+       "carrera_id": 1,
+       "codigo": null,
+       "created_at": "2026-10-31T05:11:36",
+       "duracion": "5 cuatrimestres",
+       "duracion_anios": null,
+       "id": 1,
+       "nombre": "Tecnicatura Superior en Análisis de Sistemas",
+       "resolucion": "6336/23",
+       "updated_at": "2026-11-16T16:25:22",
+       "vigente_desde": null,
+       "vigente_hasta": null
+      }
+     ],
+     "titulo_otorgado": "Técnico/a Superior en Análisis de Sistemas",
+     "turno": "Vespertino",
+     "updated_at": "2026-11-26T00:32:38"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": "Formación para realizar proyectos de innovación en Ciencia de Datos e Inteligencia Artificial, analizar datos y desarrollar modelos de aprendizaje automático.",
+     "horario": "18:30 a 22:30 h",
+     "id": 2,
+     "modalidad": "Híbrida",
+     "nombre": "Tecnicatura Superior en Ciencia de Datos e Inteligencia Artificial",
+     "orden": 5,
+     "planes": [
+      {
+       "activo": true,
+       "carrera_id": 2,
+       "codigo": null,
+       "created_at": "2026-10-31T05:11:36",
+       "duracion": "5 cuatrimestres",
+       "duracion_anios": null,
+       "id": 2,
+       "nombre": "Tecnicatura Superior en Ciencia de Datos e Inteligencia Artificial",
+       "resolucion": null,
+       "updated_at": "2026-11-16T16:25:22",
+       "vigente_desde": null,
+       "vigente_hasta": null
+      }
+     ],
+     "titulo_otorgado": "Técnico Superior en Ciencia de Datos e Inteligencia Artificial",
+     "turno": "Vespertino",
+     "updated_at": "2026-11-26T00:32:38"
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 5,
+   "total_pages": 1
+  }
+ },
+ "/configuracion?page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "alumnos_bajada",
+     "etiqueta": "Bajada de la página Alumnos",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "alumnos",
+     "id": 20,
+     "orden": 1,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Calendario académico, trámites y preguntas frecuentes sobre la cursada."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "direccion_postal",
+     "etiqueta": "Dirección (con código postal)",
+     "fuente": "Propuesta de Emilio (v2, 18/11/2026) y devolución de Edith",
+     "grupo": "contacto",
+     "id": 1,
+     "orden": 1,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Misiones 26, C1083 ABB, CABA"
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "direccion_referencia",
+     "etiqueta": "Referencia de la zona",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "contacto",
+     "id": 2,
+     "orden": 2,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Zona Once · Plaza Miserere"
+    },
+    {
+     "activo": true,
+     "ayuda": "Se muestra en Contacto, en el pie y en la barra superior.",
+     "clave": "horario_atencion",
+     "etiqueta": "Horario de atención presencial",
+     "fuente": "Minuta de la reunión con Edith, 25/11/2026",
+     "grupo": "contacto",
+     "id": 3,
+     "orden": 3,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Lunes a viernes de 18:30 a 22:30 h"
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "horario_atencion_corto",
+     "etiqueta": "Horario de atención (versión corta, barra superior)",
+     "fuente": "Minuta de la reunión con Edith, 25/11/2026",
+     "grupo": "contacto",
+     "id": 4,
+     "orden": 4,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "L a V · 18:30 a 22:30 h"
+    },
+    {
+     "activo": true,
+     "ayuda": "Correo general que se muestra en Contacto y en el pie. Vacío = «a confirmar».",
+     "clave": "correo_institucional",
+     "etiqueta": "Correo institucional publicado",
+     "fuente": "Pendiente del instituto",
+     "grupo": "contacto",
+     "id": 5,
+     "orden": 5,
+     "tipo": "correo",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": null
+    },
+    {
+     "activo": true,
+     "ayuda": "Dato de referencia para el circuito de atención. El sitio no envía correos: las consultas se gestionan en Panel › Consultas.",
+     "clave": "contacto_correo_receptor",
+     "etiqueta": "Correo que recibe las consultas del formulario",
+     "fuente": "Pendiente del instituto",
+     "grupo": "contacto",
+     "id": 6,
+     "orden": 6,
+     "tipo": "correo",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": null
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "contacto_bajada",
+     "etiqueta": "Bajada de la página Contacto",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "contacto",
+     "id": 7,
+     "orden": 7,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Consultas generales y de ingreso."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "mapa_url",
+     "etiqueta": "Enlace «Cómo llegar» (mapa)",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "contacto",
+     "id": 8,
+     "orden": 8,
+     "tipo": "url",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "https://www.google.com/maps/search/?api=1&query=Misiones+26,+Ciudad+de+Buenos+Aires"
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "docentes_bajada",
+     "etiqueta": "Bajada de la página Docentes",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "docentes",
+     "id": 21,
+     "orden": 1,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Trámites, accesos e instructivos para el plantel docente. El cuerpo docente de cada carrera está en su ficha."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "url_campus",
+     "etiqueta": "Campus Virtual (Moodle)",
+     "fuente": "Documento ALUMNOS del instituto (Drive IFTS 12, 22/10/2026)",
+     "grupo": "enlaces",
+     "id": 9,
+     "orden": 1,
+     "tipo": "url",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "https://ifts12online.com.ar/login/index.php"
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "url_siu",
+     "etiqueta": "SIU Guaraní · Autogestión",
+     "fuente": "Documento ALUMNOS del instituto (Drive IFTS 12, 22/10/2026)",
+     "grupo": "enlaces",
+     "id": 10,
+     "orden": 2,
+     "tipo": "url",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "https://guarani-autogestionagencia.bue.edu.ar/"
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "url_preinscripcion",
+     "etiqueta": "Preinscripción (Agencia de Aprendizaje a lo Largo de la Vida)",
+     "fuente": "Confirmado por el profesor Trejo Vallejos (14/11/2026)",
+     "grupo": "enlaces",
+     "id": 11,
+     "orden": 3,
+     "tipo": "url",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "https://guarani-autogestionagencia.bue.edu.ar/preinscripcion/"
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "url_instructivo_preinscripcion",
+     "etiqueta": "Instructivo de la preinscripción",
+     "fuente": "Pendiente del instituto",
+     "grupo": "enlaces",
+     "id": 12,
+     "orden": 4,
+     "tipo": "url",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": null
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "inicio_bajada",
+     "etiqueta": "Inicio: frase bajo el título",
+     "fuente": "Reunión con Edith, 25/11/2026",
+     "grupo": "inicio",
+     "id": 13,
+     "orden": 1,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Formación técnica superior, pública y de calidad."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "inicio_campus_texto",
+     "etiqueta": "Inicio: texto del bloque Campus",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "inicio",
+     "id": 14,
+     "orden": 2,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Accedé al campus para iniciar o continuar tu cursada."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "carreras_bajada",
+     "etiqueta": "Bajada de la oferta académica (Inicio y Carreras)",
+     "fuente": "Modificaciones de Edith, 25/11/2026",
+     "grupo": "inicio",
+     "id": 15,
+     "orden": 3,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Ingresá a cada carrera para conocerlas y contar con toda la información que necesitás saber."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "inscripcion_bajada",
+     "etiqueta": "Bajada de la página Inscripción",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "inscripcion",
+     "id": 16,
+     "orden": 1,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Requisitos y pasos para preinscribirte en una tecnicatura del IFTS N°12."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "requisito_titulo",
+     "etiqueta": "Requisito: título secundario",
+     "fuente": "Revisión de Edith (Edith_revision.docx, 13/11/2026)",
+     "grupo": "inscripcion",
+     "id": 17,
+     "orden": 2,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Título o certificado de título en trámite vigente. Si terminaste el secundario en el extranjero, también la convalidación de tu título."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "requisito_documento",
+     "etiqueta": "Requisito: documento de identidad",
+     "fuente": "Revisión de Edith (Edith_revision.docx, 13/11/2026)",
+     "grupo": "inscripcion",
+     "id": 18,
+     "orden": 3,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "DNI argentino. Estudiantes extranjeros: pasaporte o documentación equivalente, según corresponda."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "preinscripcion_texto",
+     "etiqueta": "Texto del bloque de preinscripción",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "inscripcion",
+     "id": 19,
+     "orden": 4,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Sistema de preinscripción de la Agencia de Aprendizaje a lo Largo de la Vida · Educación Técnica Superior."
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "institucional_bajada",
+     "etiqueta": "Bajada de la página Institucional",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "institucional",
+     "id": 25,
+     "orden": 1,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Autoridades, equipo pedagógico, bedelía, Consejo de Convivencia, normativa y enlaces de interés del IFTS N°12."
+    },
+    {
+     "activo": true,
+     "ayuda": "Se muestra en Alumnos. No cargar correos personales.",
+     "clave": "tutoria_correo",
+     "etiqueta": "Correo institucional de Tutoría",
+     "fuente": "Minuta de la reunión con Edith, 25/11/2026: Edith gestiona la cuenta",
+     "grupo": "tutoria",
+     "id": 22,
+     "orden": 1,
+     "tipo": "correo",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": null
+    },
+    {
+     "activo": true,
+     "ayuda": null,
+     "clave": "tutoria_bajada",
+     "etiqueta": "Bajada de la página Tutoría",
+     "fuente": "Texto publicado en el sitio (validado en las devoluciones de Edith del 13 y 16/11/2026)",
+     "grupo": "tutoria",
+     "id": 23,
+     "orden": 2,
+     "tipo": "texto",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "Un espacio de acompañamiento y referencia a lo largo de tu trayectoria académica."
+    },
+    {
+     "activo": true,
+     "ayuda": "Separá los párrafos con una línea en blanco.",
+     "clave": "tutoria_presentacion",
+     "etiqueta": "Presentación del espacio de Tutoría",
+     "fuente": "Revisión de Edith (Edith_revision.docx, 13/11/2026)",
+     "grupo": "tutoria",
+     "id": 24,
+     "orden": 3,
+     "tipo": "texto_largo",
+     "updated_at": "2026-11-26T00:32:38",
+     "valor": "El Sector de Tutorías del IFTS N°12 tiene como propósito acompañar a las y los estudiantes a lo largo de su trayectoria académica, brindando orientación, seguimiento y apoyo durante las distintas etapas de su formación.\n\nA través del trabajo articulado con los equipos docentes y las distintas áreas de la institución, el sector busca identificar necesidades, atender inquietudes y acompañar las situaciones que puedan incidir en la continuidad de los estudios. Para ello, promueve espacios de escucha, orientación y seguimiento, contribuyendo a fortalecer las trayectorias educativas y a favorecer la permanencia y el egreso.\n\nEl Sector de Tutorías constituye así un espacio de acompañamiento y referencia para las y los estudiantes, que busca contribuir a una experiencia educativa integral y a la construcción de una comunidad institucional más cercana e inclusiva."
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 25,
+   "total_pages": 1
+  }
+ },
+ "/cuerpo-docente?carrera_id=1&page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 1,
+     "materias": "Técnicas de Programación",
+     "nombre": "Vanesa Oubiñas",
+     "orden": 1
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 2,
+     "materias": "Elementos de Análisis Matemático",
+     "nombre": "Claudia Villar",
+     "orden": 2
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 3,
+     "materias": "Administración y Gestión de Bases de Datos",
+     "nombre": "Martín Gamarra",
+     "orden": 3
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 4,
+     "materias": "Lógica Computacional · PPII: Relevamiento de Requerimientos de Usuario · Redes y Ciberseguridad",
+     "nombre": "Raúl González",
+     "orden": 4
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 5,
+     "materias": "Desarrollo de Sistemas Orientado a Objetos · PPIII: Diseño y Arquitectura de Sistemas",
+     "nombre": "Gustavo Moya",
+     "orden": 5
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 6,
+     "materias": "Estadísticas y Probabilidades para el Análisis de Sistemas",
+     "nombre": "Andrés Suárez",
+     "orden": 6
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 7,
+     "materias": "Modelado y Diseño de Software · Ingeniería de Software",
+     "nombre": "Matías Arellano",
+     "orden": 7
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 8,
+     "materias": "Inglés",
+     "nombre": "Romina Sambuelli",
+     "orden": 8
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 9,
+     "materias": "PPI: Aproximación al Campo Laboral",
+     "nombre": "Verónica Derderian",
+     "orden": 9
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 10,
+     "materias": "Análisis de Sistemas · Aseguramiento de Calidad de los Sistemas",
+     "nombre": "Pablo De Vas",
+     "orden": 10
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 11,
+     "materias": "Taller de Comunicación",
+     "nombre": "María Paula González",
+     "orden": 11
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 12,
+     "materias": "Diseño e Implementación de Pruebas de Software · Gestión de Proyectos · Arquitectura de Sistemas en la Nube",
+     "nombre": "Juan Liendro",
+     "orden": 12
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 13,
+     "materias": "Trabajo, Tecnología y Sociedad",
+     "nombre": "Edith Olmedo Carmona",
+     "orden": 13
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 14,
+     "materias": "Seminario de Actualización en Tecnologías Web",
+     "nombre": "Ariel Trejo",
+     "orden": 14
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 15,
+     "materias": "Sistemas de Gestión",
+     "nombre": "Juan Marinelli",
+     "orden": 15
+    },
+    {
+     "activo": true,
+     "carrera_id": 1,
+     "fuente": "AS_plan_docentes.docx (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json",
+     "id": 16,
+     "materias": "Liderazgo y Gestión de Equipos",
+     "nombre": "Oscar Ortona",
+     "orden": 16
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 16,
+   "total_pages": 1
+  }
+ },
+ "/cuerpo-docente?carrera_id=2&page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/cuerpo-docente?carrera_id=3&page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 37,
+     "materias": null,
+     "nombre": "Roberto Feruglio",
+     "orden": 1
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 38,
+     "materias": null,
+     "nombre": "Daniel De Simone",
+     "orden": 2
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 39,
+     "materias": null,
+     "nombre": "Javier Ezcurra",
+     "orden": 3
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 40,
+     "materias": null,
+     "nombre": "Cristina Sabaz",
+     "orden": 4
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 41,
+     "materias": null,
+     "nombre": "Martín Gamarra",
+     "orden": 5
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 42,
+     "materias": null,
+     "nombre": "Daniel Zapata",
+     "orden": 6
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 43,
+     "materias": null,
+     "nombre": "Nicolás Morando",
+     "orden": 7
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 44,
+     "materias": null,
+     "nombre": "Gustavo Miguez",
+     "orden": 8
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 45,
+     "materias": null,
+     "nombre": "Claudia Cisneros",
+     "orden": 9
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 46,
+     "materias": null,
+     "nombre": "José Luis Fuentes",
+     "orden": 10
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 47,
+     "materias": null,
+     "nombre": "Leyla Said",
+     "orden": 11
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 48,
+     "materias": null,
+     "nombre": "Esteban Sergio Adaro",
+     "orden": 12
+    },
+    {
+     "activo": true,
+     "carrera_id": 3,
+     "fuente": "AP_docentes.pdf (Drive IFTS 12): la fuente lista nombres sin materias",
+     "id": 49,
+     "materias": null,
+     "nombre": "Santiago Carreño Gazzari",
+     "orden": 13
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 13,
+   "total_pages": 1
+  }
+ },
+ "/cuerpo-docente?carrera_id=4&page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/cuerpo-docente?carrera_id=5&page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 17,
+     "materias": "Sociedades y Comunidades",
+     "nombre": "Fernando Moauro",
+     "orden": 1
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 18,
+     "materias": "Fundamentos de Ciencias Políticas",
+     "nombre": "Alfredo Helguero",
+     "orden": 2
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 19,
+     "materias": "Psicología Social",
+     "nombre": "Carina Fuentes",
+     "orden": 3
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 20,
+     "materias": "Elementos de Antropología Cultural",
+     "nombre": "Florencia Marcos",
+     "orden": 4
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 21,
+     "materias": "Procesos de Cambio e Integración Cultural",
+     "nombre": "Sergio Frias Natale",
+     "orden": 5
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 22,
+     "materias": "Economía · Técnicas de Administración · Macroeconomía",
+     "nombre": "Miguel Gutierrez",
+     "orden": 6
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 23,
+     "materias": "Derecho Administrativo",
+     "nombre": "Javier Fernández Ezcurra",
+     "orden": 7
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 24,
+     "materias": "Formulación y Evaluación de Proyectos",
+     "nombre": "Sofia Baroni",
+     "orden": 8
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 25,
+     "materias": "Conducción de Equipos de Trabajo · Elementos de Diagnóstico Cultural",
+     "nombre": "Mercedes Sanguinetti",
+     "orden": 9
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año. Nombre: Confirmado por Edith Olmedo Carmona el 16/11/2026",
+     "id": 26,
+     "materias": "Formación de las Culturas Latinoamericanas y Argentinas",
+     "nombre": "Juan Facundo Muciaccia",
+     "orden": 10
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 27,
+     "materias": "Estado y Administración Pública",
+     "nombre": "Daniel De Simone",
+     "orden": 11
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 28,
+     "materias": "Creatividad en la Gestión Cultural · Gestión y Producción de Industrias Culturales",
+     "nombre": "Natalia Chebitelli",
+     "orden": 12
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 29,
+     "materias": "Gestión y Producción de Servicios y Programas Culturales · Intervencion Socio Cultural · Seminario de Profundización en Gestión Socio-Cultural",
+     "nombre": "Cristian Sabaz",
+     "orden": 13
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 30,
+     "materias": "Análisis de políticas culturales",
+     "nombre": "Sandra Dall’Asta",
+     "orden": 14
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 31,
+     "materias": "Lenguajes artísticos",
+     "nombre": "Pedro Montagna",
+     "orden": 15
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 32,
+     "materias": "Seminario de Profundización en el Análisis Socio-Cultural",
+     "nombre": "Denise Rosenfeld",
+     "orden": 16
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 33,
+     "materias": "Comunicación Social",
+     "nombre": "Gustavo Chapur",
+     "orden": 17
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 34,
+     "materias": "Herramientas Informáticas",
+     "nombre": "Juan Liendro",
+     "orden": 18
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 35,
+     "materias": "Legislación Cultural Comparada",
+     "nombre": "Carolina Vivas Ferreyra",
+     "orden": 19
+    },
+    {
+     "activo": true,
+     "carrera_id": 5,
+     "fuente": "Cultura_docentes.pdf (Drive IFTS 12), cargado en la V1 como deploy/contenido_inicial.json; la fuente no indica año",
+     "id": 36,
+     "materias": "Problemática de la participación y toma de Decisiones",
+     "nombre": "Pablo Rodríguez Massena",
+     "orden": 20
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 20,
+   "total_pages": 1
+  }
+ },
+ "/documentos?carrera_id=1&page=1&seccion=carreras&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 1,
+      "nombre_original": "plan-as.pdf",
+      "sha256": "c0f09dbe79e4540f03ec4745cdf9bd08292bc51fbfa8d542a2d198e9f7218003",
+      "tamano_bytes": 368984,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/1-plan-as.pdf"
+     },
+     "archivo_id": 1,
+     "carrera_id": 1,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos)",
+     "id": 1,
+     "orden": 1,
+     "plan_estudio_id": 1,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/1-plan-as.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 2,
+      "nombre_original": "resolucion-as.pdf",
+      "sha256": "ca2dd65043bb8849b25b4b2ad75c0d8b6b57a18a041c82eaa3cf498f6225048a",
+      "tamano_bytes": 157912,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/2-resolucion-as.pdf"
+     },
+     "archivo_id": 2,
+     "carrera_id": 1,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (AS_resolucion.pdf). Número 6336/23 a verificar (AF).",
+     "id": 2,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución de aprobación del plan",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/2-resolucion-as.pdf",
+     "url_externa": null
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 2,
+   "total_pages": 1
+  }
+ },
+ "/documentos?carrera_id=2&page=1&seccion=carreras&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 3,
+      "nombre_original": "plan-cdia.pdf",
+      "sha256": "b541dfc88cf644f4227a9ae42a05c2ff8dbbdffa719853cf15e1def4979e98a3",
+      "tamano_bytes": 922031,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/3-plan-cdia.pdf"
+     },
+     "archivo_id": 3,
+     "carrera_id": 2,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos)",
+     "id": 3,
+     "orden": 1,
+     "plan_estudio_id": 2,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/3-plan-cdia.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 4,
+      "nombre_original": "resolucion-cdia.pdf",
+      "sha256": "fad05f7832ef189f0fcda550915e1c56ac7c8207d731ab93900d6b5889aebd76",
+      "tamano_bytes": 193119,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/4-resolucion-cdia.pdf"
+     },
+     "archivo_id": 4,
+     "carrera_id": 2,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (CDIA_resolucion.pdf)",
+     "id": 4,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución de aprobación del plan",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/4-resolucion-cdia.pdf",
+     "url_externa": null
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 2,
+   "total_pages": 1
+  }
+ },
+ "/documentos?carrera_id=3&page=1&seccion=carreras&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 5,
+      "nombre_original": "plan-ap.pdf",
+      "sha256": "3fa8a2a509e5f6df5db63e178292f0baaf89c41809e0c4f1ab46c9043b501f29",
+      "tamano_bytes": 694407,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/5-plan-ap.pdf"
+     },
+     "archivo_id": 5,
+     "carrera_id": 3,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos). Plan nuevo; no mezclar con el de 1995.",
+     "id": 5,
+     "orden": 1,
+     "plan_estudio_id": 3,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios 2025",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/5-plan-ap.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 6,
+      "nombre_original": "resolucion-ap-2025.pdf",
+      "sha256": "d94e380ff7c7e5493963952bc4c73759361e6bd9adb65124fd4a72ad0d7173da",
+      "tamano_bytes": 157554,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/6-resolucion-ap-2025.pdf"
+     },
+     "archivo_id": 6,
+     "carrera_id": 3,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (AP_resolucion_2025.pdf). El número de resolución no figura en el texto: a confirmar.",
+     "id": 6,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución de aprobación del plan 2025 (EX-2025-42215383-GCABA-SSPIE)",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/6-resolucion-ap-2025.pdf",
+     "url_externa": null
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 2,
+   "total_pages": 1
+  }
+ },
+ "/documentos?carrera_id=4&page=1&seccion=carreras&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 8,
+      "nombre_original": "plan-gp.pdf",
+      "sha256": "6dd2fd81dfa5e8912d1d38ab6c9226b7e24fa4bab0af0911d21f3497552d1c61",
+      "tamano_bytes": 211490,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/8-plan-gp.pdf"
+     },
+     "archivo_id": 8,
+     "carrera_id": 4,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos)",
+     "id": 8,
+     "orden": 1,
+     "plan_estudio_id": 4,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/8-plan-gp.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 8,
+      "nombre_original": "plan-gp.pdf",
+      "sha256": "6dd2fd81dfa5e8912d1d38ab6c9226b7e24fa4bab0af0911d21f3497552d1c61",
+      "tamano_bytes": 211490,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/8-plan-gp.pdf"
+     },
+     "archivo_id": 8,
+     "carrera_id": 4,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "El PDF del plan contiene la resolución de aprobación (19/07/2005).",
+     "id": 9,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución 2408-SED-2005 (incluida en el documento del plan)",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/8-plan-gp.pdf",
+     "url_externa": null
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 2,
+   "total_pages": 1
+  }
+ },
+ "/documentos?carrera_id=5&page=1&seccion=carreras&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 9,
+      "nombre_original": "plan-cultura.pdf",
+      "sha256": "0beb051f2d5f9a5623908549f2cd4474ca0592ae528305a0de017e85a3759f2e",
+      "tamano_bytes": 3720869,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/9-plan-cultura.pdf"
+     },
+     "archivo_id": 9,
+     "carrera_id": 5,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos)",
+     "id": 10,
+     "orden": 1,
+     "plan_estudio_id": 5,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/9-plan-cultura.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 9,
+      "nombre_original": "plan-cultura.pdf",
+      "sha256": "0beb051f2d5f9a5623908549f2cd4474ca0592ae528305a0de017e85a3759f2e",
+      "tamano_bytes": 3720869,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/9-plan-cultura.pdf"
+     },
+     "archivo_id": 9,
+     "carrera_id": 5,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "El PDF del plan contiene la resolución de aprobación (enero de 2009); número a confirmar.",
+     "id": 11,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución de aprobación (incluida en el documento del plan, 2009)",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/9-plan-cultura.pdf",
+     "url_externa": null
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 2,
+   "total_pages": 1
+  }
+ },
+ "/documentos?page=1&seccion=carreras&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 1,
+      "nombre_original": "plan-as.pdf",
+      "sha256": "c0f09dbe79e4540f03ec4745cdf9bd08292bc51fbfa8d542a2d198e9f7218003",
+      "tamano_bytes": 368984,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/1-plan-as.pdf"
+     },
+     "archivo_id": 1,
+     "carrera_id": 1,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos)",
+     "id": 1,
+     "orden": 1,
+     "plan_estudio_id": 1,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/1-plan-as.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 3,
+      "nombre_original": "plan-cdia.pdf",
+      "sha256": "b541dfc88cf644f4227a9ae42a05c2ff8dbbdffa719853cf15e1def4979e98a3",
+      "tamano_bytes": 922031,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/3-plan-cdia.pdf"
+     },
+     "archivo_id": 3,
+     "carrera_id": 2,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos)",
+     "id": 3,
+     "orden": 1,
+     "plan_estudio_id": 2,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/3-plan-cdia.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 5,
+      "nombre_original": "plan-ap.pdf",
+      "sha256": "3fa8a2a509e5f6df5db63e178292f0baaf89c41809e0c4f1ab46c9043b501f29",
+      "tamano_bytes": 694407,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/5-plan-ap.pdf"
+     },
+     "archivo_id": 5,
+     "carrera_id": 3,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos). Plan nuevo; no mezclar con el de 1995.",
+     "id": 5,
+     "orden": 1,
+     "plan_estudio_id": 3,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios 2025",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/5-plan-ap.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 8,
+      "nombre_original": "plan-gp.pdf",
+      "sha256": "6dd2fd81dfa5e8912d1d38ab6c9226b7e24fa4bab0af0911d21f3497552d1c61",
+      "tamano_bytes": 211490,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/8-plan-gp.pdf"
+     },
+     "archivo_id": 8,
+     "carrera_id": 4,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos)",
+     "id": 8,
+     "orden": 1,
+     "plan_estudio_id": 4,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/8-plan-gp.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 9,
+      "nombre_original": "plan-cultura.pdf",
+      "sha256": "0beb051f2d5f9a5623908549f2cd4474ca0592ae528305a0de017e85a3759f2e",
+      "tamano_bytes": 3720869,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/9-plan-cultura.pdf"
+     },
+     "archivo_id": 9,
+     "carrera_id": 5,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (copia V1 public/documentos)",
+     "id": 10,
+     "orden": 1,
+     "plan_estudio_id": 5,
+     "seccion": "carreras",
+     "tipo": "plan",
+     "titulo": "Plan de estudios",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/9-plan-cultura.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 2,
+      "nombre_original": "resolucion-as.pdf",
+      "sha256": "ca2dd65043bb8849b25b4b2ad75c0d8b6b57a18a041c82eaa3cf498f6225048a",
+      "tamano_bytes": 157912,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/2-resolucion-as.pdf"
+     },
+     "archivo_id": 2,
+     "carrera_id": 1,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (AS_resolucion.pdf). Número 6336/23 a verificar (AF).",
+     "id": 2,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución de aprobación del plan",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/2-resolucion-as.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 4,
+      "nombre_original": "resolucion-cdia.pdf",
+      "sha256": "fad05f7832ef189f0fcda550915e1c56ac7c8207d731ab93900d6b5889aebd76",
+      "tamano_bytes": 193119,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/4-resolucion-cdia.pdf"
+     },
+     "archivo_id": 4,
+     "carrera_id": 2,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (CDIA_resolucion.pdf)",
+     "id": 4,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución de aprobación del plan",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/4-resolucion-cdia.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 6,
+      "nombre_original": "resolucion-ap-2025.pdf",
+      "sha256": "d94e380ff7c7e5493963952bc4c73759361e6bd9adb65124fd4a72ad0d7173da",
+      "tamano_bytes": 157554,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/6-resolucion-ap-2025.pdf"
+     },
+     "archivo_id": 6,
+     "carrera_id": 3,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 · Info Carreras (AP_resolucion_2025.pdf). El número de resolución no figura en el texto: a confirmar.",
+     "id": 6,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución de aprobación del plan 2025 (EX-2025-42215383-GCABA-SSPIE)",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/6-resolucion-ap-2025.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 8,
+      "nombre_original": "plan-gp.pdf",
+      "sha256": "6dd2fd81dfa5e8912d1d38ab6c9226b7e24fa4bab0af0911d21f3497552d1c61",
+      "tamano_bytes": 211490,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/8-plan-gp.pdf"
+     },
+     "archivo_id": 8,
+     "carrera_id": 4,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "El PDF del plan contiene la resolución de aprobación (19/07/2005).",
+     "id": 9,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución 2408-SED-2005 (incluida en el documento del plan)",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/8-plan-gp.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 9,
+      "nombre_original": "plan-cultura.pdf",
+      "sha256": "0beb051f2d5f9a5623908549f2cd4474ca0592ae528305a0de017e85a3759f2e",
+      "tamano_bytes": 3720869,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/9-plan-cultura.pdf"
+     },
+     "archivo_id": 9,
+     "carrera_id": 5,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "El PDF del plan contiene la resolución de aprobación (enero de 2009); número a confirmar.",
+     "id": 11,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "carreras",
+     "tipo": "resolucion",
+     "titulo": "Resolución de aprobación (incluida en el documento del plan, 2009)",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/9-plan-cultura.pdf",
+     "url_externa": null
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 10,
+   "total_pages": 1
+  }
+ },
+ "/documentos?page=1&seccion=docentes&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/documentos?page=1&seccion=estudiantes&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/documentos?page=1&seccion=ingresantes&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/documentos?page=1&seccion=institucional&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 10,
+      "nombre_original": "codigo-de-convivencia.pdf",
+      "sha256": "d928aff8fec6b503bb576db0c734127fbe45ccae379669884eb0838b776d8026",
+      "tamano_bytes": 134047,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/10-codigo-de-convivencia.pdf"
+     },
+     "archivo_id": 10,
+     "carrera_id": null,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 (Codigo_convivencia.pdf)",
+     "id": 12,
+     "orden": 1,
+     "plan_estudio_id": null,
+     "seccion": "institucional",
+     "tipo": "normativa",
+     "titulo": "Código de Convivencia del IFTS N°12",
+     "updated_at": "2026-11-26T00:32:38",
+     "url": "./archivos/10-codigo-de-convivencia.pdf",
+     "url_externa": null
+    },
+    {
+     "activo": true,
+     "archivo": {
+      "created_at": "2026-11-16T16:25:22",
+      "id": 11,
+      "nombre_original": "resolucion-rectoria-3-2025.pdf",
+      "sha256": "0a52cb5aa242118f510b707e52be285e9f46d0b786b99d62e7d2e5b57bdf42c4",
+      "tamano_bytes": 1083206,
+      "tipo_mime": "application/pdf",
+      "url": "./archivos/11-resolucion-rectoria-3-2025.pdf"
+     },
+     "archivo_id": 11,
+     "carrera_id": null,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "fecha_actualizacion": null,
+     "fuente": "Drive IFTS 12 (Resolucion_rectoria_3_2025.pdf, 1/7/2025)",
+     "id": 13,
+     "orden": 2,
+     "plan_estudio_id": null,
+     "seccion": "institucional",
+     "tipo": "normativa",
+     "titulo": "Resolución de Rectoría IFTS 12 N.º 3/2025 (Régimen de Convivencia)",
+     "updated_at": "2026-11-16T16:25:22",
+     "url": "./archivos/11-resolucion-rectoria-3-2025.pdf",
+     "url_externa": null
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 2,
+   "total_pages": 1
+  }
+ },
+ "/documentos?page=1&seccion=tramites&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/documentos?page=1&seccion=tutorias&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/faqs?page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Carga inicial V1 (deploy/contenido_inicial.json)",
+     "id": 1,
+     "orden": 1,
+     "pregunta": "¿Cómo accedo al Campus Virtual?",
+     "respuesta": "Para acceder al contenido de las asignaturas en las que te inscribiste, ingresá al Moodle del instituto: https://ifts12online.com.ar/login/index.php"
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Carga inicial V1 (deploy/contenido_inicial.json)",
+     "id": 2,
+     "orden": 2,
+     "pregunta": "¿Cómo me presento a una mesa de examen?",
+     "respuesta": "Las inscripciones se gestionan exclusivamente por SIU-Guaraní, dentro de los períodos establecidos por el calendario académico. Conservá tu constancia de inscripción. Las materias de las tecnicaturas del instituto no se pueden rendir en condición de libre."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Carga inicial V1 (deploy/contenido_inicial.json)",
+     "id": 4,
+     "orden": 4,
+     "pregunta": "¿Cómo mantengo la condición de regularidad?",
+     "respuesta": "Se exige un mínimo del 75% de asistencia a las clases presenciales y sincrónicas, y la aprobación de los trabajos integradores o parciales con nota 4 o superior para regularizar, o 7 o superior para promocionar, según la materia."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Carga inicial V1 (deploy/contenido_inicial.json)",
+     "id": 5,
+     "orden": 5,
+     "pregunta": "¿Qué es el SIU?",
+     "respuesta": "SIU Guaraní es el sistema de autogestión académica. Permite inscribirte a las cursadas y a las mesas de exámenes, consultar tu historia académica y revisar el avance del plan de estudios. Acceso: https://guarani-autogestionagencia.bue.edu.ar/."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026). «Analista de Sistemas» se escribió con el nombre oficial de la carrera.",
+     "id": 10,
+     "orden": 10,
+     "pregunta": "¿Cuál es el horario de cursada?",
+     "respuesta": "El horario depende de la tecnicatura que elijas:\n• Turno mañana: Tecnicatura Superior en Gestión Parlamentaria, de 9:00 a 13:00 h.\n• Turno vespertino: Tecnicaturas Superiores en Análisis de Sistemas, Ciencia de Datos e Inteligencia Artificial, Administración y Gestión de Políticas Culturales y Administración Pública, de 18:30 a 22:30 h."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026)",
+     "id": 11,
+     "orden": 11,
+     "pregunta": "¿Cuál es la modalidad de cursada?",
+     "respuesta": "La modalidad depende de cada carrera y figura en su ficha, junto con el turno y el horario. En las carreras con modalidad híbrida se combinan clases presenciales y virtuales: las actividades virtuales pueden ser sincrónicas (en tiempo real) o asincrónicas (con actividades y materiales en el campus institucional). La modalidad de Gestión Parlamentaria está a confirmar por el instituto."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026)",
+     "id": 12,
+     "orden": 12,
+     "pregunta": "¿Cómo puedo contactar a los docentes?",
+     "respuesta": "Podés comunicarte directamente con tus docentes a través de la casilla de mensajes del campus institucional. Si tu consulta puede ser de interés para otros compañeros, también podés utilizar los foros disponibles en la página principal de cada asignatura."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026). Se omitió «seguí la siguiente ruta: [INSERTAR RUTA]» hasta recibir la ruta del SIU.",
+     "id": 14,
+     "orden": 14,
+     "pregunta": "¿Cómo me inscribo para cursar una materia?",
+     "respuesta": "La inscripción a materias está habilitada únicamente durante los períodos establecidos en el calendario académico. Para inscribirte, ingresá al SIU-Guaraní.\nUna vez realizada la inscripción, descargá y conservá la constancia correspondiente, ya que el área administrativa puede solicitarla.\nSi tenés algún inconveniente durante el proceso, podés comunicarte con la Bedelía de tu carrera para recibir asistencia, siempre que el período de inscripción continúe abierto."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026)",
+     "id": 15,
+     "orden": 15,
+     "pregunta": "¿Puedo inscribirme a una materia si todavía adeudo correlativas?",
+     "respuesta": "Podés inscribirte a una materia adeudando correlativas únicamente cuando hayas regularizado la cursada de las materias correlativas correspondientes, de acuerdo con las disposiciones del plan de estudios y la normativa académica vigente."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026). Se omitió «seguí la siguiente ruta: [INSERTAR RUTA]» hasta recibir la ruta del SIU.",
+     "id": 16,
+     "orden": 16,
+     "pregunta": "¿Cómo me inscribo a los exámenes finales?",
+     "respuesta": "La inscripción a exámenes finales está habilitada únicamente durante los períodos establecidos en el calendario académico. Para realizarla, ingresá al SIU-Guaraní.\nUna vez completada la inscripción, descargá y conservá la constancia, ya que el área administrativa puede solicitarla el día del examen.\nSi tenés algún inconveniente durante el proceso, podés comunicarte con la Bedelía de tu carrera para recibir asistencia, siempre que el período de inscripción continúe abierto."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Pregunta sumada por Emilio (v2, 18/11/2026); texto del canal: Revisión de Edith (Edith_revision.docx, 13/11/2026); horario: Minuta de la reunión con Edith, 25/11/2026",
+     "id": 20,
+     "orden": 20,
+     "pregunta": "¿Cómo me comunico con la Bedelía de mi carrera?",
+     "respuesta": "Podés acercarte al instituto (Misiones 26, CABA) en el horario de atención presencial: lunes a viernes de 18:30 a 22:30 h. Los correos de Bedelía de cada carrera se publican cuando el instituto los confirme.\nEste canal está destinado exclusivamente a consultas administrativas y a la solicitud de información u orientación sobre trámites estudiantiles."
+    },
+    {
+     "activo": true,
+     "categoria": "estudiantes",
+     "fuente": "Modificaciones de Edith (25/11/2026), Alumnos, punto 3. Texto literal adaptado al voseo del sitio.",
+     "id": 21,
+     "orden": 21,
+     "pregunta": "¿Cuáles son las condiciones para promocionar una materia?",
+     "respuesta": "Para promocionar directamente una materia sin necesidad de rendir un examen final, debés obtener como mínimo 7 (siete) en cada una de las instancias de evaluación. Es decir que, aunque el promedio entre las instancias evaluativas sea mayor a 7 (siete), si una de ellas es inferior a esa calificación, tendrás la condición de regular pero deberás rendir un examen final para aprobar definitivamente esa materia."
+    },
+    {
+     "activo": true,
+     "categoria": "ingresantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026). Se omitió «[INSERTAR ENLACE AL INSTRUCTIVO]» hasta recibirlo.",
+     "id": 6,
+     "orden": 1,
+     "pregunta": "¿Cómo puedo inscribirme en una de las tecnicaturas del IFTS N°12?",
+     "respuesta": "La inscripción se realiza a través del sitio web del Gobierno de la Ciudad de Buenos Aires, en la sección de Educación Técnica Superior, mediante el sistema de preinscripción de la Agencia de Aprendizaje a lo Largo de la Vida."
+    },
+    {
+     "activo": true,
+     "categoria": "ingresantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026)",
+     "id": 7,
+     "orden": 2,
+     "pregunta": "¿Qué requisitos necesito para preinscribirme?",
+     "respuesta": "Para realizar la preinscripción, necesitás contar con:\n• Título secundario o certificado de título en trámite vigente. Si terminaste el secundario en el extranjero, también deberás presentar la convalidación de tu título.\n• DNI argentino. En caso de estudiantes extranjeros, pasaporte o documentación equivalente, según corresponda."
+    },
+    {
+     "activo": true,
+     "categoria": "ingresantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026). Se omitió «[INSERTAR ENLACE A LA PREINSCRIPCIÓN]» hasta recibirlo.",
+     "id": 8,
+     "orden": 3,
+     "pregunta": "¿Dónde puedo realizar la preinscripción?",
+     "respuesta": "La preinscripción se realiza exclusivamente de manera online, a través del portal de inscripciones del Gobierno de la Ciudad de Buenos Aires."
+    },
+    {
+     "activo": true,
+     "categoria": "ingresantes",
+     "fuente": "Revisión de Edith Olmedo Carmona (Revisión pagina IFTS.docx, Drive IFTS 12, 13/11/2026). Ubicación en Ingresantes propuesta por Cruce AF «Pendientes + devolución de Edith» (13/11/2026)",
+     "id": 9,
+     "orden": 4,
+     "pregunta": "¿Los títulos del IFTS N°12 tienen validez en todo el territorio nacional?",
+     "respuesta": "Sí. Los títulos de Técnico/a Superior expedidos por los Institutos de Formación Técnica Superior (IFTS) cuentan con reconocimiento oficial y validez nacional, de acuerdo con la normativa educativa vigente."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites",
+     "fuente": "Procedimiento: Revisión de Edith (Edith_revision.docx, 13/11/2026). Plazo en revisión: 7 días hábiles (Edith 13/11) frente a 48 h hábiles (Documento ALUMNOS del instituto (Drive IFTS 12, 22/10/2026))",
+     "id": 22,
+     "orden": 1,
+     "pregunta": "Constancia de examen",
+     "respuesta": "Pedí la ficha de la constancia en el sector de Administración del instituto (el archivo para descargar e imprimir se publica en esta sección cuando el instituto lo envíe).\nEl día del examen, una vez finalizada la instancia de evaluación, entregale la constancia a tu docente para que la firme. Luego, presentala en Recepción para completar la firma de las autoridades institucionales.\nEl plazo para retirarla está a confirmar por el instituto: las indicaciones recibidas no coinciden."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites",
+     "fuente": "Solicitud por SIU: Revisión de Edith (Edith_revision.docx, 13/11/2026) y Documento ALUMNOS del instituto (Drive IFTS 12, 22/10/2026). Retiro y plazo en revisión: firma en Bedelía (Edith 13/11), retiro a las 72 h hábiles (ALUMNOS) y descarga digital (ALUMNOS, SIU)",
+     "id": 23,
+     "orden": 2,
+     "pregunta": "Constancia de alumno regular",
+     "respuesta": "Se solicita a través del SIU Guaraní.\nCómo se completa el trámite (impresión y firma en el instituto o descarga digital) y en qué plazo está a confirmar por el instituto."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites",
+     "fuente": "Revisión de Edith (Edith_revision.docx, 13/11/2026) (formulario y correo pendientes)",
+     "id": 24,
+     "orden": 3,
+     "pregunta": "Pases",
+     "respuesta": "Si querés continuar tus estudios en otro instituto, podés solicitar un pase siempre que se trate de la misma tecnicatura y del mismo plan de estudios.\nPara iniciar el trámite vas a necesitar una constancia de vacante disponible emitida por el instituto al que querés trasladarte y la solicitud de pase completa. El formulario de solicitud y el correo al que se envía se publican cuando el instituto los confirme.\nImportante: el trámite puede demorar varios meses y no puede gestionarse durante los períodos de exámenes finales. Únicamente se reconocen las materias aprobadas (con examen final acreditado)."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites",
+     "fuente": "Revisión de Edith (Edith_revision.docx, 13/11/2026)",
+     "id": 25,
+     "orden": 4,
+     "pregunta": "Equivalencias",
+     "respuesta": "Debés contar con el programa de la materia aprobada y la constancia de materias aprobadas de la institución de origen. Para iniciar el trámite, escribí a equivalencias.ifts12@gmail.com."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites",
+     "fuente": "Modificaciones de Edith, 25/11/2026 (texto pendiente)",
+     "id": 26,
+     "orden": 5,
+     "pregunta": "Becas",
+     "respuesta": "Tipos, requisitos y procedimiento: información a confirmar por el instituto."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites",
+     "fuente": "Modificaciones de Edith, 25/11/2026 (texto pendiente)",
+     "id": 27,
+     "orden": 6,
+     "pregunta": "Boleto estudiantil",
+     "respuesta": "Cómo tramitarlo para colectivos y subte: información a confirmar por el instituto."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites",
+     "fuente": "Modificaciones de Edith, 25/11/2026 (texto pendiente)",
+     "id": 28,
+     "orden": 7,
+     "pregunta": "Trámite de título",
+     "respuesta": "Procedimiento de solicitud del título: información a confirmar por el instituto."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites_docentes",
+     "fuente": "Propuesta de Emilio (v2, 18/11/2026): Apto Médico",
+     "id": 29,
+     "orden": 1,
+     "pregunta": "Solicitud de Apto Médico",
+     "respuesta": "1. Pedí el turno por MiBA con tu cuenta @bue.\n2. Hacelo con 96 horas de anticipación como mínimo.\n3. El día del examen llevá los requisitos que indica el instructivo.\n4. El plazo es de 60 días desde la toma de posesión.\nConsultas: turno.aptodoc@bue.edu.ar\nEl instructivo completo (PDF del GCBA) y el enlace oficial de MiBA se publican cuando el instituto los confirme."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites_docentes",
+     "fuente": "Estructura de Docentes del sitio validada por Edith (13/11/2026); contenido pendiente del instituto",
+     "id": 30,
+     "orden": 2,
+     "pregunta": "Cronograma presencialidad / virtualidad",
+     "respuesta": "Distribución de clases presenciales y virtuales: información a confirmar por el instituto."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites_docentes",
+     "fuente": "Estructura de Docentes del sitio validada por Edith (13/11/2026); contenido pendiente del instituto",
+     "id": 31,
+     "orden": 3,
+     "pregunta": "Declaración jurada (DDJJ)",
+     "respuesta": "Instructivo o enlace para completar la DDJJ: información a confirmar por el instituto."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites_docentes",
+     "fuente": "Estructura de Docentes del sitio validada por Edith (13/11/2026); contenido pendiente del instituto",
+     "id": 32,
+     "orden": 4,
+     "pregunta": "Licencias médicas",
+     "respuesta": "Instructivo y enlace para cargar licencias médicas: información a confirmar por el instituto."
+    },
+    {
+     "activo": true,
+     "categoria": "tramites_docentes",
+     "fuente": "Estructura de Docentes del sitio validada por Edith (13/11/2026); contenido pendiente del instituto",
+     "id": 33,
+     "orden": 5,
+     "pregunta": "Oferta de cargos de IFTS",
+     "respuesta": "Oferta de cargos docentes de los Institutos de Formación Técnica Superior: información a confirmar por el instituto."
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 28,
+   "total_pages": 1
+  }
+ },
+ "/materias?page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 106,
+     "nombre": "Administración Financiera y Presupuestaria",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 105,
+     "nombre": "Administración de Recursos Humanos",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 63,
+     "nombre": "Administración pública argentina",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Gamarra",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "martin.gamarra@bue.edu.ar",
+       "foto_url": null,
+       "id": 3,
+       "nombre": "Martín",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 3,
+     "nombre": "Administración y Gestión de Bases de Datos",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 71,
+     "nombre": "Administración y gestión de recursos humanos en el sector público",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "De Vas",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "pablo.devas@bue.edu.ar",
+       "foto_url": null,
+       "id": 10,
+       "nombre": "Pablo",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 10,
+     "nombre": "Análisis de Sistemas",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 68,
+     "nombre": "Análisis de datos, estadística e IA aplicada",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 51,
+     "nombre": "Análisis de la realidad política",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 101,
+     "nombre": "Análisis de la sociedad contemporánea",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Dall’Asta",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "sandra.dall@bue.edu.ar",
+       "foto_url": null,
+       "id": 30,
+       "nombre": "Sandra",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 41,
+     "nombre": "Análisis de políticas culturales",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 98,
+     "nombre": "Análisis de políticas públicas",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Liendro",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "juan.liendro@bue.edu.ar",
+       "foto_url": null,
+       "id": 12,
+       "nombre": "Juan",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 23,
+     "nombre": "Arquitectura de Sistemas en la Nube",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "De Vas",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "pablo.devas@bue.edu.ar",
+       "foto_url": null,
+       "id": 10,
+       "nombre": "Pablo",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 22,
+     "nombre": "Aseguramiento de Calidad de los Sistemas",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 96,
+     "nombre": "Calidad y transparencia en la gestión pública",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 80,
+     "nombre": "Ciencia de Datos",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 76,
+     "nombre": "Comunicación",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Chapur",
+       "created_at": "2026-10-31T05:11:37",
+       "descripcion": null,
+       "email": "gustavo.chapur@bue.edu.ar",
+       "foto_url": null,
+       "id": 33,
+       "nombre": "Gustavo",
+       "updated_at": "2026-10-31T05:11:37"
+      }
+     ],
+     "id": 46,
+     "nombre": "Comunicación Social",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Sanguinetti",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "mariam.sanchez@bue.edu.ar",
+       "foto_url": null,
+       "id": 25,
+       "nombre": "Mercedes",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 33,
+     "nombre": "Conducción de Equipos de Trabajo",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 65,
+     "nombre": "Contabilidad gubernamental",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 69,
+     "nombre": "Contrataciones públicas",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Chebitelli",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "natalia.chebitelli@bue.edu.ar",
+       "foto_url": null,
+       "id": 28,
+       "nombre": "Natalia",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 37,
+     "nombre": "Creatividad en la Gestión Cultural",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Fernández Ezcurra",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "ja.fernandez@bue.edu.ar",
+       "foto_url": null,
+       "id": 23,
+       "nombre": "Javier",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 31,
+     "nombre": "Derecho Administrativo",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 95,
+     "nombre": "Derecho Parlamentario",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 54,
+     "nombre": "Derecho constitucional",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Moya",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "gustavo.moya@bue.edu.ar",
+       "foto_url": null,
+       "id": 5,
+       "nombre": "Gustavo",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 5,
+     "nombre": "Desarrollo de Sistemas Orientado a Objetos",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 78,
+     "nombre": "Desarrollo de Sistemas de Inteligencia Artificial",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Liendro",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "juan.liendro@bue.edu.ar",
+       "foto_url": null,
+       "id": 12,
+       "nombre": "Juan",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 13,
+     "nombre": "Diseño e Implementación de Pruebas de Software",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Gutierrez",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "miguel.gutierrez@bue.edu.ar",
+       "foto_url": null,
+       "id": 22,
+       "nombre": "Miguel",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 30,
+     "nombre": "Economía",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Marcos",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "ma.marcos@bue.edu.ar",
+       "foto_url": null,
+       "id": 20,
+       "nombre": "Florencia",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 28,
+     "nombre": "Elementos de Antropología Cultural",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Villar",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "claudia.villar@bue.edu.ar",
+       "foto_url": null,
+       "id": 2,
+       "nombre": "Claudia",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 2,
+     "nombre": "Elementos de Análisis Matemático",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 64,
+     "nombre": "Elementos de Derecho administrativo",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Sanguinetti",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "mariam.sanchez@bue.edu.ar",
+       "foto_url": null,
+       "id": 25,
+       "nombre": "Mercedes",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 38,
+     "nombre": "Elementos de Diagnóstico Cultural",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "De Simone",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "daniel.desimone@bue.edu.ar",
+       "foto_url": null,
+       "id": 27,
+       "nombre": "Daniel",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 35,
+     "nombre": "Estado y Administración Pública",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 103,
+     "nombre": "Estadística",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 77,
+     "nombre": "Estadística y Probabilidades para Gestión de Datos",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Suárez",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "andres.suarez@bue.edu.ar",
+       "foto_url": null,
+       "id": 6,
+       "nombre": "Andrés",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 6,
+     "nombre": "Estadísticas y Probabilidades para el Análisis de Sistemas",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Muciaccia",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "jua.muciaccia@bue.edu.ar",
+       "foto_url": null,
+       "id": 26,
+       "nombre": "Juan Facundo",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 34,
+     "nombre": "Formación de las Culturas Latinoamericanas y Argentinas",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Baroni",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "sofia.baroni@bue.edu.ar",
+       "foto_url": null,
+       "id": 24,
+       "nombre": "Sofia",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 32,
+     "nombre": "Formulación y Evaluación de Proyectos",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 112,
+     "nombre": "Fundamentos de Ciencia Política",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Helguero",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "alfredo.helguero@bue.edu.ar",
+       "foto_url": null,
+       "id": 18,
+       "nombre": "Alfredo",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 26,
+     "nombre": "Fundamentos de Ciencias Políticas",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 99,
+     "nombre": "Geografía económica",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 73,
+     "nombre": "Geopolítica, Transparencia y Acceso a la Información",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Liendro",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "juan.liendro@bue.edu.ar",
+       "foto_url": null,
+       "id": 12,
+       "nombre": "Juan",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 17,
+     "nombre": "Gestión de Proyectos",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Chebitelli",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "natalia.chebitelli@bue.edu.ar",
+       "foto_url": null,
+       "id": 28,
+       "nombre": "Natalia",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 40,
+     "nombre": "Gestión y Producción de Industrias Culturales",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Sabaz",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "cristian.sabaz@bue.edu.ar",
+       "foto_url": null,
+       "id": 29,
+       "nombre": "Cristian",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 39,
+     "nombre": "Gestión y Producción de Servicios y Programas Culturales",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:37",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Liendro",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "juan.liendro@bue.edu.ar",
+       "foto_url": null,
+       "id": 12,
+       "nombre": "Juan",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 47,
+     "nombre": "Herramientas Informáticas",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:37"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 94,
+     "nombre": "Historia Parlamentaria Argentina",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 92,
+     "nombre": "Historia de las Instituciones Políticas Argentinas",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 104,
+     "nombre": "Informática Legislativa",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Arellano",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "matias.arellano@bue.edu.ar",
+       "foto_url": null,
+       "id": 7,
+       "nombre": "Matías",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 11,
+     "nombre": "Ingeniería de Software",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Sambuelli",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "romina.sambuelli@bue.edu.ar",
+       "foto_url": null,
+       "id": 8,
+       "nombre": "Romina",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 8,
+     "nombre": "Inglés",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Sabaz",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "cristian.sabaz@bue.edu.ar",
+       "foto_url": null,
+       "id": 29,
+       "nombre": "Cristian",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 44,
+     "nombre": "Intervencion Socio Cultural",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 114,
+     "nombre": "Intervención sociocultural",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 93,
+     "nombre": "Introducción a las Ciencias Políticas",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:37",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Vivas Ferreyra",
+       "created_at": "2026-10-31T05:11:37",
+       "descripcion": null,
+       "email": null,
+       "foto_url": null,
+       "id": 34,
+       "nombre": "Carolina",
+       "updated_at": "2026-10-31T05:11:37"
+      }
+     ],
+     "id": 48,
+     "nombre": "Legislación Cultural Comparada",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:37"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Montagna",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "pedro.montagna@bue.edu.ar",
+       "foto_url": null,
+       "id": 31,
+       "nombre": "Pedro",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 42,
+     "nombre": "Lenguajes artísticos",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Ortona",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "oscar.ortona@bue.edu.ar",
+       "foto_url": null,
+       "id": 16,
+       "nombre": "Oscar",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 21,
+     "nombre": "Liderazgo y Gestión de Equipos",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "González",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "rau.gonzalez@bue.edu.ar",
+       "foto_url": null,
+       "id": 4,
+       "nombre": "Raúl",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 4,
+     "nombre": "Lógica Computacional",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Gutierrez",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "miguel.gutierrez@bue.edu.ar",
+       "foto_url": null,
+       "id": 22,
+       "nombre": "Miguel",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 43,
+     "nombre": "Macroeconomía",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 59,
+     "nombre": "Matemática aplicada a la administración pública",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 56,
+     "nombre": "Metodología de investigación en la administración pública",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 62,
+     "nombre": "Microeconomía",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Arellano",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "matias.arellano@bue.edu.ar",
+       "foto_url": null,
+       "id": 7,
+       "nombre": "Matías",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 7,
+     "nombre": "Modelado y Diseño de Software",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 83,
+     "nombre": "Modelizado de Minería de Datos",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 79,
+     "nombre": "PP I: Aproximación al Campo Laboral",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 82,
+     "nombre": "PP II: Modelizado de Sistemas de IA",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 85,
+     "nombre": "PP III: Análisis y Exploración de Datos",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 88,
+     "nombre": "PP IV: Proyecto Integrador",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 60,
+     "nombre": "PP: Análisis de planes, programas y proyectos de gestión pública",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 70,
+     "nombre": "PP: Diagnóstico y elaboración de planes, programas y proyectos de gestión pública",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 117,
+     "nombre": "PP: Elementos de diagnóstico cultural",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 75,
+     "nombre": "PP: Evaluación de planes, programas y proyectos de gestión pública",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 119,
+     "nombre": "PP: Gestión y producción de industrias culturales",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 118,
+     "nombre": "PP: Gestión y producción de servicios y programas culturales",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 110,
+     "nombre": "PP: Taller de Gestión Administrativa",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 111,
+     "nombre": "PP: Taller de Gestión Parlamentaria",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 109,
+     "nombre": "PP: Teoría y Práctica de Organización y Gestión",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Derderian",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "veronica.derderian@bue.edu.ar",
+       "foto_url": null,
+       "id": 9,
+       "nombre": "Verónica",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 9,
+     "nombre": "PPI: Aproximación al Campo Laboral",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "González",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "rau.gonzalez@bue.edu.ar",
+       "foto_url": null,
+       "id": 4,
+       "nombre": "Raúl",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 14,
+     "nombre": "PPII: Relevamiento de Requerimientos de Usuario",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Moya",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "gustavo.moya@bue.edu.ar",
+       "foto_url": null,
+       "id": 5,
+       "nombre": "Gustavo",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 19,
+     "nombre": "PPIII: Diseño y Arquitectura de Sistemas",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [],
+     "id": 24,
+     "nombre": "PPIV: Proyecto Integrador",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 74,
+     "nombre": "Planeamiento y control de gestión",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 57,
+     "nombre": "Políticas públicas",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 72,
+     "nombre": "Presupuesto y gestión de finanzas públicas",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 102,
+     "nombre": "Principios de Contabilidad Pública",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 100,
+     "nombre": "Principios de Economía",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 107,
+     "nombre": "Principios de auditoría y control",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:37",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Rodríguez Massena",
+       "created_at": "2026-10-31T05:11:37",
+       "descripcion": null,
+       "email": null,
+       "foto_url": null,
+       "id": 35,
+       "nombre": "Pablo",
+       "updated_at": "2026-10-31T05:11:37"
+      }
+     ],
+     "id": 49,
+     "nombre": "Problemática de la participación y toma de Decisiones",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:37"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 115,
+     "nombre": "Problemáticas de la participación y toma de decisiones",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 66,
+     "nombre": "Procedimientos aplicados",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 81,
+     "nombre": "Procesamiento de Aprendizaje Automático",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Frias Natale",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "sergiom.frias@bue.edu.ar",
+       "foto_url": null,
+       "id": 21,
+       "nombre": "Sergio",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 29,
+     "nombre": "Procesos de Cambio e Integración Cultural",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Fuentes",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "ka.fuentes@bue.edu.ar",
+       "foto_url": null,
+       "id": 19,
+       "nombre": "Carina",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 27,
+     "nombre": "Psicología Social",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 67,
+     "nombre": "Recursos administrativos",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "González",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "rau.gonzalez@bue.edu.ar",
+       "foto_url": null,
+       "id": 4,
+       "nombre": "Raúl",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 16,
+     "nombre": "Redes y Ciberseguridad",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 86,
+     "nombre": "Seminario de Actualización",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Trejo",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "ariel.trejo@bue.edu.ar",
+       "foto_url": null,
+       "id": 14,
+       "nombre": "Ariel",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 18,
+     "nombre": "Seminario de Actualización en Tecnologías Web",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 58,
+     "nombre": "Seminario de Administración pública comparada",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 97,
+     "nombre": "Seminario de Integración Legislativa",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 55,
+     "nombre": "Seminario de Nuevas Herramientas en la Administración Pública",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 119,
+   "total_pages": 2
+  }
+ },
+ "/materias?page=2&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 108,
+     "nombre": "Seminario de Profundización",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:37",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Sabaz",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "cristian.sabaz@bue.edu.ar",
+       "foto_url": null,
+       "id": 29,
+       "nombre": "Cristian",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 50,
+     "nombre": "Seminario de Profundización en Gestión Socio-Cultural",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:37"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Rosenfeld",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "denise.rosenfeld@bue.edu.ar",
+       "foto_url": null,
+       "id": 32,
+       "nombre": "Denise",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 45,
+     "nombre": "Seminario de Profundización en el Análisis Socio-Cultural",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 113,
+     "nombre": "Seminario de profundización en el análisis sociocultural",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 116,
+     "nombre": "Seminario de profundización en gestión sociocultural",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Marinelli",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "juan.marinelli@bue.edu.ar",
+       "foto_url": null,
+       "id": 15,
+       "nombre": "Juan",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 20,
+     "nombre": "Sistemas de Gestión",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 53,
+     "nombre": "Sociedad, cultura y comunidad",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Moauro",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "fernando.moauro@bue.edu.ar",
+       "foto_url": null,
+       "id": 17,
+       "nombre": "Fernando",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 25,
+     "nombre": "Sociedades y Comunidades",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "González",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "mari.gonzalez@bue.edu.ar",
+       "foto_url": null,
+       "id": 11,
+       "nombre": "María Paula",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 12,
+     "nombre": "Taller de Comunicación",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 90,
+     "nombre": "Taller de Técnica Legislativa I",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 91,
+     "nombre": "Taller de Técnica Legislativa II – redacción normativa",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 89,
+     "nombre": "Taller de producción y procesamiento de textos administrativos",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 61,
+     "nombre": "Tecnología de la información y comunicación",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 52,
+     "nombre": "Teoría de la organización",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Olmedo Carmona",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "edith.olmedo@bue.edu.ar",
+       "foto_url": null,
+       "id": 13,
+       "nombre": "Edith",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 15,
+     "nombre": "Trabajo, Tecnología y Sociedad",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Gutierrez",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "miguel.gutierrez@bue.edu.ar",
+       "foto_url": null,
+       "id": 22,
+       "nombre": "Miguel",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 36,
+     "nombre": "Técnicas de Administración",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 87,
+     "nombre": "Técnicas de Procesamiento Digital de Imágenes",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-11-16T16:25:22",
+     "descripcion": null,
+     "docentes": [],
+     "id": 84,
+     "nombre": "Técnicas de Procesamiento de Habla",
+     "programa_url": null,
+     "updated_at": "2026-11-16T16:25:22"
+    },
+    {
+     "activa": true,
+     "created_at": "2026-10-31T05:11:36",
+     "descripcion": null,
+     "docentes": [
+      {
+       "activo": true,
+       "apellido": "Oubiñas",
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "email": "vanesa.oubinas@bue.edu.ar",
+       "foto_url": null,
+       "id": 1,
+       "nombre": "Vanesa",
+       "updated_at": "2026-10-31T05:11:36"
+      }
+     ],
+     "id": 1,
+     "nombre": "Técnicas de Programación",
+     "programa_url": null,
+     "updated_at": "2026-10-31T05:11:36"
+    }
+   ],
+   "page": 2,
+   "size": 100,
+   "total": 119,
+   "total_pages": 2
+  }
+ },
+ "/novedades?page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [],
+   "page": 1,
+   "size": 100,
+   "total": 0,
+   "total_pages": 0
+  }
+ },
+ "/personas?page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "cargo": "Ayudante de Trabajo Práctico (ATP)",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "atp",
+     "id": 8,
+     "nombre": "Carmen Ponce",
+     "orden": 1
+    },
+    {
+     "activo": true,
+     "cargo": "Ayudante de Trabajo Práctico (ATP)",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "atp",
+     "id": 9,
+     "nombre": "Daniela Loizzo Petrillo",
+     "orden": 2
+    },
+    {
+     "activo": true,
+     "cargo": "Ayudante de Trabajo Práctico (ATP)",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "atp",
+     "id": 10,
+     "nombre": "Denise Rosenfeld",
+     "orden": 3
+    },
+    {
+     "activo": true,
+     "cargo": "Ayudante de Trabajo Práctico (ATP)",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "atp",
+     "id": 11,
+     "nombre": "Marina Sukevicius",
+     "orden": 4
+    },
+    {
+     "activo": true,
+     "cargo": "Ayudante de Trabajo Práctico (ATP)",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "atp",
+     "id": 12,
+     "nombre": "Milagros Velurtas",
+     "orden": 5
+    },
+    {
+     "activo": true,
+     "cargo": "Ayudante de Trabajo Práctico (ATP)",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "atp",
+     "id": 13,
+     "nombre": "Matías Sánchez",
+     "orden": 6
+    },
+    {
+     "activo": true,
+     "cargo": "Rectora",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "autoridades",
+     "id": 1,
+     "nombre": "Natalia Chebitelli",
+     "orden": 1
+    },
+    {
+     "activo": true,
+     "cargo": "Secretario Académico",
+     "detalle": "Turno Noche",
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Nombre: Confirmado por Edith Olmedo Carmona el 16/11/2026",
+     "grupo": "autoridades",
+     "id": 2,
+     "nombre": "Juan Facundo Muciaccia",
+     "orden": 2
+    },
+    {
+     "activo": true,
+     "cargo": "Secretaria Administrativa",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "autoridades",
+     "id": 3,
+     "nombre": "Verónica Derderián",
+     "orden": 3
+    },
+    {
+     "activo": true,
+     "cargo": "Bedelía",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "bedelia",
+     "id": 14,
+     "nombre": "Andrea Ezcurra",
+     "orden": 1
+    },
+    {
+     "activo": true,
+     "cargo": "Bedelía",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "bedelia",
+     "id": 15,
+     "nombre": "Esther Alonso",
+     "orden": 2
+    },
+    {
+     "activo": true,
+     "cargo": "Bedelía",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "bedelia",
+     "id": 16,
+     "nombre": "Félix Galarza",
+     "orden": 3
+    },
+    {
+     "activo": true,
+     "cargo": "Bedelía",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "bedelia",
+     "id": 17,
+     "nombre": "José Sabia",
+     "orden": 4
+    },
+    {
+     "activo": true,
+     "cargo": "Bedelía",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "bedelia",
+     "id": 18,
+     "nombre": "Julia Mirabelli",
+     "orden": 5
+    },
+    {
+     "activo": true,
+     "cargo": "Bedelía",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "bedelia",
+     "id": 19,
+     "nombre": "Julieta De Simone",
+     "orden": 6
+    },
+    {
+     "activo": true,
+     "cargo": "Bedelía",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "bedelia",
+     "id": 20,
+     "nombre": "Lorena Cini",
+     "orden": 7
+    },
+    {
+     "activo": true,
+     "cargo": "Asesora Pedagógica",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "equipo_pedagogico",
+     "id": 4,
+     "nombre": "Edith Olmedo Carmona",
+     "orden": 1
+    },
+    {
+     "activo": true,
+     "cargo": "Tutora",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "equipo_pedagogico",
+     "id": 5,
+     "nombre": "Clara Moroni",
+     "orden": 2
+    },
+    {
+     "activo": true,
+     "cargo": "Jefe/a de Trabajos Prácticos (JTP)",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "jtp",
+     "id": 6,
+     "nombre": "Andrea Sabia",
+     "orden": 1
+    },
+    {
+     "activo": true,
+     "cargo": "Jefe/a de Trabajos Prácticos (JTP)",
+     "detalle": null,
+     "fuente": "Nosotros.pdf (Drive IFTS 12). Vigencia de nombres y cargos a confirmar con el instituto",
+     "grupo": "jtp",
+     "id": 7,
+     "nombre": "Javier Fernández Ezcurra",
+     "orden": 2
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 20,
+   "total_pages": 1
+  }
+ },
+ "/planes-estudio/1": {
+  "status": 200,
+  "body": {
+   "data": {
+    "activo": true,
+    "carrera_id": 1,
+    "codigo": null,
+    "created_at": "2026-10-31T05:11:36",
+    "duracion": "5 cuatrimestres",
+    "duracion_anios": null,
+    "id": 1,
+    "materias": [
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 1,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 1,
+       "nombre": "Técnicas de Programación",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 1
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 2,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 2,
+       "nombre": "Elementos de Análisis Matemático",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 2
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 3,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 3,
+       "nombre": "Administración y Gestión de Bases de Datos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 3
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 4,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 4,
+       "nombre": "Lógica Computacional",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 4
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 5,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 5,
+       "nombre": "Desarrollo de Sistemas Orientado a Objetos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 5
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 6,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 6,
+       "nombre": "Estadísticas y Probabilidades para el Análisis de Sistemas",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 6
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 7,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 7,
+       "nombre": "Modelado y Diseño de Software",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 7
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 8,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 8,
+       "nombre": "Inglés",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 8
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 9,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 9,
+       "nombre": "PPI: Aproximación al Campo Laboral",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 9
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 10,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 10,
+       "nombre": "Análisis de Sistemas",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 10
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 11,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 11,
+       "nombre": "Ingeniería de Software",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 11
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 12,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 12,
+       "nombre": "Taller de Comunicación",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 12
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 13,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 13,
+       "nombre": "Diseño e Implementación de Pruebas de Software",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 13
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 14,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 14,
+       "nombre": "PPII: Relevamiento de Requerimientos de Usuario",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 14
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 15,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 15,
+       "nombre": "Trabajo, Tecnología y Sociedad",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 15
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 16,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 16,
+       "nombre": "Redes y Ciberseguridad",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 16
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 17,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 17,
+       "nombre": "Gestión de Proyectos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 17
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 18,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 18,
+       "nombre": "Seminario de Actualización en Tecnologías Web",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 18
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 19,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 19,
+       "nombre": "PPIII: Diseño y Arquitectura de Sistemas",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 19
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 20,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 20,
+       "nombre": "Sistemas de Gestión",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 20
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 21,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 21,
+       "nombre": "Liderazgo y Gestión de Equipos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 21
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 22,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 22,
+       "nombre": "Aseguramiento de Calidad de los Sistemas",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 22
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 23,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 23,
+       "nombre": "Arquitectura de Sistemas en la Nube",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 23
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 24,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 24,
+       "nombre": "PPIV: Proyecto Integrador",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 24
+     }
+    ],
+    "nombre": "Tecnicatura Superior en Análisis de Sistemas",
+    "resolucion": "6336/23",
+    "updated_at": "2026-11-16T16:25:22",
+    "vigente_desde": null,
+    "vigente_hasta": null
+   }
+  }
+ },
+ "/planes-estudio/2": {
+  "status": 200,
+  "body": {
+   "data": {
+    "activo": true,
+    "carrera_id": 2,
+    "codigo": null,
+    "created_at": "2026-10-31T05:11:36",
+    "duracion": "5 cuatrimestres",
+    "duracion_anios": null,
+    "id": 2,
+    "materias": [
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 53,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 1,
+       "nombre": "Técnicas de Programación",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 1
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 54,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 2,
+       "nombre": "Elementos de Análisis Matemático",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 2
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 55,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 3,
+       "nombre": "Administración y Gestión de Bases de Datos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 3
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 56,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 4,
+       "nombre": "Lógica Computacional",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 4
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 57,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 76,
+       "nombre": "Comunicación",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 5
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 58,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 77,
+       "nombre": "Estadística y Probabilidades para Gestión de Datos",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 6
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 59,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 78,
+       "nombre": "Desarrollo de Sistemas de Inteligencia Artificial",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 7
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 60,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 79,
+       "nombre": "PP I: Aproximación al Campo Laboral",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 8
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 61,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 80,
+       "nombre": "Ciencia de Datos",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 9
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 62,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 17,
+       "nombre": "Gestión de Proyectos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 10
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 63,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 81,
+       "nombre": "Procesamiento de Aprendizaje Automático",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 11
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 64,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 82,
+       "nombre": "PP II: Modelizado de Sistemas de IA",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 12
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 65,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 15,
+       "nombre": "Trabajo, Tecnología y Sociedad",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 13
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 66,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 83,
+       "nombre": "Modelizado de Minería de Datos",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 14
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 67,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 84,
+       "nombre": "Técnicas de Procesamiento de Habla",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 15
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 68,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 85,
+       "nombre": "PP III: Análisis y Exploración de Datos",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 16
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 69,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 86,
+       "nombre": "Seminario de Actualización",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 17
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 70,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 87,
+       "nombre": "Técnicas de Procesamiento Digital de Imágenes",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 18
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 71,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 88,
+       "nombre": "PP IV: Proyecto Integrador",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 19
+     }
+    ],
+    "nombre": "Tecnicatura Superior en Ciencia de Datos e Inteligencia Artificial",
+    "resolucion": null,
+    "updated_at": "2026-11-16T16:25:22",
+    "vigente_desde": null,
+    "vigente_hasta": null
+   }
+  }
+ },
+ "/planes-estudio/3": {
+  "status": 200,
+  "body": {
+   "data": {
+    "activo": true,
+    "carrera_id": 3,
+    "codigo": null,
+    "created_at": "2026-10-31T05:11:36",
+    "duracion": "5 cuatrimestres",
+    "duracion_anios": null,
+    "id": 3,
+    "materias": [
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 25,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 51,
+       "nombre": "Análisis de la realidad política",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 1
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 26,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 35,
+       "nombre": "Estado y Administración Pública",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 2
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 27,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 52,
+       "nombre": "Teoría de la organización",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 3
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 28,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 53,
+       "nombre": "Sociedad, cultura y comunidad",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 4
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 29,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 54,
+       "nombre": "Derecho constitucional",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 5
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 30,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 55,
+       "nombre": "Seminario de Nuevas Herramientas en la Administración Pública",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 6
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 31,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 56,
+       "nombre": "Metodología de investigación en la administración pública",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 7
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 32,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 57,
+       "nombre": "Políticas públicas",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 8
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 33,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 58,
+       "nombre": "Seminario de Administración pública comparada",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 9
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 34,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 59,
+       "nombre": "Matemática aplicada a la administración pública",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 10
+     },
+     {
+      "anio": 1,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 35,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 60,
+       "nombre": "PP: Análisis de planes, programas y proyectos de gestión pública",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 11
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 36,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 61,
+       "nombre": "Tecnología de la información y comunicación",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 12
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 37,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 62,
+       "nombre": "Microeconomía",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 13
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 38,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 63,
+       "nombre": "Administración pública argentina",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 14
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 39,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 64,
+       "nombre": "Elementos de Derecho administrativo",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 15
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 40,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 65,
+       "nombre": "Contabilidad gubernamental",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 16
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 41,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 66,
+       "nombre": "Procedimientos aplicados",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 17
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 42,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 32,
+       "nombre": "Formulación y Evaluación de Proyectos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 18
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 43,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 43,
+       "nombre": "Macroeconomía",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 19
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 44,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 67,
+       "nombre": "Recursos administrativos",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 20
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 45,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 68,
+       "nombre": "Análisis de datos, estadística e IA aplicada",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 21
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 46,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 69,
+       "nombre": "Contrataciones públicas",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 22
+     },
+     {
+      "anio": 2,
+      "area": null,
+      "cuatrimestre": 2,
+      "id": 47,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 70,
+       "nombre": "PP: Diagnóstico y elaboración de planes, programas y proyectos de gestión pública",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 23
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 48,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 71,
+       "nombre": "Administración y gestión de recursos humanos en el sector público",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 24
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 49,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 72,
+       "nombre": "Presupuesto y gestión de finanzas públicas",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 25
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 50,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 73,
+       "nombre": "Geopolítica, Transparencia y Acceso a la Información",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 26
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 51,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 74,
+       "nombre": "Planeamiento y control de gestión",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 27
+     },
+     {
+      "anio": 3,
+      "area": null,
+      "cuatrimestre": 1,
+      "id": 52,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 75,
+       "nombre": "PP: Evaluación de planes, programas y proyectos de gestión pública",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 28
+     }
+    ],
+    "nombre": "Tecnicatura Superior en Administración Pública",
+    "resolucion": null,
+    "updated_at": "2026-11-16T16:25:22",
+    "vigente_desde": null,
+    "vigente_hasta": null
+   }
+  }
+ },
+ "/planes-estudio/4": {
+  "status": 200,
+  "body": {
+   "data": {
+    "activo": true,
+    "carrera_id": 4,
+    "codigo": null,
+    "created_at": "2026-10-31T05:11:36",
+    "duracion": "3 años",
+    "duracion_anios": 3,
+    "id": 4,
+    "materias": [
+     {
+      "anio": null,
+      "area": "Comunicación",
+      "cuatrimestre": null,
+      "id": 72,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 89,
+       "nombre": "Taller de producción y procesamiento de textos administrativos",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 1
+     },
+     {
+      "anio": null,
+      "area": "Comunicación",
+      "cuatrimestre": null,
+      "id": 73,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 90,
+       "nombre": "Taller de Técnica Legislativa I",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 2
+     },
+     {
+      "anio": null,
+      "area": "Comunicación",
+      "cuatrimestre": null,
+      "id": 74,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 91,
+       "nombre": "Taller de Técnica Legislativa II – redacción normativa",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 3
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 75,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 92,
+       "nombre": "Historia de las Instituciones Políticas Argentinas",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 4
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 76,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 93,
+       "nombre": "Introducción a las Ciencias Políticas",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 5
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 77,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 54,
+       "nombre": "Derecho constitucional",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 6
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 78,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 94,
+       "nombre": "Historia Parlamentaria Argentina",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 7
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 79,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 95,
+       "nombre": "Derecho Parlamentario",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 8
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 80,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 31,
+       "nombre": "Derecho Administrativo",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 9
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 81,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 96,
+       "nombre": "Calidad y transparencia en la gestión pública",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 10
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 82,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 97,
+       "nombre": "Seminario de Integración Legislativa",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 11
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 83,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 98,
+       "nombre": "Análisis de políticas públicas",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 12
+     },
+     {
+      "anio": null,
+      "area": "Saberes legislativos y parlamentarios",
+      "cuatrimestre": null,
+      "id": 84,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 99,
+       "nombre": "Geografía económica",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 13
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 85,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 100,
+       "nombre": "Principios de Economía",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 14
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 86,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 101,
+       "nombre": "Análisis de la sociedad contemporánea",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 15
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 87,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 102,
+       "nombre": "Principios de Contabilidad Pública",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 16
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 88,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 103,
+       "nombre": "Estadística",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 17
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 89,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 104,
+       "nombre": "Informática Legislativa",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 18
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 90,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 105,
+       "nombre": "Administración de Recursos Humanos",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 19
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 91,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 106,
+       "nombre": "Administración Financiera y Presupuestaria",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 20
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 92,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 107,
+       "nombre": "Principios de auditoría y control",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 21
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 93,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 108,
+       "nombre": "Seminario de Profundización",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 22
+     },
+     {
+      "anio": null,
+      "area": "Práctica profesional",
+      "cuatrimestre": null,
+      "id": 94,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 109,
+       "nombre": "PP: Teoría y Práctica de Organización y Gestión",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 23
+     },
+     {
+      "anio": null,
+      "area": "Práctica profesional",
+      "cuatrimestre": null,
+      "id": 95,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 110,
+       "nombre": "PP: Taller de Gestión Administrativa",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 24
+     },
+     {
+      "anio": null,
+      "area": "Práctica profesional",
+      "cuatrimestre": null,
+      "id": 96,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 111,
+       "nombre": "PP: Taller de Gestión Parlamentaria",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 25
+     }
+    ],
+    "nombre": "Tecnicatura Superior en Gestión Parlamentaria",
+    "resolucion": "2408-SED-2005",
+    "updated_at": "2026-11-16T16:25:22",
+    "vigente_desde": null,
+    "vigente_hasta": null
+   }
+  }
+ },
+ "/planes-estudio/5": {
+  "status": 200,
+  "body": {
+   "data": {
+    "activo": true,
+    "carrera_id": 5,
+    "codigo": null,
+    "created_at": "2026-10-31T05:11:36",
+    "duracion": null,
+    "duracion_anios": null,
+    "id": 5,
+    "materias": [
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 97,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 25,
+       "nombre": "Sociedades y Comunidades",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 1
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 98,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 112,
+       "nombre": "Fundamentos de Ciencia Política",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 2
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 99,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 41,
+       "nombre": "Análisis de políticas culturales",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 3
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 100,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 27,
+       "nombre": "Psicología Social",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 4
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 101,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 28,
+       "nombre": "Elementos de Antropología Cultural",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 5
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 102,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 42,
+       "nombre": "Lenguajes artísticos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 6
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 103,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 34,
+       "nombre": "Formación de las Culturas Latinoamericanas y Argentinas",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 7
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 104,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 29,
+       "nombre": "Procesos de Cambio e Integración Cultural",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 8
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 105,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:37",
+       "descripcion": null,
+       "id": 48,
+       "nombre": "Legislación Cultural Comparada",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:37"
+      },
+      "orden": 9
+     },
+     {
+      "anio": null,
+      "area": "Análisis sociocultural",
+      "cuatrimestre": null,
+      "id": 106,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 113,
+       "nombre": "Seminario de profundización en el análisis sociocultural",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 10
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 107,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 30,
+       "nombre": "Economía",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 11
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 108,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 43,
+       "nombre": "Macroeconomía",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 12
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 109,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 35,
+       "nombre": "Estado y Administración Pública",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 13
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 110,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 31,
+       "nombre": "Derecho Administrativo",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 14
+     },
+     {
+      "anio": null,
+      "area": "Administración",
+      "cuatrimestre": null,
+      "id": 111,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 36,
+       "nombre": "Técnicas de Administración",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 15
+     },
+     {
+      "anio": null,
+      "area": "Gestión sociocultural",
+      "cuatrimestre": null,
+      "id": 112,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 32,
+       "nombre": "Formulación y Evaluación de Proyectos",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 16
+     },
+     {
+      "anio": null,
+      "area": "Gestión sociocultural",
+      "cuatrimestre": null,
+      "id": 113,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 46,
+       "nombre": "Comunicación Social",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 17
+     },
+     {
+      "anio": null,
+      "area": "Gestión sociocultural",
+      "cuatrimestre": null,
+      "id": 114,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 33,
+       "nombre": "Conducción de Equipos de Trabajo",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 18
+     },
+     {
+      "anio": null,
+      "area": "Gestión sociocultural",
+      "cuatrimestre": null,
+      "id": 115,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 114,
+       "nombre": "Intervención sociocultural",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 19
+     },
+     {
+      "anio": null,
+      "area": "Gestión sociocultural",
+      "cuatrimestre": null,
+      "id": 116,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:36",
+       "descripcion": null,
+       "id": 37,
+       "nombre": "Creatividad en la Gestión Cultural",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:36"
+      },
+      "orden": 20
+     },
+     {
+      "anio": null,
+      "area": "Gestión sociocultural",
+      "cuatrimestre": null,
+      "id": 117,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 115,
+       "nombre": "Problemáticas de la participación y toma de decisiones",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 21
+     },
+     {
+      "anio": null,
+      "area": "Gestión sociocultural",
+      "cuatrimestre": null,
+      "id": 118,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 116,
+       "nombre": "Seminario de profundización en gestión sociocultural",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 22
+     },
+     {
+      "anio": null,
+      "area": "Gestión sociocultural",
+      "cuatrimestre": null,
+      "id": 119,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-10-31T05:11:37",
+       "descripcion": null,
+       "id": 47,
+       "nombre": "Herramientas Informáticas",
+       "programa_url": null,
+       "updated_at": "2026-10-31T05:11:37"
+      },
+      "orden": 23
+     },
+     {
+      "anio": null,
+      "area": "Prácticas profesionales",
+      "cuatrimestre": null,
+      "id": 120,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 117,
+       "nombre": "PP: Elementos de diagnóstico cultural",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 24
+     },
+     {
+      "anio": null,
+      "area": "Prácticas profesionales",
+      "cuatrimestre": null,
+      "id": 121,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 118,
+       "nombre": "PP: Gestión y producción de servicios y programas culturales",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 25
+     },
+     {
+      "anio": null,
+      "area": "Prácticas profesionales",
+      "cuatrimestre": null,
+      "id": 122,
+      "materia": {
+       "activa": true,
+       "created_at": "2026-11-16T16:25:22",
+       "descripcion": null,
+       "id": 119,
+       "nombre": "PP: Gestión y producción de industrias culturales",
+       "programa_url": null,
+       "updated_at": "2026-11-16T16:25:22"
+      },
+      "orden": 26
+     }
+    ],
+    "nombre": "Tecnicatura Superior en Administración y Gestión de Políticas Culturales",
+    "resolucion": null,
+    "updated_at": "2026-10-31T05:11:36",
+    "vigente_desde": null,
+    "vigente_hasta": null
+   }
+  }
+ },
+ "/slider?page=1&size=100": {
+  "status": 200,
+  "body": {
+   "data": [
+    {
+     "activo": true,
+     "id": 1,
+     "imagen_alt": null,
+     "imagen_url": "/documentos/visita-cipper-1.jpg",
+     "orden": 1,
+     "subtitulo": null,
+     "titulo": "Visita CIPER"
+    },
+    {
+     "activo": true,
+     "id": 2,
+     "imagen_alt": null,
+     "imagen_url": "/documentos/visita-cipper-2.jpg",
+     "orden": 2,
+     "subtitulo": null,
+     "titulo": "Visita CIPER"
+    },
+    {
+     "activo": true,
+     "id": 3,
+     "imagen_alt": "Actividad cultural en el IFTS N°12",
+     "imagen_url": "./archivos/12-actividad-cultura.webp",
+     "orden": 2,
+     "subtitulo": "Cultura",
+     "titulo": "Eventos y actividades de cultura"
+    }
+   ],
+   "page": 1,
+   "size": 100,
+   "total": 3,
+   "total_pages": 1
+  }
+ }
+}

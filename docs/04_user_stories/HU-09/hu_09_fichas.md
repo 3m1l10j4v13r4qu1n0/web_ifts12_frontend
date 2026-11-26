@@ -1,0 +1,134 @@
+# HU-09: Fichas de integración y cierre
+
+Fecha: 2026-11-26 · Estado: borrador
+
+## Resumen
+
+Siete fichas. I1 e I2 arman la rama de entrega en local; I3 la verifica con el Backend; I4 es la
+coordinación con el profesor e Infra (sin código); I5 a I7 ocurren sobre TEST. Ninguna ficha
+reescribe el código del profesor: si una prueba falla, se informa antes de tocar nada.
+
+**Prompt para OpenCode (una línea por ficha):**
+
+> Implementá la ficha `<ID>` de `docs/04_user_stories/HU-09/hu_09_fichas.md`. Leé antes el README
+> de la HU-09. Mostrame el plan y los comandos antes de ejecutar algo que cambie ramas o archivos.
+
+## Calendario
+
+| Fecha | Fichas |
+|---|---|
+| 26/11 – 27/11 | I1, I2, I3 |
+| 27/11 – 30/11 | I4 (respuesta del profesor e Infra) |
+| 30/11 – 2/12 | Despliegue en TEST (Infra); I5 |
+| 3/12 – 16/12 | I6 (QA y correcciones), I7 (contenidos de Edith) |
+| 17/12 – 19/12 | I8 (entrega) |
+
+## Tablero
+
+| ID | Ficha | Depende de | Estado |
+|---|---|---|---|
+| I1 | Rama de entrega con los 17 commits | — | pendiente |
+| I2 | Documentación en un commit aparte | I1 | pendiente |
+| I3 | Verificación local con el Backend `ed66d37` | I1 | pendiente |
+| I4 | Acuerdo de despliegue con el profesor e Infra | I3 | pendiente |
+| I5 | Correcciones de datos por el panel (AP, Apto Médico) | despliegue | pendiente |
+| I6 | QA en TEST y correcciones | despliegue | pendiente |
+| I7 | Contenidos de Edith (correcciones, preguntas por rol) | despliegue | pendiente |
+| I8 | Entrega del 19/12 | I6, I7 | pendiente |
+
+---
+
+### I1 · Rama de entrega con los 17 commits
+
+- **Objetivo:** una rama hija de la test del servidor con el código idéntico a `246f761`
+  (CA-09-01, CA-09-02).
+- **Antes:** árbol limpio; `spike/profesor-25nov` presente (bundle del 25/11);
+  `git fetch infra` y confirmar que `infra/fix/integracion-test-20261031` sigue en `d1afcf8`. Si
+  cambió, frenar y avisar.
+- **Pasos:**
+  ```bash
+  git switch -c feature/administrable-20261125 infra/fix/integracion-test-20261031
+  git cherry-pick -x c1c47fc..spike/profesor-25nov
+  ```
+  El `src` de `d1afcf8` es igual al de `c1c47fc`, así que no debería haber conflictos. Si aparece
+  uno, `git cherry-pick --abort` y mostrarlo: no se resuelve sin revisión.
+- **No usar** la rama local `fix/integracion-test-20261031` (`5fcafd4`): tiene commits que no están
+  en el servidor (ver README). Tampoco se modifica.
+- **Listo cuando:**
+  - `git diff --stat spike/profesor-25nov HEAD -- . ':!docs' ':!inbox' ':!.opencode' ':!AGENTS.md'`
+    sale vacío;
+  - `git rev-list --count infra/fix/integracion-test-20261031..HEAD` da 17;
+  - `git merge-base --is-ancestor infra/fix/integracion-test-20261031 HEAD` sale bien.
+- **Fuera de alcance:** push, cambios en `src`.
+
+### I2 · Documentación en un commit aparte
+
+- **Objetivo:** que la rama de entrega tenga la documentación vigente, sin tocar código.
+- **Antes:** `git diff --stat d1afcf8 spike/profesor-25nov -- docs` debe salir vacío (el profesor no
+  tocó `docs/`). Si no, mostrarlo y frenar.
+- **Traer de `feature/hu-07-capa-decorativa`** (`git checkout feature/hu-07-capa-decorativa -- <ruta>`),
+  que tiene también la documentación de la test local que no se subió:
+  - `docs/01_global/`: `devolucion_edith_2026_11_25.md`, `propuesta_frontend_uxui_2026_11_25.md`,
+    `acuerdo_reunion_2026_11_25.md`, `consolidacion_feedback_2026_11_26.md`.
+  - `docs/02_technical/cruce_swagger_frontend_2026_11_18.md` y
+    `docs/06_audits/audit_2026-11-18-artefacto-web.md`.
+  - `docs/04_user_stories/HU-03/` a `HU-08/`, con una cita en bloque debajo del H1 de cada README:
+    «Superada por el paquete del 25/11 (HU-09). Se conserva como referencia.».
+  - `documentacion/referencia_visual_v3/README.md` y `api_congelada_v3.json` (las capturas no se
+    versionan).
+- **Además:** `docs/04_user_stories/HU-09/` (esta HU), `AGENTS.md` y `.opencode/` (salvo
+  `.opencode/rules/capa-decorativa.md`), `documentacion/ux_ui/pack_insumos_crud_0000077.md`,
+  `project_state` y bitácora.
+- **No traer:** `.opencode/rules/capa-decorativa.md` (describe componentes que ya no existen),
+  `scripts/paridad/`, `documentacion/referencia_visual_v2/`.
+- **Listo cuando:** el commit solo toca `docs/`, `documentacion/`, `AGENTS.md` y `.opencode/`;
+  `logsayer check` en verde.
+
+### I3 · Verificación local con el Backend `ed66d37`
+
+- **Objetivo:** CA-09-03, CA-09-04 y CA-09-05 en local.
+- **Pasos:**
+  1. `npm ci`, `npx biome check src`, `npx tsc -b`, `npx vitest run`, `npm run build`.
+  2. Backend del paquete del 25/11 en una copia de trabajo fuera del repo, con la base del
+     paquete, migraciones 0001 a 0004 y `cargar_contenido_edith`. CORS con los puertos que se
+     usen para el Front. Sin credenciales en archivos ni en la salida.
+  3. Lista de control de `GUIA_ACTUALIZAR_TEST.md` §3 (salud, `apispec` con 39 rutas y 101
+     operaciones, 25 datos del sitio, barra azul, 7 trámites de Alumnos y 5 de Docentes,
+     descargas, panel con los dos roles, consulta registrada).
+  4. Capturas de página completa a 1440 y 375 px con `reducedMotion: 'reduce'`, esperando a que no
+     quede ningún «Cargando», de las 12 páginas de la referencia v3.
+- **Listo cuando:** informe con cada resultado; capturas en un tar para la revisión visual.
+
+### I4 · Acuerdo de despliegue con el profesor e Infra
+
+- **Objetivo:** acordar quién sube la rama. La guía de Infra funciona tal cual: la test del
+  servidor (`d1afcf8`) tiene el mismo `src` que la base del profesor. Aplicar los parches o usar
+  nuestra rama da el mismo código.
+- **Sin código.** Mensaje con el resultado de I1 a I3 y la propuesta de subir
+  `feature/administrable-20261125` a `infra`, para que Infra la despliegue sin aplicar parches.
+- **Listo cuando:** respuesta del profesor e Infra; push solo con esa aprobación (CA-09-06).
+
+### I5 · Correcciones de datos por el panel
+
+- Documento de AP: título con RESOL-2026-286-GCABA-MEDGC; el expediente EX-2025-42215383 como
+  procedencia.
+- Apto Médico: subir `fuentes/Turno_Apto_Medico_Docente.pdf` en Documentos, sección docentes, y
+  ajustar el texto del trámite.
+- Lo hace quien tenga el usuario del panel en TEST; Frontend verifica en el sitio.
+
+### I6 · QA en TEST y correcciones
+
+- Plan 04 del paquete del 18/11 y lista de control de la guía, sobre TEST.
+- Cada falla se registra con versión, pasos, esperado, observado y evidencia. Si es de Frontend,
+  ficha propia `I6-n` en rama hija de la de entrega. Si es de datos, va al panel.
+
+### I7 · Contenidos de Edith
+
+- Documento de correcciones con capturas y preguntas por rol con egresados: se cargan desde el
+  panel. Solo lo que no sea editable genera una ficha `I7-n`.
+
+### I8 · Entrega del 19/12
+
+- Rama, SHA, cambios por archivo (`git diff --stat` contra test), cómo levantarla, pruebas hechas
+  y pruebas pendientes, lista de pendientes del instituto.
+- `logsayer audit run --hu HU-09`.

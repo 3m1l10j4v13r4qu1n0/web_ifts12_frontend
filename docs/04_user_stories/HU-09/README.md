@@ -1,0 +1,80 @@
+---
+tags:
+  - hu-09
+  - integracion
+  - entrega
+  - administrable
+  - profesor
+---
+
+# HU-09: Integración del paquete del 25/11 y cierre de la entrega
+
+> Documento de Capa 1 — Especificación. Historia de usuario de integración: lleva al repo del
+> Frontend el código acordado el 25/11 (paquete del profesor, rama `feature/administrable-20261125`,
+> commit `246f761`), lo verifica con el Backend del mismo paquete y prepara la entrega del 19/12.
+> No agrega funciones nuevas.
+
+Fecha: 2026-11-26 · Estado: borrador
+
+## Historia de usuario
+
+**Como** equipo de Frontend,
+**quiero** integrar en la rama de test el código del sitio acordado el 25/11, sin cambiar lo que
+el profesor probó,
+**para** entregar el 19/12 una rama verificable, con historia, SHA, cambios y pruebas, que Infra
+pueda desplegar en TEST junto con el Backend `ed66d37`.
+
+## Contexto y decisiones
+
+- **Base de la entrega:** el código del profesor del 25/11. Es el que produjo el artefacto
+  acordado (versión `1795655404-8b69`, hashes verificados por él) y el que trae 217 pruebas, E2E y
+  revisión de accesibilidad (`MATRIZ_CUMPLIMIENTO_2026-11-25.md`).
+- **Base en el servidor:** la rama del profesor sale de `c1c47fc`, una copia de test guardada en
+  otra historia. Su `src` es igual al de `infra/fix/integracion-test-20261031`, que está en
+  `d1afcf8`: la test del servidor es exactamente la base que usó el profesor. La rama de entrega
+  sale de ahí y los 17 commits se aplican sin conflictos.
+- **Commits locales que no se usan:** la test local (`5fcafd4`) tiene commits que nunca se subieron
+  a la test del servidor: documentación de logsayer y 4 commits de código de las HU-03 a HU-06
+  (`298cbc3`, `2da7e26`, `84e6998`, `aa3cf28`, Mapa del Sitio V3). Esos 4 quedan superados por el
+  paquete del 25/11 y no entran en la entrega. Solo están en el servidor dentro de
+  `feature/hu-07-capa-decorativa`, que se conserva como referencia.
+- **HU-07 y HU-08:** quedan **superadas** por el paquete del 25/11. La rama
+  `feature/hu-07-capa-decorativa` se conserva como referencia; no se integra ni se sube.
+- **Fuentes vigentes:** `docs/01_global/acuerdo_reunion_2026_11_25.md` y
+  `docs/01_global/consolidacion_feedback_2026_11_26.md`.
+
+## Criterios de aceptación
+
+- **CA-09-01 · Mismo código.** Dada la rama de entrega, cuando la comparo con `246f761`, entonces
+  no hay diferencias fuera de la documentación y los archivos del proceso (`docs/`, `inbox/`,
+  `.opencode/`, `AGENTS.md`, `documentacion/`).
+- **CA-09-02 · Historia conservada.** La rama de entrega desciende de
+  `infra/fix/integracion-test-20261031` (`d1afcf8`) y conserva los 17 commits del profesor con su
+  autoría (`-x`).
+- **CA-09-03 · Verificación en verde.** `biome check`, `tsc -b`, `vitest run` (217 pruebas como
+  mínimo) y `npm run build` pasan en la rama de entrega.
+- **CA-09-04 · Integración con el Backend.** Con el Backend `ed66d37` y la migración 0004 en una
+  base de prueba, se cumple la lista de control de `GUIA_ACTUALIZAR_TEST.md` §3 en local.
+- **CA-09-05 · Paridad con el artefacto.** Las capturas de página completa a 1440 y 375 px
+  coinciden con la referencia visual v3, salvo los datos que dependan de la base.
+- **CA-09-06 · Sin push sin aprobación.** Nada se sube a `infra` ni a `origin` hasta que el
+  profesor e Infra acuerden cómo se despliega.
+- **CA-09-07 · Datos corregidos.** En TEST, el documento de AP muestra RESOL-2026-286-GCABA-MEDGC
+  (con el expediente como procedencia) y el PDF del Apto Médico está publicado en Docentes.
+- **CA-09-08 · Entrega documentada.** La entrega incluye rama, SHA, cambios por archivo, cómo
+  levantarla y pruebas hechas separadas de las pendientes.
+
+## Pendiente (no bloquea la HU)
+
+- Documento de correcciones de Edith y preguntas por rol con egresados (se cargan por el panel).
+- Correo de Tutoría, modalidad de GP, Consejo de Convivencia, calendario, rutas del SIU y demás
+  datos de la lista de Análisis (`consolidacion_feedback_2026_11_26.md` §5).
+- Confirmación de Edith sobre la Línea B.
+
+## Referencias
+
+IFTS12. (2026, 25 de noviembre). *Paquete para Frontend* [ZIP `IFTS12_Frontend_2026-11-25`:
+`INDICACIONES_FRONT.md`, `MATRIZ_CUMPLIMIENTO_2026-11-25.md`, `GUIA_ACTUALIZAR_TEST.md`].
+
+IFTS12. (2026, 26 de noviembre). *Consolidación del feedback al 26/11*.
+`docs/01_global/consolidacion_feedback_2026_11_26.md`.

@@ -9,7 +9,11 @@ Fecha: 2026-09-30 · Estado: **OBSOLETO — no usar como estado vigente (actuali
 > Este archivo se conserva como foto histórica; se corrige abajo solo lo que la auditoría
 > marcó como afirmación falsa.
 >
-> Última actualización de contenido: 2026-09-21 (Ajuste Mapa V2: header con accesos externos, footer V2, hero con carrusel, secciones con mocks y rutas de detalle)
+> Última actualización de contenido: 2026-11-18 (HU-05 y HU-06 implementadas: Ingresantes y
+> Alumnos reorganizados, fichas de carrera sin Programas y con turno por carrera; quedan solo
+> contenidos ⏳ del instituto).
+> Anterior: 2026-09-21 (Ajuste Mapa V2: header con accesos externos, footer V2, hero con
+> carrusel, secciones con mocks y rutas de detalle).
 > Este archivo es una FOTO del presente, no un historial. Para el historial de cambios ver `docs/logbooks/logbook_legado_01.md`.
 > El agente debe leer este archivo completo al iniciar cualquier tarea sobre el proyecto.
 
@@ -59,6 +63,26 @@ Tutorías, Docentes, Institucional, Noticias con buscador local, FAQ, Contacto) 
 `/api/contacto` (BE-A6). Se eliminaron `Portada.tsx`, `PaginaPlaceholder.tsx` y `SliderNoticias.tsx`
 (quedaron sin uso).
 
+**Navegación vigente (13/11/2026): Mapa del Sitio V3.** La devolución de Edith del 08/11/2026
+(transcripta en `docs/01_global/devolucion_edith_2026_11_13.md`) y los tickets de Mantis
+0000088–0000093 / 0000095–0000096 **reemplazan** la navegación de la V2 por
+`docs/01_global/mapa_sitio_ifts12_v3.md`: 7 pestañas (Inicio, Instituto, Carreras,
+Ingresantes, Alumnos, Tutoría y FAQ) más buscador y los 3 accesos externos. Docentes,
+Novedades y Contacto quedan ⏳ con dueño en el ticket 0000099. **Implementado el 16/11/2026
+(HU-03 y HU-04):** `MENU_PRINCIPAL` tiene las 7 pestañas con FAQ como pestaña propia,
+`NAV_FOOTER_MAPA`/`NAV_FOOTER_SERVICIOS` usan los nombres nuevos y las páginas afectadas ya
+dicen Instituto / Alumnos / Tutoría. Las rutas no migran (V3 §15). El buscador indexa
+`SECCIONES_BUSCABLES` (menú + Docentes, Novedades y Contacto, que siguen publicadas sin ser
+pestaña). Los horarios de atención son las dos franjas (9:00–13:00 y 18:30–22:30) en la barra
+superior, el pie, Contacto y Tutoría. **Implementado el 18/11/2026 (HU-05 y HU-06):**
+Ingresantes explica solo la preinscripción del GCBA (tres preguntas validadas, enlaces
+pendientes) y Alumnos muestra el calendario con las mesas integradas y las diez preguntas de
+Edith; las fichas de carrera ya no tienen Programas, el turno y la modalidad salen de cada
+carrera (`cursadaCarreras.ts`: vespertino 18:30–22:30 y matutino 9:00–13:00 en Gestión
+Parlamentaria) y la resolución solo enlaza el PDF cuando el instituto lo valida. El literal
+«exclusivamente nocturno» ya no se renderiza. Pendiente: contenidos institucionales ⏳
+(presentaciones, números de resolución, modalidad de Gestión Parlamentaria y PDFs).
+
 ## 2. Arquitectura
 
 - Frontend SPA con estructura de carpetas estricta del contrato: `api/` (única capa que conoce
@@ -72,10 +96,13 @@ Tutorías, Docentes, Institucional, Noticias con buscador local, FAQ, Contacto) 
 - Páginas por sección con estructura navegable y datos de mocks (no más placeholders): Home,
   Carreras + detalle, Ingresantes, Estudiantes, Docentes, Tutorías, Institucional, Noticias +
   detalle, FAQ, Contacto + 404.
-- Navegación según el Mapa del Sitio V2 (UX/UI, 15/09/2026): menú principal de 9 items +
-  buscador global persistente en el header (`BuscadorGlobal`, índice local de mocks) +
-  barra superior de accesos externos (Moodle/SIU/Inscripción, atenuados sin URL) +
-  accesos destacados y rápidos separados en la Home + footer V2 (columnas, formulario e isologotipos).
+- Navegación según el **Mapa del Sitio V3** (`docs/01_global/mapa_sitio_ifts12_v3.md`,
+  13/11/2026): menú principal de 7 pestañas + buscador global persistente en el header
+  (`BuscadorGlobal`, índice local de mocks) + barra superior de accesos externos
+  (Moodle/SIU/Inscripción, atenuados sin URL) + accesos destacados y rápidos en la Home +
+  footer con columnas, formulario e isologotipos.
+  _Estado del código:_ ya muestra el menú de 7 pestañas de la V3 (HU-03) y las rutas se
+  conservan (§15); Docentes, Novedades y Contacto siguen publicadas fuera del menú.
 
 ## 3. Entidades / Modelos de dominio
 
@@ -155,7 +182,7 @@ sobre rutas administrables. La tabla oficial (Swagger/OpenAPI) llega como entreg
 
 - **Alineación al diseño del avance (cerrada, 19/10/2026):** referencia = exports Desktop 1440 en
   `documentacion/driveFrontend/01_analisis_funcional/avance_disenio_sitio_ifts12/` + contrato
-  `docs/01_global/figma_v2_contrato_visual.md`. Plan en `inbox/plan_diseño_aprobado.md` (T1–T16).
+  `docs/01_global/figma_v2_contrato_visual.md`. Plan en `inbox/_done/plan_diseño_aprobado.md` (T1–T16).
   **T1–T16 mergeadas a `develop`** (T16: verificación y cierre, 19/10/2026); Fase 10 cerrada con
   tag `v1.11.0`. El snapshot vigente (incluye el
   detalle de cada Tn, decisiones y bloqueos) está en `docs/project_state.md`.
@@ -241,6 +268,9 @@ sobre rutas administrables. La tabla oficial (Swagger/OpenAPI) llega como entreg
     `mapa_inicial_sitio_web_ifts12_2026_v2.md`): menú de 9 ítems + buscador global + **accesos
     directos a Moodle, SIU e Inscripción GCBA en la barra superior**. Ahora el V2 **incluye SIU**
     → ajusta la tensión AF-A6 (antes "V2 sin SIU"); SIU pasa a la cabecera.
+    **Reemplazado como navegación vigente por el Mapa del Sitio V3 (13/11/2026,
+    `docs/01_global/mapa_sitio_ifts12_v3.md`);** el archivo del Drive se conserva como
+    entregable fechado de UX/UI y no se edita.
   - **Wireframes (nueva ubicación versionable):** `documentacion/wireframes/` — 16 pantallas HTML de
     baja fidelidad alineadas al **Mapa del Sitio V2 (21/09/2026)** (13 públicas + 3 de
     administración: login, panel, formulario). CSS embebido autocontenido, escala de grises.

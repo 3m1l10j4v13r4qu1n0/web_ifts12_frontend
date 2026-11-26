@@ -98,7 +98,8 @@ logsayer quedó archivado en `docs/logbooks/logbook_legado_01.md` y **no se edit
 - Base de documentación completada (18/09/2026): `docs/01_global`, `docs/02_technical`,
   `docs/03_process` y `docs/04_user_stories/HU-01`; skill `fe-architect-scaffold` con
   endpoints genéricos por historia de usuario.
-- Ramas `feature/`/`fix/` se crean siempre desde `develop` (una rama = una tarea).
+- Ramas `feature/`/`fix/` se crean siempre desde `develop` (una rama = una tarea),
+  **salvo modo test vigente**: ver `.opencode/rules/integracion-test.md`.
 - Siempre ejecutar `npm run lint` · `npm run build` · `npm run test` al tocar código.
 
 ## Fuente de verdad y anti-alucinación
@@ -122,6 +123,12 @@ logsayer quedó archivado en `docs/logbooks/logbook_legado_01.md` y **no se edit
 
 ## Git (regla dura: `.opencode/rules/flujo-git.md`)
 
+- **Modo test vigente (regla dura del proyecto:
+  `.opencode/rules/integracion-test.md`):** con el sitio TEST desplegado, `develop` y
+  `main` quedan **congeladas** (sin commits, merges ni push) y todo se integra en
+  `fix/integracion-test-20261031` (base de ramas y destino de merge). El push va al remoto
+  `infra` y el merge a `develop` solo con autorización escrita de Infra (ticket 0000079) y
+  aprobación del usuario.
 - Prohibido trabajar directo sobre `main` o `develop`. Ramas `feature/`/`fix/`
   siempre desde `develop`, una rama = una tarea.
 - **Base de la rama:** cada tarea se crea desde el `develop` **del momento**
@@ -161,7 +168,8 @@ logsayer quedó archivado en `docs/logbooks/logbook_legado_01.md` y **no se edit
   `crear-sitio-web-completo`, `aplicar-estilos-disenio-web`,
   `mejorar-navegacion-web`, `storytelling-dijital`) y las `.opencode/rules/reglas-*.md`
   definen los criterios visuales del sitio (regla 90/10 de color, menú según el Mapa del Sitio
-  V2 de UX/UI — 9 items aprobados el 15/09/2026 —, logo enlazado a home, portada 1680×900, etc.).
+  V3 de UX/UI — 7 pestañas aprobadas por el instituto el 13/11/2026 —, logo enlazado a home,
+  portada 1680×900, etc.).
   Se activan a pedido
   del usuario (en su mayoría están `disable-model-invocation`).
 - **Anotaciones de diseño:** los textos de los exports que son notas de UX/UI (refs `RF-xx`,

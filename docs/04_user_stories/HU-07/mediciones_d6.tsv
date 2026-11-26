@@ -1,0 +1,71 @@
+# Mediciones D6 · HU-07 (20/11/2026) · valores finales tras D6.3
+# Método: docs/04_user_stories/HU-07/hu_07_pruebas.md §3 (14 rutas × 4 anchos).
+# Navegador: firefox-devtools sobre http://127.0.0.1:5173 (Playwright sin Chromium en la máquina).
+# Telón inhibido con sessionStorage 'ifts12-telon-visto'='1' (CA-07-06).
+# Columnas: ancho	ruta	h1_px	h1_fuente	cuerpo_fuente	mono	desborde	controles	chicos44	pie_min	col_accesos	nav_items	burger	nav_escritorio
+# desborde = document.documentElement.scrollWidth - innerWidth; chicos44 = controles visibles < 44 px.
+ancho	ruta	h1_px	h1_fuente	cuerpo_fuente	mono	desborde	controles	chicos44	pie_min	col_accesos	nav_items	burger	nav_escritorio
+1440	/	48	Plus Jakarta Sans	Source Sans 3	si	0	31	0	12	3	7	si	si
+1440	/institucional	48	Plus Jakarta Sans	Source Sans 3	si	0	28	0	12	—	7	si	si
+1440	/carreras	48	Plus Jakarta Sans	Source Sans 3	si	0	25	0	12	—	7	si	si
+1440	/carreras/analisis-de-sistemas	48	Plus Jakarta Sans	Source Sans 3	si	0	24	0	12	—	7	si	si
+1440	/carreras/gestion-parlamentaria	48	Plus Jakarta Sans	Source Sans 3	si	0	24	0	12	—	7	si	si
+1440	/ingresantes	48	Plus Jakarta Sans	Source Sans 3	si	0	29	0	12	—	7	si	si
+1440	/estudiantes	48	Plus Jakarta Sans	Source Sans 3	si	0	39	0	12	—	7	si	si
+1440	/tutorias	48	Plus Jakarta Sans	Source Sans 3	si	0	26	0	12	—	7	si	si
+1440	/docentes	48	Plus Jakarta Sans	Source Sans 3	si	0	29	0	12	—	7	si	si
+1440	/noticias	48	Plus Jakarta Sans	Source Sans 3	si	0	30	0	12	—	7	si	si
+1440	/faq	48	Plus Jakarta Sans	Source Sans 3	si	0	33	0	12	—	7	si	si
+1440	/contacto	48	Plus Jakarta Sans	Source Sans 3	si	0	36	0	12	—	7	si	si
+1440	/buscar?q=carreras	48	Plus Jakarta Sans	Source Sans 3	si	0	32	0	12	—	7	si	si
+1440	/ruta-inexistente	—	—	Source Sans 3	si	0	27	0	12	—	7	si	si
+1024	/	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	31	0	12	3	7	si	si
+1024	/institucional	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	28	0	12	—	7	si	si
+1024	/carreras	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	25	0	12	—	7	si	si
+1024	/carreras/analisis-de-sistemas	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	24	0	12	—	7	si	si
+1024	/carreras/gestion-parlamentaria	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	24	0	12	—	7	si	si
+1024	/ingresantes	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	29	0	12	—	7	si	si
+1024	/estudiantes	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	39	0	12	—	7	si	si
+1024	/tutorias	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	26	0	12	—	7	si	si
+1024	/docentes	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	29	0	12	—	7	si	si
+1024	/noticias	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	30	0	12	—	7	si	si
+1024	/faq	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	33	0	12	—	7	si	si
+1024	/contacto	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	36	0	12	—	7	si	si
+1024	/buscar?q=carreras	40.9375	Plus Jakarta Sans	Source Sans 3	si	0	32	0	12	—	7	si	si
+1024	/ruta-inexistente	—	—	Source Sans 3	si	0	27	0	12	—	7	si	si
+768	/	32	Plus Jakarta Sans	Source Sans 3	si	0	23	0	12	3	7	si	no
+768	/institucional	32	Plus Jakarta Sans	Source Sans 3	si	0	20	0	12	—	7	si	no
+768	/carreras	32	Plus Jakarta Sans	Source Sans 3	si	0	17	0	12	—	7	si	no
+768	/carreras/analisis-de-sistemas	32	Plus Jakarta Sans	Source Sans 3	si	0	16	0	12	—	7	si	no
+768	/carreras/gestion-parlamentaria	32	Plus Jakarta Sans	Source Sans 3	si	0	16	0	12	—	7	si	no
+768	/ingresantes	32	Plus Jakarta Sans	Source Sans 3	si	0	21	0	12	—	7	si	no
+768	/estudiantes	32	Plus Jakarta Sans	Source Sans 3	si	0	31	0	12	—	7	si	no
+768	/tutorias	32	Plus Jakarta Sans	Source Sans 3	si	0	18	0	12	—	7	si	no
+768	/docentes	32	Plus Jakarta Sans	Source Sans 3	si	0	21	0	12	—	7	si	no
+768	/noticias	32	Plus Jakarta Sans	Source Sans 3	si	0	22	0	12	—	7	si	no
+768	/faq	32	Plus Jakarta Sans	Source Sans 3	si	0	25	0	12	—	7	si	no
+768	/contacto	32	Plus Jakarta Sans	Source Sans 3	si	0	28	0	12	—	7	si	no
+768	/buscar?q=carreras	32	Plus Jakarta Sans	Source Sans 3	si	0	24	0	12	—	7	si	no
+768	/ruta-inexistente	—	—	Source Sans 3	si	0	19	0	12	—	7	si	no
+375	/	32	Plus Jakarta Sans	Source Sans 3	si	0	23	0	12	2	7	si	no
+375	/institucional	32	Plus Jakarta Sans	Source Sans 3	si	0	20	0	12	—	7	si	no
+375	/carreras	32	Plus Jakarta Sans	Source Sans 3	si	0	17	0	12	—	7	si	no
+375	/carreras/analisis-de-sistemas	32	Plus Jakarta Sans	Source Sans 3	si	0	16	0	12	—	7	si	no
+375	/carreras/gestion-parlamentaria	32	Plus Jakarta Sans	Source Sans 3	si	0	16	0	12	—	7	si	no
+375	/ingresantes	32	Plus Jakarta Sans	Source Sans 3	si	0	21	0	12	—	7	si	no
+375	/estudiantes	32	Plus Jakarta Sans	Source Sans 3	si	0	31	0	12	—	7	si	no
+375	/tutorias	32	Plus Jakarta Sans	Source Sans 3	si	0	18	0	12	—	7	si	no
+375	/docentes	32	Plus Jakarta Sans	Source Sans 3	si	0	21	0	12	—	7	si	no
+375	/noticias	32	Plus Jakarta Sans	Source Sans 3	si	0	22	0	12	—	7	si	no
+375	/faq	32	Plus Jakarta Sans	Source Sans 3	si	0	25	0	12	—	7	si	no
+375	/contacto	32	Plus Jakarta Sans	Source Sans 3	si	0	28	0	12	—	7	si	no
+375	/buscar?q=carreras	32	Plus Jakarta Sans	Source Sans 3	si	0	24	0	12	—	7	si	no
+375	/ruta-inexistente	—	—	Source Sans 3	si	0	19	0	12	—	7	si	no
+# Notas:
+# - Paridad con la referencia del artefacto (documentacion/referencia_visual_v2/capturas/mediciones.tsv): H1 48 px a 1440, 40.96 px a 1024 (40.9375 por redondeo del navegador) y 32 px a 768/375 en las 13 rutas con H1. Desborde 0 en las 56 combinaciones, igual que la referencia.
+# - El 404 no tiene H1 (se marca «—»): no se agregó texto nuevo por CA-07-01. Es la única diferencia de H1 contra la referencia.
+# - El checkbox de privacidad mide 20×20 px, pero su <label> mide 696×44 a 1440 y 44 de alto a 375: el área táctil real cumple 44 px. Se excluye de «chicos44» por ser el blanco del label.
+# - «col_accesos» solo aplica a la Home (hay .accesos-v2-rapidos): 3 columnas en 1440/1024/768 y 2 en 375 (CA-07-07). Los destacados siguen en 1 columna en celular.
+# - «nav_items» = 7 en las 14 rutas (Mapa del Sitio V3). El burger está visible y la nav de escritorio oculta en 768 y 375 (CA-07-08).
+# - El corte 380 px de D2.9 se retiró: no quedan elementos con .esfera-v2-celeste/.esfera-v2-verde en el sitio (las esferas actuales son .portada-v2-esfera-*). A 375 no hay desborde.
+# - «mono» = hay algún elemento con JetBrains Mono en la ruta (etiquetas y rótulos técnicos, CA-07-02).
