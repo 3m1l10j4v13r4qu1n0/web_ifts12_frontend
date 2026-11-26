@@ -73,6 +73,7 @@ hicieron estos cambios propios, todos con rama hija y merge sin push:
 | `854077e` | `docs/` (varios) | I2: se incorpora la documentación vigente del paquete del 25/11 en la rama de entrega. |
 | `7ee6d9f` | `src/styles/diseno.css` | I6-1: se reemplaza el `letter-spacing` negativo por `normal` en seis reglas de títulos chicos (desplegables de FAQ, tarjetas, calendario, ficha y enlaces) para que Plus Jakarta Sans no pegue las palabras. H1/H2, `.yr h4` y selectores sin render quedan igual. |
 | `774ab68` | `src/__tests__/espaciado-desplegables.test.ts` | I6-1: guard de regresión sin valores fijos; exige ausencia de espaciado negativo en esas reglas y conservación en los H1 grandes. |
+| `9b5d531` | `src/styles/diseno.css` | I6-1b: se agrega `word-spacing: 0.1em` en las mismas seis reglas porque el espacio de 3,0 px seguía chico. El espacio en «Boleto estudiantil» queda en 4,64 px (375) y 4,89 px (1440). |
 
 ## Pendiente (no bloquea la HU)
 

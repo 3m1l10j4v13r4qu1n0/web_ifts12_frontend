@@ -129,16 +129,23 @@ tocar nada.
 - **Objetivo:** con Plus Jakarta Sans real, recuperar el espacio entre palabras en los títulos
   chicos: «Boletoestudiantil» en Alumnos › Trámites y «¿Cómoaccedoal Campus Virtual?» en las
   preguntas. Aplica al acordeón de FAQ y a los trámites de Alumnos y Docentes.
-- **Rama:** `fix/hu09-i6-1-espaciado-desplegables`, desde `feature/administrable-20261125`.
+- **Ramas:** `fix/hu09-i6-1-espaciado-desplegables` y su continuación
+  `fix/hu09-i6-1b-espacio-palabras`, desde `feature/administrable-20261125`.
 - **Cambio:** `letter-spacing: normal` en `.fq > button, .fq > h3 > button`, `.h4`, `.q b`,
-  `.cal .row b`, `.facts b` y `.dl b`. Los H1/H2 grandes conservan el negativo; `.yr h4` (20 px),
-  `.lc b`, `.mmenu a` y los selectores sin render quedan afuera.
-- **Medición del espacio en «Boleto estudiantil»:** 2,75 px a 375 y 2,7 px a 1440 antes; 3,0 px en
-  ambos anchos después (ancho nativo del glifo espacio, con `word-spacing: 0`).
+  `.cal .row b`, `.facts b` y `.dl b`, más `word-spacing: 0.1em` en I6-1b. Los H1/H2 grandes
+  conservan el negativo; `.yr h4` (20 px), `.lc b`, `.mmenu a` y los selectores sin render quedan
+  afuera.
+- **Medición del espacio en «Boleto estudiantil»:** 2,75 px a 375 y 2,7 px a 1440 al inicio;
+  3,0 px tras I6-1 (ancho nativo del glifo, con `word-spacing: 0`) y 4,64 px a 375 / 4,89 px a
+  1440 tras I6-1b (rango pedido: 4,5–5,5 px).
+- **Enlace «Contacto» en Alumnos › Trámites:** con `document.fonts.ready` (63 caras, `loaded`), el
+  `<a class="lnk">` tiene texto «Contacto», color `color(srgb 0.0869 0.3622 0.5364)`, 15 px,
+  `opacity: 1`, `visibility: visible` y caja de 61×24 px. No se corrigió: no hay fallo de DOM ni
+  de tipografía. Captura del renglón en `detalle-contacto-*.jpg`.
 - **Listo cuando:** `npx biome check src`, `npx tsc -b`, `npx vitest run` (226 pruebas) y
   `npm run build` pasan; capturas antes/después de Inicio, Alumnos, FAQ y Docentes a 1440 y 375 px
-  con la tipografía real verificada (`document.fonts.load` / `check`) y `reducedMotion: 'reduce'`.
-- **Evidencia:** `/tmp/opencode/i6_1_antes_despues.tar.gz` (carpetas `antes/` y `despues/`). Merge
+  con todas las tipografías cargadas (`document.fonts.ready` + `check`) y `reducedMotion: 'reduce'`.
+- **Evidencia:** `/tmp/opencode/i6_1b_antes_despues.tar.gz` (carpetas `antes/` y `despues/`). Merge
   `--no-ff` a la rama de entrega, sin push.
 
 ### I7 · Contenidos de Edith
