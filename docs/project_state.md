@@ -48,6 +48,8 @@ fase: fase-10
   tipografías cargadas (`document.fonts.ready`) en `/tmp/opencode/i6_1b_antes_despues.tar.gz`;
   el enlace «Contacto» se verificó visible en el DOM y no se corrigió. Verificación en verde:
   biome, tsc, 226 pruebas y build.
+- **Tablero al día (27/11/2026):** I1, I2, I3 e I6-1 hechas; I4 en curso. Actualizado en el commit
+  de documentación previo al push autorizado de `feature/administrable-20261125` a infra.
 - **Fuentes vigentes:** `docs/01_global/acuerdo_reunion_2026_11_25.md` y
   `docs/01_global/consolidacion_feedback_2026_11_26.md`. Detalle y fichas pendientes en
   `docs/04_user_stories/HU-09/`.

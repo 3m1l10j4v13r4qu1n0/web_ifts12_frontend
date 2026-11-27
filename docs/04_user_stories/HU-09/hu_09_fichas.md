@@ -28,13 +28,13 @@ tocar nada.
 
 | ID | Ficha | Depende de | Estado |
 |---|---|---|---|
-| I1 | Rama de entrega con los 17 commits | — | pendiente |
-| I2 | Documentación en un commit aparte | I1 | pendiente |
-| I3 | Verificación local con el Backend `ed66d37` | I1 | pendiente |
-| I4 | Acuerdo de despliegue con el profesor e Infra | I3 | pendiente |
+| I1 | Rama de entrega con los 17 commits | — | hecha |
+| I2 | Documentación en un commit aparte | I1 | hecha |
+| I3 | Verificación local con el Backend `ed66d37` | I1 | hecha |
+| I4 | Acuerdo de despliegue con el profesor e Infra | I3 | en curso |
 | I5 | Correcciones de datos por el panel (AP, Apto Médico) | despliegue | pendiente |
 | I6 | QA en TEST y correcciones | despliegue | pendiente |
-| I6-1 | Espaciado de palabras en desplegables y títulos chicos | I3 | cerrada, mergeada sin push |
+| I6-1 | Espaciado de palabras en desplegables y títulos chicos | I3 | cerrada, mergeada |
 | I7 | Contenidos de Edith (correcciones, preguntas por rol) | despliegue | pendiente |
 | I8 | Entrega del 19/12 | I6, I7 | pendiente |
 
