@@ -68,7 +68,7 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
         clave: 'turno',
         etiqueta: 'Turno',
         maxLength: 40,
-        ayuda: 'Ej.: Vespertino o Matutino. Vacío = a confirmar.',
+        ayuda: 'Ej.: Vespertino o Matutino. Vacío = pendiente de carga.',
         columna: true,
       },
       {
