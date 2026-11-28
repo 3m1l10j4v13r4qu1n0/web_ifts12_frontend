@@ -35,15 +35,28 @@ export interface ContenidoBuscable {
  * 26/11/2026: «tutoria» no encontraba la página de Tutoría). Cada una con palabras clave.
  */
 const SECCIONES_EXTRA: readonly { etiqueta: string; href: string; claves: string }[] = [
-  ...MENU_SECUNDARIO.map((item) => ({ etiqueta: item.etiqueta, href: item.href, claves: '' })),
+  ...MENU_SECUNDARIO.filter((item) => item.href !== '/ingresantes').map((item) => ({
+    etiqueta: item.etiqueta,
+    href: item.href,
+    claves: item.href === '/graduados' ? 'egresados titulo en tramite constancia de titulo' : '',
+  })),
   { etiqueta: 'Tutoría', href: '/tutorias', claves: 'tutorias acompañamiento orientacion' },
   {
-    etiqueta: 'Inscripción a las carreras',
+    etiqueta: 'Ingresantes · Inscripción a las carreras',
     href: '/ingresantes',
     claves: 'inscribirme preinscripcion ingresantes requisitos ingreso',
   },
   { etiqueta: 'Calendario académico', href: '/alumnos#b-cal', claves: 'mesas examen fechas' },
-  { etiqueta: 'Trámites de Alumnos', href: '/alumnos#b-tramites', claves: 'constancias pases' },
+  {
+    etiqueta: 'Trámites de Alumnos',
+    href: '/alumnos#b-tramites',
+    claves: 'constancias certificados alumno regular examen pases',
+  },
+  {
+    etiqueta: 'Campus Virtual y SIU Guaraní (Alumnos)',
+    href: '/alumnos#b-accesos',
+    claves: 'campus moodle siu guarani autogestion plataformas',
+  },
   {
     etiqueta: 'Trámites docentes',
     href: '/docentes#b-tramites',

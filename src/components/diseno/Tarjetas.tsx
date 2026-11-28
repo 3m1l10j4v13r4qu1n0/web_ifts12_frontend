@@ -33,7 +33,7 @@ export function TarjetaCarrera({ carrera, indice }: { carrera: Carrera; indice: 
       </div>
       <div className="ft">
         <span className="chips-cc">
-          <Chip color={id.color}>{cursada || 'Turno a confirmar'}</Chip>
+          <Chip color={id.color}>{cursada || 'Turno pendiente de carga'}</Chip>
           {carrera.modalidad && <Chip color="#1d7aa3">{conModalidad(carrera.modalidad)}</Chip>}
         </span>
         <span className="lnk" style={{ '--c': id.color } as Estilo}>

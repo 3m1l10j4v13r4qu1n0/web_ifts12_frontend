@@ -69,4 +69,9 @@ export interface SeccionAdmin {
   sinAlta?: boolean;
   /** Sin baja: el registro se gestiona con su estado (consultas). */
   sinBaja?: boolean;
+  /**
+   * Campo que, vacío en un registro activo, indica contenido que todavía falta cargar: la tabla
+   * lo marca «Pendiente de carga» (distinto de «Inactivo», que es una baja/despublicación).
+   */
+  campoPendiente?: string;
 }

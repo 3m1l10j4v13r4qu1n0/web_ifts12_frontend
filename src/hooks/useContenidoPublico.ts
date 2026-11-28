@@ -73,6 +73,21 @@ export function useFaqs(categoria?: FaqCategoria) {
   };
 }
 
+/**
+ * Todas las preguntas publicadas, trámites incluidos, para la página general de Preguntas
+ * frecuentes (28/11/2026): es la misma consulta que usan Inicio y cada sección, así no hay dos
+ * versiones del mismo texto.
+ */
+export function useTodasLasFaqs() {
+  const consulta = useQuery({ queryKey: ['faqs'], queryFn: listarFaqs, staleTime: CINCO_MINUTOS });
+  return {
+    faqs: (consulta.data ?? []).map(mapFaq),
+    cargando: consulta.isPending,
+    error: consulta.error === null ? null : mensajeDeConsulta(consulta.error, 'las preguntas'),
+    recargar: () => void consulta.refetch(),
+  };
+}
+
 /** Preguntas y trámites juntos, para el buscador (cada resultado lleva a su sección). */
 export function useContenidoBuscable() {
   const consulta = useQuery({ queryKey: ['faqs'], queryFn: listarFaqs, staleTime: CINCO_MINUTOS });

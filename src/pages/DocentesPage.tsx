@@ -4,6 +4,8 @@ import {
   Cargando,
   EncabezadoDiseno,
   ErrorCarga,
+  Nota,
+  PENDIENTE_CARGA,
   Tarjeta,
   Vacio,
 } from '../components/diseno/Kit';
@@ -12,7 +14,8 @@ import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
 
 /**
- * Docentes: accesos a Campus y SIU, trámites (Apto Médico, DDJJ, licencias…) e instructivos.
+ * Docentes: accesos a Campus y SIU (solo acá y en Alumnos), trámites (Apto Médico, DDJJ,
+ * licencias…), instructivos y preguntas frecuentes de docentes.
  * Los trámites son la categoría «Trámites docentes» de las preguntas del panel y los
  * instructivos, documentos de la sección Docentes: todo se edita desde el administrador.
  * El cuerpo docente de cada carrera está en su ficha.
@@ -20,6 +23,7 @@ import { useDocumentos, useFaqs } from '../hooks/useContenidoPublico';
 function DocentesPage() {
   const documentos = useDocumentos({ seccion: 'docentes' });
   const tramites = useFaqs('tramites_docentes');
+  const preguntas = useFaqs('docentes');
   // Instructivos oficiales de los trámites (p. ej. el PDF del GCBA de Apto Médico): documentos
   // de la sección «tramites_docentes», cargados y editables desde el panel.
   const instructivos = useDocumentos({ seccion: 'tramites_docentes' });
@@ -47,7 +51,7 @@ function DocentesPage() {
                   color: '#2f61d6',
                   href: campus || undefined,
                   accion: 'Ingresar',
-                  pendiente: campus ? undefined : 'Enlace a confirmar',
+                  pendiente: campus ? undefined : 'Enlace pendiente de carga',
                 }}
               />
             )}
@@ -61,7 +65,7 @@ function DocentesPage() {
                   color: '#0b2c5e',
                   href: siu || undefined,
                   accion: 'Ingresar',
-                  pendiente: siu ? undefined : 'Enlace a confirmar',
+                  pendiente: siu ? undefined : 'Enlace pendiente de carga',
                 }}
               />
             )}
@@ -73,8 +77,7 @@ function DocentesPage() {
         lateral={{
           eyebrow: 'Trámites',
           titulo: 'Apto Médico y otros trámites',
-          texto:
-            'Cómo hacer cada trámite y sus instructivos oficiales. Lo que todavía falta confirmar figura como pendiente.',
+          texto: 'Cómo hacer cada trámite y sus instructivos oficiales.',
           color: '#1d7aa3',
         }}
       >
@@ -86,10 +89,7 @@ function DocentesPage() {
         ) : tramites.faqs.length > 0 ? (
           <FaqAcordeon items={tramites.faqs} mostrarCategoria={false} />
         ) : (
-          <Vacio
-            icono="doc"
-            titulo="Los trámites docentes se publican cuando el instituto los confirme."
-          />
+          <Vacio icono="doc" titulo={PENDIENTE_CARGA} />
         )}
         {(instructivos.data ?? []).length > 0 && (
           <section style={{ marginTop: 22 }} aria-labelledby="t-instructivos-docentes">
@@ -101,6 +101,25 @@ function DocentesPage() {
         )}
       </Bloque>
       <Bloque
+        id="b-faq"
+        lateral={{
+          eyebrow: 'Preguntas frecuentes',
+          titulo: 'Preguntas de docentes',
+          texto: 'Las mismas que figuran en Preguntas frecuentes, filtradas para docentes.',
+          color: '#2f61d6',
+        }}
+      >
+        {preguntas.cargando ? (
+          <Cargando que="las preguntas" />
+        ) : preguntas.error ? (
+          <ErrorCarga que="las preguntas" alReintentar={preguntas.recargar} />
+        ) : preguntas.faqs.length > 0 ? (
+          <FaqAcordeon items={preguntas.faqs} mostrarCategoria={false} />
+        ) : (
+          <Nota>{PENDIENTE_CARGA}</Nota>
+        )}
+      </Bloque>
+      <Bloque
         id="b-repositorio"
         lateral={{
           eyebrow: 'Repositorio',
@@ -109,10 +128,7 @@ function DocentesPage() {
           color: '#0b2c5e',
         }}
       >
-        <DocumentosDiseno
-          consulta={documentos}
-          vacio="Todavía no hay documentos para docentes publicados."
-        />
+        <DocumentosDiseno consulta={documentos} vacio={PENDIENTE_CARGA} />
       </Bloque>
     </main>
   );

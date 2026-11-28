@@ -32,6 +32,10 @@ export interface Carrera {
   apiId?: number;
   /** Orden de publicación cargado en el panel (migración 0004). */
   orden?: number;
+  /** Mostrar el índice «En esta carrera» (panel, migración 0005). */
+  mostrarIndice?: boolean;
+  /** Mostrar la nómina del cuerpo docente en la ficha (panel, migración 0005). */
+  mostrarCuerpoDocente?: boolean;
 }
 
 export interface Noticia {

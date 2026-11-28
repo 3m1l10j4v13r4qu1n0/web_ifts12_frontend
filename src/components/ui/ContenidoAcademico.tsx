@@ -161,11 +161,7 @@ export function CuerpoDocente({ carreraId }: { carreraId?: number }) {
     return <ErrorCarga que="el cuerpo docente" alReintentar={() => void consulta.refetch()} />;
   if (carreraId !== undefined && consulta.isPending) return <Cargando que="el cuerpo docente" />;
   if (filas.length === 0) {
-    return (
-      <Nota>
-        La nómina del cuerpo docente de esta carrera se publica cuando el instituto la envíe.
-      </Nota>
-    );
+    return <Nota>Información pendiente de carga.</Nota>;
   }
   if (filas.some((f) => f.materias)) {
     return (

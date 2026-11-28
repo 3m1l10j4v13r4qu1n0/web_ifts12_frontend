@@ -93,8 +93,6 @@ describe('InstitucionalPage', () => {
     expect((await screen.findAllByRole('alert'))[0]).toHaveTextContent(
       'No pudimos cargar las autoridades',
     );
-    expect(
-      await screen.findByText(/Todavía no hay un documento publicado en este bloque/),
-    ).toBeInTheDocument();
+    expect((await screen.findAllByText('Información pendiente de carga.'))[0]).toBeInTheDocument();
   });
 });

@@ -122,7 +122,7 @@ function IngresantesPage() {
                   </span>
                 </a>
               ) : aConfirmar('url_preinscripcion') ? (
-                <Pendiente>Enlace oficial a confirmar por el instituto</Pendiente>
+                <Pendiente>Enlace oficial pendiente de carga</Pendiente>
               ) : null}
               {instructivo && (
                 <a

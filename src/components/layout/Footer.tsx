@@ -41,9 +41,9 @@ function Footer() {
     .map((linea) => linea.trim())
     .filter(Boolean);
   const subte = estacionesSubte(dato('como_llegar_subte'));
+  // Campus y SIU ya no van en el pie: sus accesos están solo dentro de Alumnos y Docentes
+  // (profesor, 28/11/2026). Queda la preinscripción del GCBA, que es para ingresantes.
   const plataformas = [
-    { id: 'campus', etiqueta: 'Campus Virtual Moodle', clave: 'url_campus' as const },
-    { id: 'siu', etiqueta: 'SIU Guaraní · Autogestión', clave: 'url_siu' as const },
     { id: 'inscripcion', etiqueta: 'Preinscripción GCBA', clave: 'url_preinscripcion' as const },
   ].map((item) => ({ ...item, href: dato(item.clave), aConfirmar: aConfirmar(item.clave) }));
   return (
@@ -71,7 +71,7 @@ function Footer() {
                   </span>
                   <span>
                     <b>Horario</b>
-                    {dato('horario_atencion') || <Pendiente>A confirmar</Pendiente>}
+                    {dato('horario_atencion') || <Pendiente />}
                   </span>
                 </div>
               )}
@@ -82,11 +82,7 @@ function Footer() {
                   </span>
                   <span>
                     <b>Correo institucional</b>
-                    {correo ? (
-                      <a href={`mailto:${correo}`}>{correo}</a>
-                    ) : (
-                      <Pendiente>A confirmar</Pendiente>
-                    )}
+                    {correo ? <a href={`mailto:${correo}`}>{correo}</a> : <Pendiente />}
                   </span>
                 </div>
               )}
@@ -174,7 +170,7 @@ function Footer() {
                   {item.etiqueta}
                 </a>
               ) : item.aConfirmar ? (
-                <span key={item.id}>{item.etiqueta} · a confirmar</span>
+                <span key={item.id}>{item.etiqueta} · pendiente de carga</span>
               ) : null,
             )}
           </nav>

@@ -15,6 +15,7 @@ import {
   Nota,
   Ondas,
   Partido,
+  PENDIENTE_CARGA,
   Pendiente,
 } from '../components/diseno/Kit';
 import { CuerpoDocente, MateriasDelPlan } from '../components/ui/ContenidoAcademico';
@@ -23,7 +24,6 @@ import { useCarreras } from '../hooks/useCarreras';
 import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useDocumentos } from '../hooks/useContenidoPublico';
 import type { DocumentoApi } from '../types/api/contenido.schema';
-import { conTurno } from '../utils/textos';
 import PaginaNoEncontrada from './PaginaNoEncontrada';
 
 /**
@@ -53,14 +53,27 @@ export function unirMismoArchivo(documentos: DocumentoApi[]): DocumentoApi[] {
   return resultado;
 }
 
-/** El plan de estudios va primero y reúne el plan y su resolución (reunión del 25/11/2026). */
-const SECCIONES: [string, string][] = [
-  ['s-plan', 'Plan de estudios'],
-  ['s-pres', 'Presentación'],
-  ['s-datos', 'Modalidad y horarios'],
-  ['s-mat', 'Materias y correlatividades'],
-  ['s-doc', 'Cuerpo docente'],
-];
+/**
+ * Apartados de la ficha, en orden. El índice «En esta carrera» se arma SOLO con los que se
+ * muestran (sin anclas rotas): el cuerpo docente entra únicamente si la carrera lo publica.
+ */
+export function seccionesVisibles(mostrarCuerpoDocente: boolean): [string, string][] {
+  return [
+    ['s-plan', 'Plan de estudios'],
+    ['s-pres', 'Presentación'],
+    ['s-datos', 'Modalidad y horarios'],
+    ['s-mat', 'Materias y correlatividades'],
+    ...(mostrarCuerpoDocente ? ([['s-doc', 'Cuerpo docente']] as [string, string][]) : []),
+  ];
+}
+
+/** «Matutino · 9:00 a 13:00 h»: turno y horario juntos, una sola vez (Edith, 26/11/2026). */
+export function turnoYHorario(turno?: string, horario?: string): string | undefined {
+  if (!turno && !horario) return undefined;
+  const t = turno ? turno.replace(/^turno\s+/i, '') : '';
+  const nombre = t ? t.charAt(0).toUpperCase() + t.slice(1) : '';
+  return [nombre, horario].filter(Boolean).join(' · ');
+}
 
 function Seccion({
   id,
@@ -87,7 +100,12 @@ function Seccion({
   );
 }
 
-/** Ficha de carrera: plan de estudios primero (con su resolución), datos, materias y nómina. */
+/**
+ * Ficha de carrera: plan de estudios primero (con su resolución), presentación, datos de
+ * cursada, materias y —si la carrera lo publica— la nómina docente. Desde el 28/11/2026 el
+ * índice y el cuerpo docente se muestran u ocultan por carrera desde el panel (ocultar no borra
+ * datos) y no hay bloque «Otras carreras»: la oferta completa está en el menú.
+ */
 function CarreraDetallePage() {
   const { id } = useParams<{ id: string }>();
   const { carreras, cargando, error, recargar } = useCarreras();
@@ -118,7 +136,9 @@ function CarreraDetallePage() {
   if (carrera === undefined) return <PaginaNoEncontrada />;
 
   const identidad = identidadCarrera(carrera.id, carrera.nombre);
-  const otras = carreras.filter((item) => item.id !== carrera.id);
+  const mostrarDocentes = carrera.mostrarCuerpoDocente === true;
+  const secciones = seccionesVisibles(mostrarDocentes);
+  const cursada = turnoYHorario(carrera.turno, carrera.horario);
   const docs = documentos.data ?? [];
   const planes = docs.filter((d) => d.tipo === 'plan');
   const resoluciones = docs.filter((d) => d.tipo === 'resolucion');
@@ -176,7 +196,7 @@ function CarreraDetallePage() {
               <DocumentosDiseno
                 documentos={documentosPlan}
                 consulta={documentos}
-                vacio="El plan de estudios y su resolución se publican cuando el instituto los valide."
+                vacio={PENDIENTE_CARGA}
               />
             </Seccion>
             <Seccion id="s-pres" titulo="Presentación">
@@ -185,37 +205,22 @@ function CarreraDetallePage() {
                   {carrera.descripcionBreve}
                 </p>
               ) : (
-                <Nota>
-                  El texto de presentación se publica cuando el instituto valide la ficha de la
-                  carrera.
-                </Nota>
+                <Nota>{PENDIENTE_CARGA}</Nota>
               )}
             </Seccion>
             <Seccion id="s-datos" titulo="Modalidad y horarios">
-              <div className="facts" data-r="">
+              <div className="facts facts-compactos" data-r="">
                 <div>
                   <small>Título que otorga</small>
-                  <b>
-                    {carrera.tituloOtorgado ?? <Pendiente>A confirmar por el instituto</Pendiente>}
-                  </b>
+                  <b>{carrera.tituloOtorgado ?? <Pendiente />}</b>
                 </div>
                 <div>
                   <small>Duración</small>
-                  <b>{duracion ?? <Pendiente>A confirmar por el instituto</Pendiente>}</b>
+                  <b>{duracion ?? <Pendiente />}</b>
                 </div>
                 <div>
                   <small>Turno</small>
-                  <b>
-                    {carrera.turno ? (
-                      conTurno(carrera.turno)
-                    ) : (
-                      <Pendiente>A confirmar por el instituto</Pendiente>
-                    )}
-                  </b>
-                </div>
-                <div>
-                  <small>Horario</small>
-                  <b>{carrera.horario ?? <Pendiente>A confirmar por el instituto</Pendiente>}</b>
+                  <b>{cursada ?? <Pendiente />}</b>
                 </div>
                 <div>
                   <small>Modalidad</small>
@@ -227,7 +232,7 @@ function CarreraDetallePage() {
                         carrera.modalidad
                       )
                     ) : (
-                      <Pendiente>A confirmar por el instituto</Pendiente>
+                      <Pendiente />
                     )}
                   </b>
                 </div>
@@ -241,9 +246,13 @@ function CarreraDetallePage() {
             <Seccion id="s-mat" titulo="Materias y correlatividades">
               <MateriasDelPlan slug={carrera.id} />
             </Seccion>
-            <Seccion id="s-doc" titulo="Cuerpo docente">
-              <CuerpoDocente carreraId={carrera.apiId} />
-            </Seccion>
+            {/* Oculto por defecto (Edith: es información para quienes cursan). Se vuelve a
+                mostrar desde Panel › Carreras sin recargar la nómina. */}
+            {mostrarDocentes && (
+              <Seccion id="s-doc" titulo="Cuerpo docente">
+                <CuerpoDocente carreraId={carrera.apiId} />
+              </Seccion>
+            )}
           </div>
           <aside className="cd-aside" aria-label="Accesos de la carrera">
             <div className="abox dark" data-r="r" style={{ '--c': identidad.color } as Estilo}>
@@ -267,38 +276,20 @@ function CarreraDetallePage() {
                 Ir al formulario de consulta <Icono nombre="arrow" tamano={16} grosor={2.2} />
               </Link>
             </div>
-            <nav
-              className="abox toc"
-              data-r="r"
-              style={{ '--d': '.06s' } as Estilo}
-              aria-label="En esta carrera"
-            >
-              <h3 className="h4">En esta carrera</h3>
-              {SECCIONES.map(([ancla, etiqueta]) => (
-                <button key={ancla} type="button" onClick={() => irA(ancla)}>
-                  {etiqueta}
-                </button>
-              ))}
-            </nav>
-            {otras.length > 0 && (
-              <div className="abox" data-r="r" style={{ '--d': '.12s' } as Estilo}>
-                <h3 className="h4">Otras carreras</h3>
-                <div className="others">
-                  {otras.map((otra) => {
-                    const o = identidadCarrera(otra.id, otra.nombre);
-                    return (
-                      <Link
-                        key={otra.id}
-                        to={`/carreras/${otra.id}`}
-                        style={{ '--c': o.color } as Estilo}
-                      >
-                        <i />
-                        {o.corto}
-                      </Link>
-                    );
-                  })}
-                </div>
-              </div>
+            {carrera.mostrarIndice !== false && (
+              <nav
+                className="abox toc toc-discreto"
+                data-r="r"
+                style={{ '--d': '.06s' } as Estilo}
+                aria-label="En esta carrera"
+              >
+                <h3 className="h4">En esta carrera</h3>
+                {secciones.map(([ancla, etiqueta]) => (
+                  <button key={ancla} type="button" onClick={() => irA(ancla)}>
+                    {etiqueta}
+                  </button>
+                ))}
+              </nav>
             )}
           </aside>
         </div>

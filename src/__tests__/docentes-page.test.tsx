@@ -116,8 +116,6 @@ describe('DocentesPage', () => {
 
   it('sin documentos lo informa', async () => {
     renderConRouter(<DocentesPage />, { ruta: '/docentes' });
-    expect(
-      await screen.findByText('Todavía no hay documentos para docentes publicados.'),
-    ).toBeInTheDocument();
+    expect((await screen.findAllByText('Información pendiente de carga.'))[0]).toBeInTheDocument();
   });
 });

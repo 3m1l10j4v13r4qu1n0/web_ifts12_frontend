@@ -8,6 +8,7 @@ import ContactoPage from '../pages/ContactoPage';
 import DocentesPage from '../pages/DocentesPage';
 import EstudiantesPage from '../pages/EstudiantesPage';
 import FaqPage from '../pages/FaqPage';
+import GraduadosPage from '../pages/GraduadosPage';
 import HomePage from '../pages/HomePage';
 import IngresantesPage from '../pages/IngresantesPage';
 import InstitucionalPage from '../pages/InstitucionalPage';
@@ -35,6 +36,8 @@ function AppRouter() {
       <Route path="/alumnos" element={<EstudiantesPage />} />
       <Route path="/estudiantes" element={<RedirigirAAlumnos />} />
       <Route path="/docentes" element={<DocentesPage />} />
+      <Route path="/graduados" element={<GraduadosPage />} />
+      <Route path="/egresados" element={<Navigate to="/graduados" replace />} />
       <Route path="/tutorias" element={<TutoriasPage />} />
       <Route path="/institucional" element={<InstitucionalPage />} />
       <Route path="/noticias" element={<NoticiasPage />} />

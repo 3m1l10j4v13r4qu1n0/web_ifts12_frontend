@@ -52,6 +52,9 @@ export interface CarreraApi {
   /** Orden de publicación (migración 0004); ausente en backends anteriores. */
   orden?: number | null;
   activa: boolean;
+  /** Controles de publicación de la ficha (migración 0005). */
+  mostrar_indice?: boolean;
+  mostrar_cuerpo_docente?: boolean;
   created_at: string;
   updated_at: string;
   planes: CarreraPlanSummaryApi[];

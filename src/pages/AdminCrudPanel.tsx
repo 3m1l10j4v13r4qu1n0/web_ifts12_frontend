@@ -245,7 +245,10 @@ function CrudAcademico({ seccion }: { seccion: SeccionAdmin }) {
                 ? 'Inactivo'
                 : registro.publicada === false
                   ? 'Borrador'
-                  : 'Activo'
+                  : seccion.campoPendiente &&
+                      String(registro[seccion.campoPendiente] ?? '').trim() === ''
+                    ? 'Pendiente de carga'
+                    : 'Activo'
               : 'Vinculado',
           }),
     },

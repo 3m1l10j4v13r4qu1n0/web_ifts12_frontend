@@ -7,9 +7,10 @@ import {
   ErrorCarga,
   type Estilo,
   Nota,
+  PENDIENTE_CARGA,
   SubNav,
 } from '../components/diseno/Kit';
-import { SUBSECCIONES_INSTITUCIONAL } from '../components/layout/Header';
+import { SUBSECCIONES_INSTITUCIONAL } from '../constants/navegacion';
 import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useDocumentos, usePersonas } from '../hooks/useContenidoPublico';
 import type { PersonaApi } from '../types/api/contenido.schema';
@@ -69,7 +70,12 @@ function Grupo({
   );
 }
 
-/** Institucional: personas (API), normativa (documentos) y enlaces. */
+/**
+ * Institucional: personas (API) y «Normativa y documentos», que agrupa el Régimen de Estudios y
+ * Enseñanza, el Régimen de Convivencia (código) y los enlaces de interés (28/11/2026: se agrupan,
+ * no se borran). El Consejo de Convivencia es un órgano con integrantes: va con las personas.
+ * El orden de JTP y ATP es el campo «Orden» del panel (por apellido); Bedelía, por apellido.
+ */
 function InstitucionalPage() {
   const personas = usePersonas();
   const normativa = useDocumentos({ seccion: 'institucional' });
@@ -135,7 +141,7 @@ function InstitucionalPage() {
               </div>
             )}
             {/* El Consejo Directivo está vencido (Edith, 16/11/2026): no se publica. */}
-            {autoridades.length === 0 && <Nota>Las autoridades todavía no están publicadas.</Nota>}
+            {autoridades.length === 0 && <Nota>{PENDIENTE_CARGA}</Nota>}
           </>
         )}
       </Bloque>
@@ -175,7 +181,7 @@ function InstitucionalPage() {
               personas={de('bedelia').slice().sort(porApellido)}
             />
           ) : (
-            <Nota>El equipo de Bedelía se publica cuando el instituto lo confirme.</Nota>
+            <Nota>{PENDIENTE_CARGA}</Nota>
           ))}
       </Bloque>
       <Bloque
@@ -196,69 +202,66 @@ function InstitucionalPage() {
               conCargo
             />
           ) : (
-            <Nota>
-              La composición vigente del Consejo de Convivencia se publica cuando el instituto la
-              confirme.
-            </Nota>
+            <Nota>{PENDIENTE_CARGA}</Nota>
           ))}
       </Bloque>
       <Bloque
-        id="b-estudios"
+        id="b-normativa"
         lateral={{
           eyebrow: 'Normativa',
-          titulo: 'Régimen de Estudios y Enseñanza',
-          texto:
-            'Reglamentación académica sobre asistencias, condiciones de regularidad, promociones y turnos de exámenes finales.',
+          titulo: 'Normativa y documentos',
+          texto: 'Régimen de Estudios y Enseñanza, Régimen de Convivencia y enlaces de interés.',
           color: '#2f61d6',
         }}
       >
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <DocumentosDiseno
-            consulta={normativa}
-            documentos={docs.filter((d) => esEstudios(d.titulo))}
-            vacio="Todavía no hay un documento publicado en este bloque."
-          />
-          <Nota>
-            Las condiciones de regularidad (asistencia y aprobación) están explicadas en las{' '}
-            <Link className="lnk" to="/faq">
-              preguntas frecuentes
-            </Link>
-            .
-          </Nota>
+        <div className="norm-grupo">
+          <section id="b-estudios" aria-labelledby="t-estudios">
+            <h3 className="h4" id="t-estudios">
+              Régimen de Estudios y Enseñanza
+            </h3>
+            <p className="muted norm-texto">
+              Reglamentación académica sobre asistencias, condiciones de regularidad, promociones y
+              turnos de exámenes finales.
+            </p>
+            <DocumentosDiseno
+              consulta={normativa}
+              documentos={docs.filter((d) => esEstudios(d.titulo))}
+              vacio={PENDIENTE_CARGA}
+            />
+            <p className="muted norm-texto">
+              Las condiciones de regularidad (asistencia y aprobación) también están explicadas en
+              las{' '}
+              <Link className="lnk" to="/faq?publico=alumnos">
+                preguntas frecuentes de Alumnos
+              </Link>
+              .
+            </p>
+          </section>
+          <section id="b-convivencia" aria-labelledby="t-convivencia">
+            <h3 className="h4" id="t-convivencia">
+              Régimen de Convivencia
+            </h3>
+            <p className="muted norm-texto">
+              Código de convivencia institucional que rige la relación entre la comunidad educativa:
+              alumnos, cuerpo docente y bedelía.
+            </p>
+            <DocumentosDiseno
+              consulta={normativa}
+              documentos={docs.filter((d) => !esEstudios(d.titulo))}
+              vacio={PENDIENTE_CARGA}
+            />
+          </section>
+          <section id="b-enlaces" aria-labelledby="t-enlaces">
+            <h3 className="h4" id="t-enlaces">
+              Enlaces de interés
+            </h3>
+            {enlaces.length > 0 ? (
+              <DocumentosDiseno consulta={normativa} documentos={enlaces} vacio="" />
+            ) : (
+              <Nota>{PENDIENTE_CARGA}</Nota>
+            )}
+          </section>
         </div>
-      </Bloque>
-      <Bloque
-        id="b-convivencia"
-        lateral={{
-          eyebrow: 'Normativa',
-          titulo: 'Régimen de Convivencia',
-          texto:
-            'Código de convivencia institucional que rige la relación entre la comunidad educativa: alumnos, cuerpo docente y bedelía.',
-          color: '#0b2c5e',
-        }}
-      >
-        <DocumentosDiseno
-          consulta={normativa}
-          documentos={docs.filter((d) => !esEstudios(d.titulo))}
-          vacio="La normativa de convivencia se publica cuando esté disponible."
-        />
-      </Bloque>
-      <Bloque
-        id="b-enlaces"
-        lateral={{
-          titulo: 'Enlaces de interés institucional',
-          texto: 'Sitios externos relacionados con el instituto.',
-          color: '#4aa3d4',
-        }}
-      >
-        {enlaces.length > 0 ? (
-          <DocumentosDiseno consulta={normativa} documentos={enlaces} vacio="" />
-        ) : (
-          <Nota>
-            Los enlaces de interés (Ciudad Bilingüe, Centro de Simulación) se publican cuando el
-            instituto confirme sus direcciones.
-          </Nota>
-        )}
       </Bloque>
     </main>
   );

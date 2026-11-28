@@ -66,7 +66,9 @@ describe('Panel · contenidos del sitio', () => {
       target: { value: '¿Pregunta?' },
     });
     fireEvent.change(screen.getByLabelText(/Respuesta/), { target: { value: 'Respuesta.' } });
-    fireEvent.change(screen.getByLabelText(/Categoría/), { target: { value: 'ingresantes' } });
+    fireEvent.change(screen.getByLabelText(/Público \(categoría\)/), {
+      target: { value: 'ingresantes' },
+    });
     fireEvent.click(screen.getByRole('button', { name: 'Guardar cambios' }));
     await waitFor(() =>
       expect(guardarAdmin).toHaveBeenCalledWith(

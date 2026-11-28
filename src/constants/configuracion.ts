@@ -12,7 +12,7 @@ export const CONFIG_POR_DEFECTO = {
   direccion_postal: DATOS_CONTACTO.direccionPostal,
   direccion_referencia: 'Zona Once · Plaza Miserere',
   horario_atencion: DATOS_CONTACTO.horario,
-  horario_atencion_corto: 'L a V · 18:30 a 22:30 h',
+  horario_atencion_corto: 'L a V · 18:30 a 21:30 h',
   correo_institucional: DATOS_CONTACTO.correo,
   contacto_correo_receptor: '',
   contacto_bajada: 'Consultas generales y de ingreso.',

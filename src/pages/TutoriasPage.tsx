@@ -18,7 +18,7 @@ function TutoriasPage() {
   return (
     <main>
       <EncabezadoDiseno
-        migas={[{ etiqueta: 'Tutoría' }]}
+        migas={[{ etiqueta: 'Alumnos', href: '/alumnos' }, { etiqueta: 'Tutoría' }]}
         eyebrow="Acompañamiento"
         titulo="Tutoría"
         color="#1d7aa3"
@@ -56,8 +56,8 @@ function TutoriasPage() {
               </p>
             ) : aConfirmar('tutoria_correo') ? (
               <p className="muted" style={{ fontSize: 15.5, marginBottom: 12 }}>
-                Correo institucional de Tutoría: <Pendiente>a confirmar por el instituto</Pendiente>
-                . Mientras tanto, podés consultar en el instituto durante el horario de atención.
+                Correo institucional de Tutoría: <Pendiente>pendiente de carga</Pendiente>. Mientras
+                tanto, podés consultar en el instituto durante el horario de atención.
               </p>
             ) : null}
             {campus && (

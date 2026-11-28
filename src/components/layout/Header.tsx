@@ -1,7 +1,11 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { identidadCarrera, nombreSinPrefijo } from '../../constants/identidadCarreras';
-import { MENU_PRINCIPAL, MENU_SECUNDARIO } from '../../constants/navegacion';
+import {
+  MENU_PRINCIPAL,
+  MENU_SECUNDARIO,
+  SUBSECCIONES_INSTITUCIONAL,
+} from '../../constants/navegacion';
 import { useCarreras } from '../../hooks/useCarreras';
 import { useConfiguracion } from '../../hooks/useConfiguracion';
 import { conTurno } from '../../utils/textos';
@@ -9,25 +13,84 @@ import Icono from '../diseno/Icono';
 import BuscadorGlobal from './BuscadorGlobal';
 import MobileMenu from './MobileMenu';
 
-/** Anclas de Institucional (bloques de la página). */
-export const SUBSECCIONES_INSTITUCIONAL = [
-  ['Autoridades', 'b-autoridades'],
-  ['Equipo pedagógico', 'b-plantel'],
-  ['Equipo de Bedelía', 'b-bedelia'],
-  ['Consejo de Convivencia', 'b-consejo'],
-  ['Régimen de Estudios y Enseñanza', 'b-estudios'],
-  ['Régimen de Convivencia', 'b-convivencia'],
-  ['Enlaces de interés', 'b-enlaces'],
-] as const;
-const COLORES_SUB = ['#2f61d6', '#1d7aa3', '#123d80', '#4aa3d4', '#2f61d6', '#0b2c5e', '#1d7aa3'];
+const COLORES_SUB = ['#2f61d6', '#1d7aa3', '#123d80', '#4aa3d4', '#0b2c5e'];
+
+/**
+ * Institucional: un único acceso compacto con desplegable (profesor, 28/11/2026). Se abre con
+ * clic o con Enter/Espacio, se recorre con Tab y se cierra con Escape, con un clic afuera o al
+ * navegar. El pasar el mouse lo sigue mostrando, pero ya no es la única forma de abrirlo.
+ */
+function MenuInstitucional({ activo }: { activo: boolean }) {
+  const [abierto, setAbierto] = useState(false);
+  const contenedor = useRef<HTMLDivElement>(null);
+  const boton = useRef<HTMLButtonElement>(null);
+  const idPanel = useId();
+  const { pathname, hash } = useLocation();
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: al navegar se cierra
+  useEffect(() => setAbierto(false), [pathname, hash]);
+  useEffect(() => {
+    if (!abierto) return;
+    const alClic = (evento: MouseEvent) => {
+      if (!contenedor.current?.contains(evento.target as Node)) setAbierto(false);
+    };
+    const alTeclear = (evento: KeyboardEvent) => {
+      if (evento.key === 'Escape') {
+        setAbierto(false);
+        boton.current?.focus();
+      }
+    };
+    // Al salir con Tab del desplegable, se cierra.
+    const nodo = contenedor.current;
+    const alSalirFoco = (evento: FocusEvent) => {
+      if (!nodo?.contains(evento.relatedTarget as Node | null)) setAbierto(false);
+    };
+    document.addEventListener('mousedown', alClic);
+    document.addEventListener('keydown', alTeclear);
+    nodo?.addEventListener('focusout', alSalirFoco);
+    return () => {
+      document.removeEventListener('mousedown', alClic);
+      document.removeEventListener('keydown', alTeclear);
+      nodo?.removeEventListener('focusout', alSalirFoco);
+    };
+  }, [abierto]);
+
+  return (
+    <div ref={contenedor} className={`it desp ${activo ? 'on' : ''} ${abierto ? 'abierto' : ''}`}>
+      <button
+        ref={boton}
+        type="button"
+        aria-expanded={abierto}
+        aria-controls={idPanel}
+        onClick={() => setAbierto((valor) => !valor)}
+      >
+        Institucional
+        <Icono nombre="chev" tamano={13} grosor={2.4} className="chev" />
+      </button>
+      <div className="mega" id={idPanel}>
+        <Link to="/institucional" className="mega-todo">
+          <i style={{ background: '#0b2c5e' }} />
+          <span>Ver todo Institucional</span>
+        </Link>
+        {SUBSECCIONES_INSTITUCIONAL.map(([etiqueta, ancla], i) => (
+          <Link key={ancla} to={`/institucional#${ancla}`}>
+            <i style={{ background: COLORES_SUB[i % COLORES_SUB.length] }} />
+            <span>{etiqueta}</span>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
 
 /** Ocultar el encabezado al bajar solo si se activa el movimiento extendido. */
 const OCULTAR_AL_BAJAR = import.meta.env.VITE_ANIMACION_EXTENDIDA === 'true';
 
 /**
- * Encabezado: barra superior con dirección, horario de atención y el menú secundario
- * (Alumnos y Docentes); marca; menú principal de seis entradas (25/11/2026)
- * con submenús de Carreras e Institucional; buscador y menú móvil.
+ * Encabezado: barra superior con dirección, horario de atención y los accesos de comunidad
+ * (Ingresantes, Alumnos, Docentes y Graduados); marca; menú principal (Inicio → Institucional →
+ * Carreras → …) con el desplegable de Institucional y el de Carreras; buscador y menú móvil.
+ * Sin accesos directos a Campus ni SIU (están dentro de Alumnos y Docentes).
  * Por defecto el encabezado queda siempre visible (revisión 13/11).
  */
 function Header() {
@@ -97,7 +160,7 @@ function Header() {
               </span>
             )}
           </div>
-          {/* Barra azul: solo Alumnos y Docentes (decisión final del profesor, 25/11). */}
+          {/* Accesos de comunidad (28/11/2026). */}
           <nav aria-label="Comunidad del instituto">
             {MENU_SECUNDARIO.map((item) => (
               <NavLink
@@ -132,14 +195,17 @@ function Header() {
           </Link>
           <nav className="nav" id="nav" aria-label="Navegación principal">
             {MENU_PRINCIPAL.map((item) => {
-              const conMenu = item.href === '/carreras' || item.href === '/institucional';
+              if (item.href === '/institucional') {
+                return <MenuInstitucional key={item.href} activo={activo(item.href)} />;
+              }
+              const conMenu = item.href === '/carreras';
               return (
                 <div key={item.href} className={`it ${activo(item.href) ? 'on' : ''}`}>
                   <NavLink to={item.href} end={item.href === '/'}>
                     {item.etiqueta}
                     {conMenu && <Icono nombre="chev" tamano={13} grosor={2.4} className="chev" />}
                   </NavLink>
-                  {item.href === '/carreras' && carreras.length > 0 && (
+                  {conMenu && carreras.length > 0 && (
                     <div className="mega" style={{ minWidth: 430 }}>
                       {carreras.map((carrera) => {
                         const id = identidadCarrera(carrera.id, carrera.nombre);
@@ -158,16 +224,6 @@ function Header() {
                           </Link>
                         );
                       })}
-                    </div>
-                  )}
-                  {item.href === '/institucional' && (
-                    <div className="mega">
-                      {SUBSECCIONES_INSTITUCIONAL.map(([etiqueta, ancla], i) => (
-                        <Link key={ancla} to={`/institucional#${ancla}`}>
-                          <i style={{ background: COLORES_SUB[i] }} />
-                          <span>{etiqueta}</span>
-                        </Link>
-                      ))}
                     </div>
                   )}
                 </div>

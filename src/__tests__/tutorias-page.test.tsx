@@ -15,7 +15,7 @@ describe('TutoriasPage (revisión del 26/11)', () => {
 
   it('no afirma que el correo esté en Alumnos mientras esté a confirmar ni publica datos personales', async () => {
     renderConRouter(<TutoriasPage />, { ruta: '/tutorias' });
-    expect(await screen.findByText(/a confirmar por el instituto/)).toBeInTheDocument();
+    expect(await screen.findByText(/pendiente de carga/)).toBeInTheDocument();
     expect(
       screen.queryByText(/El correo institucional de Tutoría está en la sección Alumnos/),
     ).toBeNull();
