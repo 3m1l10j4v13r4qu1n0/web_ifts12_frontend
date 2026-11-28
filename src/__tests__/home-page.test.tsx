@@ -79,4 +79,50 @@ describe('HomePage (decisiones del profesor, 28/11)', () => {
     expect(await screen.findByText('Información pendiente de carga.')).toBeInTheDocument();
     expect(screen.queryByText('De cursada')).toBeNull();
   });
+
+  it('muestra las notas destacadas en el carrusel y cada una lleva a su nota', async () => {
+    const nota = (id: number, titulo: string, destacado: boolean, imagen: string | null) => ({
+      id,
+      titulo,
+      copete: null,
+      contenido: 'Texto.',
+      categoria: 'Institucional',
+      imagen_url: imagen,
+      imagen_alt: null,
+      destacado,
+      publicada: true,
+      fecha_publicacion: `2026-11-2${id}T10:00:00`,
+    });
+    vi.mocked(listarSlider).mockResolvedValue([
+      {
+        id: 9,
+        titulo: 'Visita CIPER',
+        subtitulo: null,
+        imagen_url: '/documentos/visita.jpg',
+        orden: 1,
+      },
+    ] as never);
+    vi.mocked(listarNovedades).mockResolvedValue([
+      nota(1, 'Nota común', false, '/img/a.jpg'),
+      nota(2, 'Inscripciones abiertas', true, '/img/b.jpg'),
+      nota(3, 'Charla sin foto', true, null),
+    ] as never);
+    const { container } = renderConRouter(<HomePage />, { ruta: '/' });
+    const carrusel = await screen.findByRole('region', { name: 'Destacados del instituto' });
+    await waitFor(() =>
+      expect(within(carrusel).getAllByRole('group', { hidden: true })).toHaveLength(3),
+    );
+    const titulos = within(carrusel)
+      .getAllByRole('group', { hidden: true })
+      .map((g) => g.getAttribute('aria-label'));
+    expect(titulos).toEqual([
+      '1 de 3: Charla sin foto',
+      '2 de 3: Inscripciones abiertas',
+      '3 de 3: Visita CIPER',
+    ]);
+    const leer = within(carrusel).getByRole('link', { name: /Leer la nota.*Charla sin foto/ });
+    expect(leer).toHaveAttribute('href', '/noticias/charla-sin-foto');
+    expect(container.querySelector('.fs.sin-foto')).not.toBeNull();
+    expect(within(carrusel).queryByText('Nota común')).toBeNull();
+  });
 });

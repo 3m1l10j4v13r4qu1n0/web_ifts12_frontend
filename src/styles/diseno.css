@@ -4764,3 +4764,48 @@ body.menu .mmenu .msub > button {
   font-size: 15px;
   margin: 0 0 14px;
 }
+/* Carrusel (28/11/2026): notas destacadas clicables y diapositiva sin foto. */
+.fs .fs-cubre {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.fs.con-enlace .ct {
+  pointer-events: none;
+}
+.fs .fs-ir {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s 0.25s,
+    transform 0.6s 0.25s var(--ease);
+}
+.fs.on .fs-ir {
+  opacity: 1;
+  transform: none;
+}
+.fs .fs-ir:focus-visible {
+  outline: 3px solid #8fd0f0;
+  outline-offset: 3px;
+}
+.fs.sin-foto .bg {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(74, 163, 212, 0.55), transparent 55%),
+    linear-gradient(150deg, #123d80, #0b2c5e 60%, #06213f);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs .fs-ir {
+    transition: none;
+  }
+}

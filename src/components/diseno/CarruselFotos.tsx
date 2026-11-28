@@ -1,4 +1,5 @@
 import { type KeyboardEvent, useCallback, useEffect, useRef, useState } from 'react';
+import { Link } from 'react-router-dom';
 import Icono from './Icono';
 import { movimientoReducido } from './Kit';
 
@@ -6,15 +7,20 @@ export interface FotoCarrusel {
   id: string;
   etiqueta: string;
   titulo: string;
-  src: string;
+  /** Sin foto (nota destacada sin imagen): se muestra sobre un fondo del diseño. */
+  src?: string;
   alt: string;
+  /** Destino al hacer clic (p. ej. la nota completa de una novedad destacada). */
+  href?: string;
+  /** Texto del llamado a la acción cuando hay destino. */
+  accion?: string;
 }
 
 const INTERVALO_MS = 6000;
 
 /**
- * Carrusel de fotos institucionales del diseño (.feat). Datos de `GET /api/v1/slider`
- * (administrables). Pausa con botón, al pasar el mouse o con foco; flechas del teclado;
+ * Carrusel de Inicio (.feat): las novedades marcadas «Destacada» en el panel (cada una lleva a
+ * su nota) y las fotos institucionales de `GET /api/v1/slider`; todo administrable. Pausa con botón, al pasar el mouse o con foco; flechas del teclado;
  * deslizar en táctil. Con movimiento reducido arranca en pausa.
  */
 function CarruselFotos({ fotos }: { fotos: FotoCarrusel[] }) {
@@ -56,7 +62,7 @@ function CarruselFotos({ fotos }: { fotos: FotoCarrusel[] }) {
       ref={contenedor}
       className={`feat ${pausado ? 'paused' : ''}`}
       aria-roledescription="carrusel"
-      aria-label="Fotos institucionales"
+      aria-label="Destacados del instituto"
       style={{ '--t': `${INTERVALO_MS}ms` } as React.CSSProperties}
       onMouseEnter={() => setPausaTemporal(true)}
       onMouseLeave={() => setPausaTemporal(false)}
@@ -97,24 +103,37 @@ function CarruselFotos({ fotos }: { fotos: FotoCarrusel[] }) {
         // biome-ignore lint/a11y/useSemanticElements: diapositiva del patrón de carrusel WAI-ARIA
         <div
           key={foto.id}
-          className={`fs ${i === actual ? 'on' : ''}`}
+          className={`fs ${i === actual ? 'on' : ''} ${foto.src ? '' : 'sin-foto'} ${foto.href ? 'con-enlace' : ''}`}
           role="group"
           aria-roledescription="diapositiva"
           aria-label={`${i + 1} de ${total}: ${foto.titulo}`}
           aria-hidden={i !== actual}
         >
           <div className="bg">
-            <img
-              src={foto.src}
-              alt={foto.alt}
-              loading={i === 0 ? 'eager' : 'lazy'}
-              fetchPriority={i === 0 ? 'high' : 'auto'}
-              decoding="async"
-            />
+            {foto.src && (
+              <img
+                src={foto.src}
+                alt={foto.alt}
+                loading={i === 0 ? 'eager' : 'lazy'}
+                fetchPriority={i === 0 ? 'high' : 'auto'}
+                decoding="async"
+              />
+            )}
           </div>
+          {foto.href && (
+            // Toda la diapositiva es clicable (sin duplicar el enlace para lectores de pantalla).
+            <Link className="fs-cubre" to={foto.href} tabIndex={-1} aria-hidden="true" />
+          )}
           <div className="ct">
             <span className="tag">{foto.etiqueta}</span>
             <h3>{foto.titulo}</h3>
+            {foto.href && (
+              // Solo la diapositiva visible es enfocable.
+              <Link className="fs-ir" to={foto.href} tabIndex={i === actual ? 0 : -1}>
+                {foto.accion ?? 'Ver más'} <Icono nombre="arrow" tamano={15} grosor={2.4} />
+                <span className="sr">: {foto.titulo}</span>
+              </Link>
+            )}
           </div>
         </div>
       ))}

@@ -187,7 +187,14 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
       { clave: 'categoria', etiqueta: 'Categoría', maxLength: 60 },
       { clave: 'imagen_url', etiqueta: 'Foto', tipo: 'imagen' },
       { clave: 'imagen_alt', etiqueta: 'Texto alternativo de la foto', maxLength: 255 },
-      { clave: 'destacado', etiqueta: 'Destacada', tipo: 'boolean', porDefecto: false },
+      {
+        clave: 'destacado',
+        etiqueta: 'Destacada (aparece en el carrusel de Inicio)',
+        tipo: 'boolean',
+        porDefecto: false,
+        ayuda:
+          'Si además está publicada, la nota entra al carrusel de Inicio (hasta 3, las más recientes) y al hacer clic se abre la nota completa. Conviene que tenga foto.',
+      },
       { clave: 'publicada', etiqueta: 'Publicada', tipo: 'boolean', porDefecto: false },
     ],
   },

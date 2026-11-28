@@ -1,7 +1,7 @@
 import { useMemo } from 'react';
 import { Link } from 'react-router-dom';
 import { urlPublica } from '../api/endpoints';
-import { mapNovedadesApiANoticias } from '../api/mappers/novedad.mapper';
+import { mapNovedadesApiANoticias, slugDesdeNovedad } from '../api/mappers/novedad.mapper';
 import CarruselFotos, { type FotoCarrusel } from '../components/diseno/CarruselFotos';
 import {
   Cargando,
@@ -21,9 +21,34 @@ import { useCarreras } from '../hooks/useCarreras';
 import { useConfiguracion } from '../hooks/useConfiguracion';
 import { useFaqs, useSliderInstitucional } from '../hooks/useContenidoPublico';
 import { useNovedades } from '../hooks/useNovedades';
+import type { NovedadApi } from '../types/api/novedad.types';
 
 /** Novedades que entran en la Home (la sección se titula “del último mes”). */
 const NOVEDADES_HOME = 3;
+
+/** Cuántas notas destacadas entran, como máximo, al carrusel de Inicio. */
+const DESTACADAS_CARRUSEL = 3;
+
+/**
+ * Notas destacadas para el carrusel (28/11/2026): las novedades publicadas que el panel marca
+ * como «Destacada», de la más reciente a la más vieja. Cada diapositiva lleva a su nota; si la
+ * nota no tiene foto se muestra sobre un fondo del diseño.
+ */
+export function notasDestacadas(novedades: NovedadApi[]): FotoCarrusel[] {
+  return novedades
+    .filter((n) => n.destacado)
+    .sort((a, b) => (b.fecha_publicacion ?? '').localeCompare(a.fecha_publicacion ?? ''))
+    .slice(0, DESTACADAS_CARRUSEL)
+    .map((n) => ({
+      id: `nota-${n.id}`,
+      etiqueta: 'Novedad destacada',
+      titulo: n.titulo,
+      src: n.imagen_url ? urlPublica(n.imagen_url) : undefined,
+      alt: n.imagen_alt || n.titulo,
+      href: `/noticias/${slugDesdeNovedad(n)}`,
+      accion: 'Leer la nota',
+    }));
+}
 
 /**
  * Leyenda institucional estable del convenio (profesor, 28/11/2026): texto fijo, breve y
@@ -45,7 +70,7 @@ function HomePage() {
   const novedades = useNovedades();
   const { dato } = useConfiguracion();
 
-  const fotos: FotoCarrusel[] = (slider.data ?? [])
+  const fotosInstitucionales: FotoCarrusel[] = (slider.data ?? [])
     .slice()
     .sort((a, b) => (a.orden ?? 0) - (b.orden ?? 0))
     .map((item) => ({
@@ -55,6 +80,8 @@ function HomePage() {
       src: urlPublica(item.imagen_url),
       alt: item.imagen_alt ?? item.titulo ?? 'Actividad del instituto',
     }));
+  // Primero las notas destacadas (clicables) y después las fotos institucionales.
+  const fotos = [...notasDestacadas(novedades.novedades), ...fotosInstitucionales];
 
   const noticias = useMemo(
     () =>
