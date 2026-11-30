@@ -121,3 +121,18 @@ describe('buscador · trámites (25/11)', () => {
     expect(resultados.map((r) => r.href)).toEqual(['/alumnos#b-tramites', '/docentes#b-tramites']);
   });
 });
+
+describe('buscador · secciones fuera del menú principal (26/11)', () => {
+  it('«tutoria» encuentra la sección Tutoría, sin depender de tildes', () => {
+    const resultados = buscarContenidoLocal('tutoria', { carreras: [], novedades: [], faqs: [] });
+    expect(resultados.map((r) => r.href)).toContain('/tutorias');
+  });
+
+  it('encuentra Alumnos, Docentes y la inscripción', () => {
+    const vacio = { carreras: [], novedades: [], faqs: [] };
+    expect(buscarContenidoLocal('docentes', vacio).map((r) => r.href)).toContain('/docentes');
+    expect(buscarContenidoLocal('preinscripcion', vacio).map((r) => r.href)).toContain(
+      '/ingresantes',
+    );
+  });
+});

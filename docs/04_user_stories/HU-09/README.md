@@ -7,28 +7,31 @@ tags:
   - profesor
 ---
 
-# HU-09: Integración del paquete del 25/11 y cierre de la entrega
+# HU-09: Integración del paquete del 28/11 y cierre de la entrega
 
 > Documento de Capa 1 — Especificación. Historia de usuario de integración: lleva al repo del
-> Frontend el código acordado el 25/11 (paquete del profesor, rama `feature/administrable-20261125`,
-> commit `246f761`), lo verifica con el Backend del mismo paquete y prepara la entrega del 19/12.
-> No agrega funciones nuevas.
+> Frontend la revisión vigente del profesor (paquete del 28/11, rama
+> `feature/administrable-20261125`, base `d1954df`), la verifica con el Backend `208e658` y prepara
+> la entrega del 19/12. No agrega funciones nuevas.
 
-Fecha: 2026-11-26 · Estado: borrador
+Fecha: 2026-11-26 · Actualizado: 30/11/2026 (I1b) · Estado: borrador
 
 ## Historia de usuario
 
 **Como** equipo de Frontend,
-**quiero** integrar en la rama de test el código del sitio acordado el 25/11, sin cambiar lo que
+**quiero** integrar en la rama de test la revisión del sitio acordada el 28/11, sin cambiar lo que
 el profesor probó,
 **para** entregar el 19/12 una rama verificable, con historia, SHA, cambios y pruebas, que Infra
-pueda desplegar en TEST junto con el Backend `ed66d37`.
+pueda desplegar en TEST junto con el Backend `208e658`.
 
 ## Contexto y decisiones
 
-- **Base de la entrega:** el código del profesor del 25/11. Es el que produjo el artefacto
-  acordado (versión `1795655404-8b69`, hashes verificados por él) y el que trae 217 pruebas, E2E y
-  revisión de accesibilidad (`MATRIZ_CUMPLIMIENTO_2026-11-25.md`).
+- **Base de la entrega:** el código del profesor del 28/11 (`d1954df`). Es el que produjo el
+  artefacto vigente (versión `1795892413-3403`, hashes verificados por él) y el que trae 236
+  pruebas, E2E y revisión de accesibilidad (`MATRIZ_CUMPLIMIENTO_2026-11-28.md`). La base anterior
+  (`246f761`, del 25/11) quedó superada: la revisión del 28/11 desciende de ella y agrega 4 commits.
+  Según la guía de Infra, la versión del 28/11 reemplaza a todas las anteriores; TEST y producción
+  todavía no se actualizaron.
 - **Base en el servidor:** la rama del profesor sale de `c1c47fc`, una copia de test guardada en
   otra historia. Su `src` es igual al de `infra/fix/integracion-test-20261031`, que está en
   `d1afcf8`: la test del servidor es exactamente la base que usó el profesor. La rama de entrega
@@ -40,20 +43,21 @@ pueda desplegar en TEST junto con el Backend `ed66d37`.
   `feature/hu-07-capa-decorativa`, que se conserva como referencia.
 - **HU-07 y HU-08:** quedan **superadas** por el paquete del 25/11. La rama
   `feature/hu-07-capa-decorativa` se conserva como referencia; no se integra ni se sube.
-- **Fuentes vigentes:** `docs/01_global/acuerdo_reunion_2026_11_25.md` y
-  `docs/01_global/consolidacion_feedback_2026_11_26.md`.
+- **Fuentes vigentes:** `docs/01_global/acuerdo_reunion_2026_11_25.md`,
+  `docs/01_global/consolidacion_feedback_2026_11_26.md` y
+  `docs/01_global/matriz_cumplimiento_2026_11_28.md`.
 
 ## Criterios de aceptación
 
-- **CA-09-01 · Mismo código.** Al cerrar la I1, sin diferencias con `246f761`; los cambios propios
-  posteriores se registran en la tabla “Cambios sobre el paquete del profesor”.
+- **CA-09-01 · Mismo código.** Al cerrar la I1b, sin diferencias con `d1954df` salvo los cambios
+  propios de la tabla “Cambios sobre el paquete del profesor”.
 - **CA-09-02 · Historia conservada.** La rama de entrega desciende de
   `infra/fix/integracion-test-20261031` (`d1afcf8`) y conserva los 17 commits del profesor con su
   autoría (`-x`).
-- **CA-09-03 · Verificación en verde.** `biome check`, `tsc -b`, `vitest run` (217 pruebas como
-  mínimo) y `npm run build` pasan en la rama de entrega.
-- **CA-09-04 · Integración con el Backend.** Con el Backend `ed66d37` y la migración 0004 en una
-  base de prueba, se cumple la lista de control de `GUIA_ACTUALIZAR_TEST.md` §3 en local.
+- **CA-09-03 · Verificación en verde.** `biome check`, `tsc -b`, `vitest run` (236 pruebas del
+  profesor más el guard propio) y `npm run build` pasan en la rama de entrega.
+- **CA-09-04 · Integración con el Backend.** Con el Backend `208e658` y la migración 0005 en una
+  base de prueba, se cumple la lista de control de `GUIA_ACTUALIZAR_TEST.md` §5 (28/11) en local.
 - **CA-09-05 · Paridad con el artefacto.** Las capturas de página completa a 1440 y 375 px
   coinciden con la referencia visual v3, salvo los datos que dependan de la base.
 - **CA-09-06 · Sin push sin aprobación.** Nada se sube a `infra` ni a `origin` hasta que el
@@ -65,8 +69,9 @@ pueda desplegar en TEST junto con el Backend `ed66d37`.
 
 ## Cambios sobre el paquete del profesor
 
-La rama de entrega arranca con el código idéntico a `246f761` (CA-09-01). Después de la I1 se
-hicieron estos cambios propios, todos con rama hija y merge sin push:
+Al cerrar la I1b la rama de entrega quedó con el código del profesor del 28/11: los 4 commits
+`31a0e3d`..`23bbb4d` se aplicaron con `-x` y sin conflictos. El diff contra `d1954df` (CA-09-01)
+da solo los cambios propios de I6-1/I6-1b que se listan abajo, todos con rama hija y merge sin push:
 
 | Commit | Archivo | Motivo |
 |---|---|---|
@@ -89,3 +94,7 @@ IFTS12. (2026, 25 de noviembre). *Paquete para Frontend* [ZIP `IFTS12_Frontend_2
 
 IFTS12. (2026, 26 de noviembre). *Consolidación del feedback al 26/11*.
 `docs/01_global/consolidacion_feedback_2026_11_26.md`.
+
+IFTS12. (2026, 28 de noviembre). *Revisión del 28/11* [ZIP `IFTS12_Frontend_2026-11-28`:
+`INDICACIONES_FRONT.md`, `GUIA_ACTUALIZAR_TEST.md`, `MATRIZ_CUMPLIMIENTO_2026-11-28.md`].
+`docs/01_global/matriz_cumplimiento_2026_11_28.md`.

@@ -1,6 +1,5 @@
 import { z } from 'zod';
 import {
-  zConfiguracionApi,
   zCuerpoDocenteApi,
   zDocumentoApi,
   zEventoCalendarioApi,
@@ -56,6 +55,3 @@ export const listarPersonas = () => todasLasPaginas('/personas', zPersonaApi);
 /** GET /cuerpo-docente?carrera_id= (nómina de la carrera). */
 export const listarCuerpoDocente = (carrera_id: number) =>
   todasLasPaginas('/cuerpo-docente', zCuerpoDocenteApi, { carrera_id });
-
-/** GET /configuracion (datos y textos institucionales editables desde el panel). */
-export const listarConfiguracion = () => todasLasPaginas('/configuracion', zConfiguracionApi);

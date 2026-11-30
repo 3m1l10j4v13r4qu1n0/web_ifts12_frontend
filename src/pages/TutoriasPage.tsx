@@ -1,23 +1,24 @@
 import { Link } from 'react-router-dom';
-import { DocumentosDiseno } from '../components/diseno/Documentos';
 import Icono from '../components/diseno/Icono';
-import { Bloque, EncabezadoDiseno, Vacio } from '../components/diseno/Kit';
+import { EncabezadoDiseno, Pendiente } from '../components/diseno/Kit';
 import { parrafos, useConfiguracion } from '../hooks/useConfiguracion';
-import { useDocumentos } from '../hooks/useContenidoPublico';
 
 /**
- * Tutoría: solo la presentación del espacio y el material de apoyo (reunión del 25/11/2026).
- * Sin datos personales: el correo institucional de Tutoría se muestra en Alumnos.
+ * Tutoría: explicación pública del espacio y derivación al Campus (revisión del 26/11/2026).
+ * El sitio no ofrece un repositorio público de materiales: los materiales de trabajo están
+ * en el Campus Virtual. Sin datos personales; el correo institucional se muestra solo si está
+ * cargado en Panel › Datos del sitio. Textos, foto y correo son editables desde el panel.
  */
 function TutoriasPage() {
-  const material = useDocumentos({ seccion: 'tutorias' });
-  const { dato } = useConfiguracion();
+  const { dato, aConfirmar } = useConfiguracion();
   const campus = dato('url_campus');
+  const correo = dato('tutoria_correo');
+  const foto = dato('tutoria_imagen');
 
   return (
     <main>
       <EncabezadoDiseno
-        migas={[{ etiqueta: 'Tutoría' }]}
+        migas={[{ etiqueta: 'Alumnos', href: '/alumnos' }, { etiqueta: 'Tutoría' }]}
         eyebrow="Acompañamiento"
         titulo="Tutoría"
         color="#1d7aa3"
@@ -30,11 +31,13 @@ function TutoriasPage() {
               <p key={parrafo.slice(0, 40)}>{parrafo}</p>
             ))}
           </div>
-          <div style={{ position: 'relative' }} data-r="r">
-            <div className="pic">
-              <img src="/img/tutorias-edith.webp" alt="Acompañamiento tutorial" loading="lazy" />
+          {foto && (
+            <div style={{ position: 'relative' }} data-r="r">
+              <div className="pic">
+                <img src={foto} alt={dato('tutoria_imagen_alt')} loading="lazy" />
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </section>
       <section className="bloque" aria-labelledby="t-contacto-tutoria">
@@ -43,40 +46,35 @@ function TutoriasPage() {
             <h2 className="h4" id="t-contacto-tutoria">
               ¿Sos alumno o alumna del instituto?
             </h2>
-            <p className="muted" style={{ fontSize: 15.5, marginBottom: 12 }}>
-              El correo institucional de Tutoría está en la sección Alumnos.
-            </p>
+            {correo ? (
+              <p className="muted" style={{ fontSize: 15.5, marginBottom: 12 }}>
+                Podés escribir al correo institucional de Tutoría:{' '}
+                <a className="lnk" href={`mailto:${correo}`}>
+                  {correo}
+                </a>
+                .
+              </p>
+            ) : aConfirmar('tutoria_correo') ? (
+              <p className="muted" style={{ fontSize: 15.5, marginBottom: 12 }}>
+                Correo institucional de Tutoría: <Pendiente>pendiente de carga</Pendiente>. Mientras
+                tanto, podés consultar en el instituto durante el horario de atención.
+              </p>
+            ) : null}
+            {campus && (
+              <p className="muted" style={{ fontSize: 15.5, marginBottom: 12 }}>
+                Los materiales de trabajo de Tutoría están en el{' '}
+                <a className="lnk" href={campus} target="_blank" rel="noopener noreferrer">
+                  Campus Virtual
+                </a>
+                .
+              </p>
+            )}
             <Link className="lnk" to="/alumnos#b-tutoria">
-              Ir a Alumnos <Icono nombre="arrow" tamano={16} grosor={2.2} />
+              Ver Alumnos <Icono nombre="arrow" tamano={16} grosor={2.2} />
             </Link>
           </div>
         </div>
       </section>
-      <Bloque
-        id="b-material"
-        lateral={{
-          eyebrow: 'Material de apoyo',
-          titulo: 'Recursos de orientación',
-          texto: 'Recursos que comparte el sector, organizados por tema y descargables.',
-          color: '#2f61d6',
-        }}
-      >
-        {material.isSuccess && material.data.length === 0 ? (
-          <Vacio icono="folder" titulo="Todavía no hay material publicado en el sitio.">
-            {campus ? (
-              <>
-                Mientras tanto, los recursos están en la comunidad de Tutorías del{' '}
-                <a className="lnk" href={campus} target="_blank" rel="noopener noreferrer">
-                  campus virtual
-                </a>
-                .
-              </>
-            ) : null}
-          </Vacio>
-        ) : (
-          <DocumentosDiseno consulta={material} vacio="" />
-        )}
-      </Bloque>
     </main>
   );
 }

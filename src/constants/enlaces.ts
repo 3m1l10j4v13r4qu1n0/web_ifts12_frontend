@@ -13,8 +13,8 @@ export const ENLACES = {
   /** Instructivo paso a paso de la preinscripción (pendiente). */
   instructivoInscripcion: import.meta.env.VITE_INSTRUCTIVO_INSCRIPCION_URL ?? '',
   constancias: '',
-  mesasExamen: '/alumnos#calendario-academico',
-  calendario: '/alumnos#calendario-academico',
+  mesasExamen: '/alumnos#b-cal',
+  calendario: '/alumnos#b-cal',
 } as const;
 
 /** Datos de contacto validados por el instituto (devolución de Edith). */
@@ -22,8 +22,8 @@ export const DATOS_CONTACTO = {
   direccion: 'Misiones 26, Ciudad de Buenos Aires',
   direccionPostal: 'Misiones 26, C1083 ABB, CABA',
   /** Atención presencial acordada en la reunión del 25/11/2026 (minuta): solo franja vespertina. */
-  horario: 'Lunes a viernes de 18:30 a 22:30 h',
-  horarioCorto: 'Atención presencial: L a V · 18:30 a 22:30 h',
+  horario: 'Lunes a viernes de 18:30 a 21:30 h',
+  horarioCorto: 'Atención presencial: L a V · 18:30 a 21:30 h',
   /** Destinatario institucional del formulario: pendiente de definición (AF, punto 11). */
   correo: import.meta.env.VITE_CORREO_INSTITUCIONAL ?? '',
   mapa: 'https://www.openstreetmap.org/search?query=Misiones%2026%2C%20Buenos%20Aires',

@@ -4574,3 +4574,238 @@ button.lnk {
   cursor: pointer;
   min-height: 44px;
 }
+/* Contacto (26/11/2026): carrera de origen de la consulta y aviso informativo de datos. */
+.contexto-consulta {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #eaf4fb;
+  color: var(--navy);
+  font-size: 15px;
+}
+.aviso-datos {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+/* ===== Revisión 28/11/2026: Institucional como un único acceso con desplegable =====
+   Se abre con clic o teclado (botón con aria-expanded), no solo al pasar el mouse. */
+.nav > .it > button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-weight: 600;
+  font-size: 15.5px;
+  color: var(--ink2);
+  cursor: pointer;
+  transition:
+    color 0.25s,
+    background 0.25s;
+}
+.nav > .it > button:hover,
+.nav > .it.abierto > button {
+  background: var(--ice);
+  color: var(--navy);
+}
+.nav > .it.on > button {
+  background: var(--navy);
+  color: #fff;
+}
+.nav > .it > button:focus-visible {
+  outline: 3px solid var(--blue);
+  outline-offset: 2px;
+}
+.nav > .it.abierto .mega,
+.nav > .it:not(.desp):focus-within .mega {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, 0);
+  /* Visible al instante: con la transición de «visibility» el primer Tab no encontraba los enlaces. */
+  transition:
+    opacity 0.35s var(--ease),
+    transform 0.35s var(--ease),
+    visibility 0s;
+}
+.nav > .it.abierto .chev,
+.nav > .it:not(.desp):focus-within .chev {
+  transform: rotate(180deg);
+}
+.mega .mega-todo {
+  border-bottom: 1px solid var(--line);
+  border-radius: 12px 12px 0 0;
+  margin-bottom: 4px;
+}
+@media (max-width: 1560px) {
+  .nav > .it > button {
+    padding: 9px 10px;
+    font-size: 15px;
+  }
+}
+/* Menú móvil: Institucional desplegable en el lugar (28/11/2026). */
+.mmenu .msub > button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(28px, 8vw, 40px);
+  letter-spacing: -0.03em;
+  color: var(--navy);
+  padding: 10px 0;
+  background: none;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  cursor: pointer;
+  text-align: left;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.5s,
+    transform 0.6s var(--ease);
+}
+body.menu .mmenu .msub > button {
+  opacity: 1;
+  transform: none;
+}
+.mmenu .msub > button small {
+  font-family: var(--mono);
+  font-size: 22px;
+  color: var(--muted);
+  font-weight: 400;
+}
+.mmenu .msub > div {
+  display: flex;
+  flex-direction: column;
+  padding: 4px 0 8px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.mmenu .msub > div[hidden] {
+  display: none;
+}
+.mmenu .msub > div a {
+  font-family: var(--body);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0;
+  padding: 9px 0;
+  border-bottom: 0;
+}
+/* Leyenda del convenio con UPCN (28/11/2026): breve y discreta, antes de la bajada. */
+.hero .convenio {
+  margin: 18px 0 10px;
+  max-width: 560px;
+  font-size: 15px;
+  line-height: 1.45;
+  font-weight: 600;
+  color: var(--muted);
+}
+@media (max-width: 760px) {
+  .hero .convenio {
+    font-size: 14px;
+    margin: 14px 0 10px;
+  }
+}
+/* Alumnos: accesos rápidos arriba (vinieron de Inicio el 28/11/2026). */
+.accesos-alumnos {
+  border-top: 0;
+  padding-top: 34px;
+  padding-bottom: 26px;
+}
+/* Ficha de carrera (28/11/2026): datos de cursada compactos e índice discreto. */
+.facts.facts-compactos {
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 12px;
+}
+.facts.facts-compactos > div {
+  padding: 16px 18px;
+}
+.facts.facts-compactos b {
+  font-size: 17px;
+}
+.abox.toc.toc-discreto {
+  padding: 18px 20px;
+  background: transparent;
+  box-shadow: none;
+}
+.abox.toc.toc-discreto .h4 {
+  font-size: 15px;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+.abox.toc.toc-discreto button {
+  font-size: 14.5px;
+  padding-top: 6px;
+  padding-bottom: 6px;
+}
+/* Institucional › Normativa y documentos (28/11/2026): tres apartados en un solo bloque. */
+.norm-grupo {
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+.norm-grupo > section {
+  scroll-margin-top: 140px;
+}
+.norm-grupo > section + section {
+  border-top: 1px solid var(--line);
+  padding-top: 28px;
+}
+.norm-grupo .h4 {
+  margin-bottom: 6px;
+}
+.norm-texto {
+  font-size: 15px;
+  margin: 0 0 14px;
+}
+/* Carrusel (28/11/2026): notas destacadas clicables y diapositiva sin foto. */
+.fs .fs-cubre {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+.fs.con-enlace .ct {
+  pointer-events: none;
+}
+.fs .fs-ir {
+  pointer-events: auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 15px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.5s 0.25s,
+    transform 0.6s 0.25s var(--ease);
+}
+.fs.on .fs-ir {
+  opacity: 1;
+  transform: none;
+}
+.fs .fs-ir:focus-visible {
+  outline: 3px solid #8fd0f0;
+  outline-offset: 3px;
+}
+.fs.sin-foto .bg {
+  background:
+    radial-gradient(circle at 80% 15%, rgba(74, 163, 212, 0.55), transparent 55%),
+    linear-gradient(150deg, #123d80, #0b2c5e 60%, #06213f);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs .fs-ir {
+    transition: none;
+  }
+}

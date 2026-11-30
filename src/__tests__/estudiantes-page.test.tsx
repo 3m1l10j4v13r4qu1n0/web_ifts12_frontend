@@ -27,18 +27,33 @@ describe('EstudiantesPage', () => {
     vi.mocked(listarDocumentos).mockReset().mockResolvedValue([]);
   });
 
-  it('ordena los bloques: Calendario, Trámites y Preguntas frecuentes (25/11)', () => {
+  it('arranca con los accesos rápidos y sigue con Calendario, Trámites y Preguntas (28/11)', async () => {
     renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     expect(screen.getByRole('heading', { level: 1, name: 'Alumnos' })).toBeInTheDocument();
     const titulos = screen.getAllByRole('heading', { level: 2 });
-    expect(titulos[0]).toHaveAccessibleName(/^Ciclo lectivo/);
-    expect(titulos[1]).toHaveAccessibleName('Constancias, pases y equivalencias');
-    expect(titulos[2]).toHaveAccessibleName('Todo sobre tu cursada');
+    expect(titulos[0]).toHaveAccessibleName('Accesos rápidos');
+    expect(titulos[1]).toHaveAccessibleName(/^Ciclo lectivo/);
+    expect(titulos[2]).toHaveAccessibleName('Certificados, pases y equivalencias');
+    expect(titulos[3]).toHaveAccessibleName('Todo sobre tu cursada');
+    const accesos = document.getElementById('b-accesos') as HTMLElement;
+    expect(await within(accesos).findByRole('link', { name: /Campus Virtual/ })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
+    expect(within(accesos).getByRole('link', { name: /SIU Guaraní/ })).toHaveAttribute(
+      'target',
+      '_blank',
+    );
+    expect(within(accesos).getByRole('link', { name: /Tutoría/ })).toHaveAttribute(
+      'href',
+      '/alumnos#b-tutoria',
+    );
   });
 
   it('sin fechas cargadas no muestra filas genéricas: avisa que el calendario está pendiente', async () => {
     renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
-    expect(await screen.findByText('Calendario pendiente de confirmación.')).toBeInTheDocument();
+    const cal = document.getElementById('b-cal') as HTMLElement;
+    expect(await within(cal).findAllByText('Información pendiente de carga.')).not.toHaveLength(0);
     expect(screen.queryByRole('list', { name: /calendario/i })).toBeNull();
   });
 
@@ -66,7 +81,11 @@ describe('EstudiantesPage', () => {
     vi.mocked(listarCalendario).mockRejectedValue(new Error('caído'));
     renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     expect(await screen.findByRole('alert')).toHaveTextContent('No pudimos cargar el calendario');
-    expect(screen.queryByText('Calendario pendiente de confirmación.')).toBeNull();
+    expect(
+      within(document.getElementById('b-cal') as HTMLElement).queryByText(
+        'Información pendiente de carga.',
+      ),
+    ).toBeNull();
   });
 
   it('muestra solo las preguntas de estudiantes (misma fuente que /faq)', async () => {
@@ -97,19 +116,21 @@ describe('EstudiantesPage', () => {
     const faq = document.getElementById('b-faq') as HTMLElement;
     expect(within(faq).queryByRole('button', { name: 'Pases' })).toBeNull();
     const tutoria = document.getElementById('b-tutoria') as HTMLElement;
-    expect(within(tutoria).getByText('A confirmar por el instituto')).toBeInTheDocument();
+    expect(within(tutoria).getByText('Pendiente de carga')).toBeInTheDocument();
     expect(screen.queryByText(/clara\.moroni/)).toBeNull();
-    expect(screen.getByRole('link', { name: /Campus Virtual Moodle/ })).toHaveAttribute(
-      'target',
-      '_blank',
+    // Graduados: la constancia de título en trámite.
+    expect(within(tramites).getByRole('link', { name: 'Graduados' })).toHaveAttribute(
+      'href',
+      '/graduados',
     );
-    expect(screen.getByRole('link', { name: /SIU Guaraní/ })).toHaveAttribute('target', '_blank');
   });
 
   it('sin trámites cargados lo dice, sin inventar texto', async () => {
     renderConRouter(<EstudiantesPage />, { ruta: '/alumnos' });
     expect(
-      await screen.findByText('Los trámites se publican cuando el instituto los confirme.'),
+      await within(document.getElementById('b-tramites') as HTMLElement).findByText(
+        'Información pendiente de carga.',
+      ),
     ).toBeInTheDocument();
   });
 });

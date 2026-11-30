@@ -21,10 +21,11 @@ describe('ContactoPage', () => {
     expect(screen.getByRole('button', { name: /Ver datos de atención/ })).toBeInTheDocument();
   });
 
-  it('tiene el formulario con asunto y privacidad, sin opción Tutorías', () => {
+  it('tiene el formulario con asunto y un aviso de datos que no exige aceptar una política pendiente', async () => {
     renderConRouter(<ContactoPage />, { ruta: '/contacto' });
     expect(screen.getByLabelText(/Asunto/)).toBeInTheDocument();
-    expect(screen.getByLabelText(/Acepto la/)).toBeInTheDocument();
+    expect(screen.queryByRole('checkbox')).toBeNull();
+    expect(await screen.findByText(/pendiente de aprobación por el instituto/)).toBeInTheDocument();
     expect(screen.queryByRole('option', { name: /Tutor/ })).toBeNull();
   });
 

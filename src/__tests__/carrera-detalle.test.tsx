@@ -76,10 +76,22 @@ describe('CarreraDetallePage', () => {
       'Presentación',
       'Modalidad y horarios',
       'Materias y correlatividades',
-      'Cuerpo docente',
     ]);
+    // El cuerpo docente arranca oculto (28/11) y el índice no lo nombra: sin anclas rotas.
     const indice = screen.getByRole('navigation', { name: 'En esta carrera' });
-    expect(within(indice).getAllByRole('button')).toHaveLength(5);
+    expect(
+      within(indice)
+        .getAllByRole('button')
+        .map((b) => b.textContent),
+    ).toEqual([
+      'Plan de estudios',
+      'Presentación',
+      'Modalidad y horarios',
+      'Materias y correlatividades',
+    ]);
+    for (const id of ['s-plan', 's-pres', 's-datos', 's-mat']) {
+      expect(document.getElementById(id)).not.toBeNull();
+    }
     expect(screen.queryByText(/Carrera 0\d/)).toBeNull();
   });
 
@@ -93,15 +105,39 @@ describe('CarreraDetallePage', () => {
   it('en una carrera sin datos no inventa: marca pendientes y la presentación', async () => {
     renderizar(`/carreras/${SLUG_AP}`);
     await screen.findByRole('heading', { level: 1, name: /Administración Pública/ });
-    expect(screen.getAllByText('A confirmar por el instituto').length).toBeGreaterThanOrEqual(4);
-    expect(screen.getByText(/El texto de presentación se publica/)).toBeInTheDocument();
-    expect(await screen.findByText(/nómina del cuerpo docente/)).toBeInTheDocument();
+    expect(screen.getAllByText('Pendiente de carga').length).toBeGreaterThanOrEqual(3);
+    expect(screen.getAllByText('Información pendiente de carga.').length).toBeGreaterThan(0);
+    expect(screen.queryByRole('heading', { level: 2, name: 'Cuerpo docente' })).toBeNull();
+  });
+
+  it('si plan y resolución son el mismo PDF muestra una sola tarjeta (26/11)', async () => {
+    vi.mocked(listarDocumentos).mockResolvedValue([
+      DOC_PLAN,
+      { ...DOC_PLAN, id: 2, tipo: 'resolucion', titulo: 'Resolución de aprobación del plan' },
+    ]);
+    renderizar(`/carreras/${SLUG_AS}`);
+    const unico = await screen.findByRole('link', {
+      name: /Plan de estudios y resolución de aprobación/,
+    });
+    expect(unico.getAttribute('href')).toMatch(/\/api\/v1\/archivos\/1\/plan-as\.pdf$/);
+    expect(screen.getAllByText(/PDF · 200 KB/).length).toBe(1);
   });
 
   it('lista plan y resoluciones desde los documentos administrados', async () => {
     vi.mocked(listarDocumentos).mockResolvedValue([
       DOC_PLAN,
-      { ...DOC_PLAN, id: 2, tipo: 'resolucion', titulo: 'Resolución de aprobación del plan' },
+      {
+        ...DOC_PLAN,
+        id: 2,
+        tipo: 'resolucion',
+        titulo: 'Resolución de aprobación del plan',
+        url: '/api/v1/archivos/2/resolucion-as.pdf',
+        archivo: {
+          ...(DOC_PLAN.archivo as NonNullable<typeof DOC_PLAN.archivo>),
+          id: 2,
+          url: '/api/v1/archivos/2/resolucion-as.pdf',
+        },
+      },
     ]);
     renderizar(`/carreras/${SLUG_AS}`);
     const plan = await screen.findByRole('link', {
@@ -172,7 +208,30 @@ describe('CarreraDetallePage', () => {
     ).toBeInTheDocument();
   });
 
-  it('publica el cuerpo docente: con materias si la fuente las trae, solo nombres si no', async () => {
+  it('muestra turno y horario juntos y discretos («Matutino · 9:00 a 13:00 h»)', async () => {
+    renderizar(`/carreras/${SLUG_AS}`);
+    await screen.findByRole('heading', { level: 1, name: /Análisis de Sistemas/ });
+    const datos = document.getElementById('s-datos') as HTMLElement;
+    expect(within(datos).getAllByText('Turno')).toHaveLength(1);
+    expect(within(datos).queryByText('Horario')).toBeNull();
+  });
+
+  it('el índice se oculta por carrera sin ocultar el contenido', async () => {
+    vi.mocked(listarTodasLasCarreras).mockResolvedValue({
+      ...PAGINA_CARRERAS_API_FIJA,
+      items: PAGINA_CARRERAS_API_FIJA.items.map((c) => ({ ...c, mostrar_indice: false })),
+    });
+    renderizar(`/carreras/${SLUG_AS}`);
+    await screen.findByRole('heading', { level: 1, name: /Análisis de Sistemas/ });
+    expect(screen.queryByRole('navigation', { name: 'En esta carrera' })).toBeNull();
+    expect(screen.getByRole('heading', { level: 2, name: 'Plan de estudios' })).toBeInTheDocument();
+  });
+
+  it('publica el cuerpo docente cuando la carrera lo muestra: con materias o solo nombres', async () => {
+    vi.mocked(listarTodasLasCarreras).mockResolvedValue({
+      ...PAGINA_CARRERAS_API_FIJA,
+      items: PAGINA_CARRERAS_API_FIJA.items.map((c) => ({ ...c, mostrar_cuerpo_docente: true })),
+    });
     vi.mocked(listarCuerpoDocente).mockResolvedValue([
       { id: 1, carrera_id: 1, nombre: 'Docente Uno', materias: 'Lógica Computacional', orden: 1 },
     ]);
@@ -186,22 +245,24 @@ describe('CarreraDetallePage', () => {
     ]);
     renderizar(`/carreras/${SLUG_AP}`);
     expect(await screen.findByText('Docente Dos')).toBeInTheDocument();
+    const indice = screen.getByRole('navigation', { name: 'En esta carrera' });
+    expect(within(indice).getByRole('button', { name: 'Cuerpo docente' })).toBeInTheDocument();
+    expect(document.getElementById('s-doc')).not.toBeNull();
   });
 
-  it('ofrece inscripción, consulta y las otras carreras', async () => {
+  it('ofrece inscripción y consulta, sin el bloque «Otras carreras» (28/11)', async () => {
     renderizar(`/carreras/${SLUG_AS}`);
     expect(await screen.findByRole('link', { name: /Cómo inscribirme/ })).toHaveAttribute(
       'href',
       '/ingresantes',
     );
+    // La carrera viaja al formulario (26/11): /contacto?carrera=<slug>.
     expect(screen.getByRole('link', { name: /formulario de consulta/ })).toHaveAttribute(
       'href',
-      '/contacto',
+      `/contacto?carrera=${SLUG_AS}`,
     );
-    expect(screen.getByRole('link', { name: 'Administración Pública' })).toHaveAttribute(
-      'href',
-      `/carreras/${SLUG_AP}`,
-    );
+    expect(screen.queryByText('Otras carreras')).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Administración Pública' })).toBeNull();
   });
 
   it('una carrera inexistente muestra la página 404', async () => {

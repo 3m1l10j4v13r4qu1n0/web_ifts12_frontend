@@ -1,39 +1,61 @@
 import { useMemo, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { Cargando, EncabezadoDiseno, ErrorCarga, Flecha } from '../components/diseno/Kit';
+import { Link, useSearchParams } from 'react-router-dom';
+import {
+  Cargando,
+  EncabezadoDiseno,
+  ErrorCarga,
+  Flecha,
+  Nota,
+  PENDIENTE_CARGA,
+} from '../components/diseno/Kit';
 import FaqAcordeon from '../components/ui/FaqAcordeon';
-import { useFaqs } from '../hooks/useContenidoPublico';
-import type { FaqCategoria } from '../types/domain/sitio.types';
+import { PUBLICO_GENERAL, PUBLICOS, type Publico } from '../constants/publicos';
+import { useTodasLasFaqs } from '../hooks/useContenidoPublico';
 
-const ETIQUETAS: Record<string, string> = {
-  ingresantes: 'Ingresantes',
-  estudiantes: 'Alumnos',
-  docentes: 'Docentes',
-  egresados: 'Egresados',
-  institucional: 'Institucional',
-  contacto: 'Contacto',
-};
-const normalizar = (t: string) => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+const normalizar = (t: string) =>
+  t
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '');
 
-/** Todas las preguntas frecuentes (misma fuente que Inicio y las secciones): pestañas y búsqueda. */
+/**
+ * Página general de Preguntas frecuentes (28/11/2026): todas las preguntas publicadas, también
+ * los trámites, filtrables por público (Ingresantes, Alumnos, Docentes, Graduados) y con
+ * búsqueda. Es la misma fuente que Inicio y cada sección. Un público sin preguntas muestra que
+ * la información está pendiente de carga: no se completa con preguntas de otro público.
+ */
 function FaqPage() {
-  const { faqs, cargando, error, recargar } = useFaqs();
-  const [categoria, setCategoria] = useState<FaqCategoria | ''>('');
+  const { faqs, cargando, error, recargar } = useTodasLasFaqs();
+  const [parametros, setParametros] = useSearchParams();
   const [consulta, setConsulta] = useState('');
-  const categorias = useMemo(() => [...new Set(faqs.map((f) => f.categoria))], [faqs]);
-  const termino = normalizar(consulta.trim());
-  const visibles = faqs.filter(
-    (f) =>
-      (!categoria || f.categoria === categoria) &&
-      (!termino || normalizar(`${f.pregunta} ${f.respuesta}`).includes(termino)),
+  const publicos = useMemo<Publico[]>(
+    () => [
+      ...PUBLICOS,
+      ...(faqs.some((f) => PUBLICO_GENERAL.categorias.includes(f.categoria))
+        ? [PUBLICO_GENERAL]
+        : []),
+    ],
+    [faqs],
   );
+  const elegido = publicos.find((p) => p.id === parametros.get('publico'));
+  const termino = normalizar(consulta.trim());
+  const delPublico = elegido ? faqs.filter((f) => elegido.categorias.includes(f.categoria)) : faqs;
+  const visibles = delPublico.filter(
+    (f) => !termino || normalizar(`${f.pregunta} ${f.respuesta}`).includes(termino),
+  );
+  const elegir = (id: string) => {
+    const siguiente = new URLSearchParams(parametros);
+    if (id) siguiente.set('publico', id);
+    else siguiente.delete('publico');
+    setParametros(siguiente, { replace: true });
+  };
   return (
     <main>
       <EncabezadoDiseno
         migas={[{ etiqueta: 'Preguntas frecuentes' }]}
         titulo="Preguntas frecuentes"
         color="#2f61d6"
-        bajada="Todas las respuestas sobre inscripción, cursada, trámites y contacto en un solo lugar."
+        bajada="Todas las preguntas del instituto, por público: Ingresantes, Alumnos, Docentes y Graduados."
       />
       <section className="bloque" style={{ border: 0 }} aria-label="Preguntas frecuentes">
         <div className="wrap">
@@ -44,18 +66,21 @@ function FaqPage() {
           ) : (
             <>
               <fieldset className="ftabs" data-r="">
-                <legend className="sr">Filtrar por categoría</legend>
-                {(['', ...categorias] as (FaqCategoria | '')[]).map((c) => (
-                  <button
-                    key={c || 'todas'}
-                    type="button"
-                    className={categoria === c ? 'on' : ''}
-                    aria-pressed={categoria === c}
-                    onClick={() => setCategoria(c)}
-                  >
-                    {c ? (ETIQUETAS[c] ?? c) : 'Todas'}
-                  </button>
-                ))}
+                <legend className="sr">Filtrar por público</legend>
+                {[{ id: '', etiqueta: 'Todas' }, ...publicos].map((p) => {
+                  const activo = (elegido?.id ?? '') === p.id;
+                  return (
+                    <button
+                      key={p.id || 'todas'}
+                      type="button"
+                      className={activo ? 'on' : ''}
+                      aria-pressed={activo}
+                      onClick={() => elegir(p.id)}
+                    >
+                      {p.etiqueta}
+                    </button>
+                  );
+                })}
                 <div className="fsearch">
                   <input
                     type="search"
@@ -69,11 +94,15 @@ function FaqPage() {
               <p className="sr" role="status">
                 {visibles.length} {visibles.length === 1 ? 'pregunta' : 'preguntas'}
               </p>
-              <FaqAcordeon
-                items={visibles}
-                mostrarCategoria={categoria === ''}
-                mensajeVacio="No encontramos preguntas que coincidan con tu búsqueda."
-              />
+              {elegido && delPublico.length === 0 ? (
+                <Nota>{PENDIENTE_CARGA}</Nota>
+              ) : (
+                <FaqAcordeon
+                  items={visibles}
+                  mostrarCategoria={!elegido || elegido.categorias.length > 1}
+                  mensajeVacio="No encontramos preguntas que coincidan con tu búsqueda."
+                />
+              )}
             </>
           )}
           <div

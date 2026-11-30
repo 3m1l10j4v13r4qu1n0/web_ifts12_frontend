@@ -4,7 +4,7 @@ Fecha: 2026-11-26 · Estado: borrador
 
 ## Resumen
 
-Fichas I1 a I8, más la subficha I6-1. I1 e I2 arman la rama de entrega en local; I3 la verifica
+Fichas I1 a I8, más las subfichas I6-1 e I1b. I1 e I2 arman la rama de entrega en local; I3 la verifica
 con el Backend; I4 es la coordinación con el profesor e Infra (sin código); I5 a I7 ocurren sobre
 TEST. Ninguna ficha reescribe el código del profesor: si una prueba falla, se informa antes de
 tocar nada.
@@ -20,7 +20,7 @@ tocar nada.
 |---|---|
 | 26/11 – 27/11 | I1, I2, I3 |
 | 27/11 – 30/11 | I4 (respuesta del profesor e Infra) |
-| 30/11 – 2/12 | Despliegue en TEST (Infra); I5 |
+| 30/11 – 2/12 | I1b (revisión del profesor del 28/11); despliegue en TEST (Infra); I5 |
 | 3/12 – 16/12 | I6 (QA y correcciones), I7 (contenidos de Edith) |
 | 17/12 – 19/12 | I8 (entrega) |
 
@@ -29,10 +29,11 @@ tocar nada.
 | ID | Ficha | Depende de | Estado |
 |---|---|---|---|
 | I1 | Rama de entrega con los 17 commits | — | hecha |
+| I1b | Integración de la revisión del profesor del 28/11 (`d1954df`) | I6-1b | hecha |
 | I2 | Documentación en un commit aparte | I1 | hecha |
 | I3 | Verificación local con el Backend `ed66d37` | I1 | hecha |
-| I4 | Acuerdo de despliegue con el profesor e Infra | I3 | en curso |
-| I5 | Correcciones de datos por el panel (AP, Apto Médico) | despliegue | pendiente |
+| I4 | Acuerdo de despliegue con el profesor e Infra (0000112) | I3 | en curso, esperando el 0000112 |
+| I5 | Correcciones de datos por el panel (AP, Apto Médico) | 0000112 | pendiente (0000113) |
 | I6 | QA en TEST y correcciones | despliegue | pendiente |
 | I6-1 | Espaciado de palabras en desplegables y títulos chicos | I3 | cerrada, mergeada |
 | I7 | Contenidos de Edith (correcciones, preguntas por rol) | despliegue | pendiente |
@@ -62,6 +63,44 @@ tocar nada.
   - `git rev-list --count infra/fix/integracion-test-20261031..HEAD` da 17;
   - `git merge-base --is-ancestor infra/fix/integracion-test-20261031 HEAD` sale bien.
 - **Fuera de alcance:** push, cambios en `src`.
+
+### I1b · Integración de la revisión del profesor del 28/11
+
+- **Objetivo:** llevar a la rama de entrega la revisión vigente del profesor (`d1954df`, rama
+  `feature/revision-20261128`), conservando los cambios propios de I6-1/I6-1b. Pasa a ser la base
+  de comparación de la HU (CA-09-01).
+- **Antes:** árbol limpio sobre `feature/administrable-20261125` (incluido el commit del
+  tablero); `frontend.bundle` verificado y punta traída como `spike/profesor-28nov`. La revisión
+  desciende de `246f761` y agrega 4 commits (correcciones del 26/11, revisión del 28/11, panel
+  vacío y carrusel con notas destacadas).
+- **Pasos:**
+  ```bash
+  git switch -c fix/hu09-i1b-revision-28nov feature/administrable-20261125
+  git cherry-pick -x 246f761..spike/profesor-28nov
+  ```
+  Si hay conflicto en `src/styles/diseno.css`, se muestra antes de resolver: queda el cambio del
+  profesor y se reaplican `letter-spacing: normal` y `word-spacing: 0.1em` en las seis reglas de
+  I6-1/I6-1b (`.h4`, `.q b`, `.fq > button, .fq > h3 > button`, `.cal .row b`, `.facts b`, `.dl b`).
+  Si hay conflicto en cualquier otro archivo, `git cherry-pick --abort` y se informa sin resolver.
+- **Control:** `git diff --stat spike/profesor-28nov HEAD -- . ':!docs' ':!inbox' ':!.opencode'
+  ':!AGENTS.md' ':!documentacion'` debe mostrar solo `diseno.css` y el guard de espaciado.
+  Verificación: biome, tsc, vitest (236 del profesor más el guard propio) y build.
+- **Verificación local:** Backend `208e658` en una copia de trabajo fuera del repo, migraciones
+  0001 a 0005 y la carga indicada en `GUIA_ACTUALIZAR_TEST.md` del 28/11. Lista de control §5 más:
+  índice y cuerpo docente ocultos y visibles desde el panel, `/faq?publico=` filtrando,
+  `/graduados` y `/egresados`, convenio UPCN en la portada, horario hasta las 21:30 y el espacio
+  corregido en «Boleto estudiantil» con la tipografía real. Capturas de página completa a 1440 y
+  375 px (con movimiento reducido y `document.fonts.ready`) en un tar.
+- **Resultado (30/11):** 4 cherry-picks limpios (`31a0e3d`, `45fa0f8`, `4de74c6`, `23bbb4d`) y
+  ningún conflicto. El control contra `d1954df` da solo `src/styles/diseno.css` (73 inserciones y
+  5 borrados, I6-1/I6-1b) y `src/__tests__/espaciado-desplegables.test.ts`. Biome, tsc, build y
+  245 pruebas (236 del profesor + 9 del guard) en verde. Verificación local con Backend `208e658`:
+  lista de control §5 y pedidos extra del 28/11 OK; 22 capturas a 1440/375 px en
+  `/tmp/opencode/i1b_capturas.tar.gz`. Detalle en `hu_09_pruebas.md` §4.
+- **Listo cuando:** documentación actualizada en un commit (README con base `d1954df`, I1b en el
+  tablero, matriz del 28/11 en Capa 1, bitácora y estado) y merge `--no-ff` a
+  `feature/administrable-20261125`.
+- **Fuera de alcance:** push, PR, tag y cambios en `main`/`develop`.
 
 ### I2 · Documentación en un commit aparte
 
@@ -103,17 +142,24 @@ tocar nada.
 
 ### I4 · Acuerdo de despliegue con el profesor e Infra
 
+- **Ticket Mantis 0000112** (Infra, Jimena Obella): despliegue en TEST. Se actualiza con los commits
+  de la revisión del 28/11: Back `208e658` y Front con la punta de
+  `feature/administrable-20261125` después de la I1b (el SHA se completa al subir la rama). Estado:
+  en curso, esperando el despliegue.
 - **Objetivo:** acordar quién sube la rama. La guía de Infra funciona tal cual: la test del
   servidor (`d1afcf8`) tiene el mismo `src` que la base del profesor. Aplicar los parches o usar
   nuestra rama da el mismo código.
-- **Sin código.** Mensaje con el resultado de I1 a I3 y la propuesta de subir
+- **Sin código.** Mensaje con el resultado de I1, I1b, I2 e I3 y la propuesta de subir
   `feature/administrable-20261125` a `infra`, para que Infra la despliegue sin aplicar parches.
-- **Listo cuando:** respuesta del profesor e Infra; push solo con esa aprobación (CA-09-06).
+- **Listo cuando:** despliegue de Infra; push solo con esa aprobación (CA-09-06).
 
 ### I5 · Correcciones de datos por el panel
 
-- Documento de AP: título con RESOL-2026-286-GCABA-MEDGC; el expediente EX-2025-42215383 como
-  procedencia.
+- **Ticket Mantis 0000113** (Análisis, Melina Gramajo), depende del 0000112: corregir la resolución
+  de AP (RESOL-2026-286-GCABA-MEDGC, con el expediente EX-2025-42215383-GCABA-SSPIE como
+  procedencia) y publicar el PDF del Apto Médico en Documentos, sección docentes. Estado: pendiente.
+- Documento de AP: título con RESOL-2026-286-GCABA-MEDGC; el expediente
+  EX-2025-42215383-GCABA-SSPIE como procedencia.
 - Apto Médico: subir `fuentes/Turno_Apto_Medico_Docente.pdf` en Documentos, sección docentes, y
   ajustar el texto del trámite.
 - Lo hace quien tenga el usuario del panel en TEST; Frontend verifica en el sitio.

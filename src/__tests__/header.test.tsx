@@ -41,14 +41,16 @@ describe('Header (diseño aprobado)', () => {
     vi.mocked(listarFaqs).mockReset().mockResolvedValue(FAQS_API_FIJA);
   });
 
-  it('enlaza la marca a Inicio y muestra el menú de seis entradas (25/11)', () => {
+  it('enlaza la marca a Inicio y muestra el menú Inicio → Institucional → Carreras → … (28/11)', () => {
     renderizar();
     expect(screen.getByRole('link', { name: 'IFTS N°12 — Inicio' })).toHaveAttribute('href', '/');
     const nav = screen.getByRole('navigation', { name: 'Navegación principal' });
-    const enlaces = MENU_PRINCIPAL.map((item) =>
+    // Institucional es un botón con desplegable; el resto, enlaces.
+    expect(within(nav).getByRole('button', { name: 'Institucional' })).toBeInTheDocument();
+    const enlaces = MENU_PRINCIPAL.filter((i) => i.href !== '/institucional').map((item) =>
       within(nav).getByRole('link', { name: item.etiqueta }),
     );
-    expect(enlaces).toHaveLength(6);
+    expect(enlaces).toHaveLength(5);
     expect(MENU_PRINCIPAL.map((i) => i.etiqueta)).toEqual([
       'Inicio',
       'Institucional',
@@ -62,9 +64,37 @@ describe('Header (diseño aprobado)', () => {
       within(secundario)
         .getAllByRole('link')
         .map((a) => a.textContent),
-    ).toEqual(['Alumnos', 'Docentes']);
-    // Decisión final del profesor (25/11): ni «Cómo Ingresar» ni SIU/Campus en la barra azul.
+    ).toEqual(['Ingresantes', 'Alumnos', 'Docentes', 'Graduados']);
+    // Ni «Cómo Ingresar» ni accesos directos a SIU/Campus en la cabecera (28/11).
     expect(within(secundario).queryByRole('link', { name: /Ingresar|SIU|Campus/ })).toBeNull();
+  });
+
+  it('abre Institucional con clic y teclado, con sus apartados agrupados, y cierra con Escape', async () => {
+    renderizar();
+    const nav = screen.getByRole('navigation', { name: 'Navegación principal' });
+    const boton = within(nav).getByRole('button', { name: 'Institucional' });
+    expect(boton).toHaveAttribute('aria-expanded', 'false');
+    fireEvent.click(boton);
+    expect(boton).toHaveAttribute('aria-expanded', 'true');
+    const panel = document.getElementById(boton.getAttribute('aria-controls') ?? '') as HTMLElement;
+    expect(
+      within(panel)
+        .getAllByRole('link')
+        .map((a) => a.textContent),
+    ).toEqual([
+      'Ver todo Institucional',
+      'Autoridades',
+      'Equipo pedagógico',
+      'Equipo de Bedelía',
+      'Consejo de Convivencia',
+      'Normativa y documentos',
+    ]);
+    expect(
+      within(panel).queryByRole('link', { name: /Régimen de Convivencia|Enlaces/ }),
+    ).toBeNull();
+    fireEvent.keyDown(document, { key: 'Escape' });
+    expect(boton).toHaveAttribute('aria-expanded', 'false');
+    expect(document.activeElement).toBe(boton);
   });
 
   it('arma el menú de Carreras con las carreras de la API', async () => {

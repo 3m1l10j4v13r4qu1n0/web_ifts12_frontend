@@ -93,10 +93,6 @@ describe('InstitucionalPage', () => {
     expect((await screen.findAllByRole('alert'))[0]).toHaveTextContent(
       'No pudimos cargar las autoridades',
     );
-    expect(
-      await screen.findByText(
-        /Régimen de Estudios y Enseñanza se publica cuando el instituto lo envíe/,
-      ),
-    ).toBeInTheDocument();
+    expect((await screen.findAllByText('Información pendiente de carga.'))[0]).toBeInTheDocument();
   });
 });

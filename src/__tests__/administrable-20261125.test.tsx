@@ -3,7 +3,7 @@ import { fireEvent, renderHook, screen, waitFor, within } from '@testing-library
 import type { ReactNode } from 'react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { guardarAdmin, listarAdmin } from '../api/services/admin.service';
-import { listarConfiguracion } from '../api/services/contenido.service';
+import { listarConfiguracion } from '../api/services/configuracion.service';
 import { antetituloUtil } from '../components/diseno/Kit';
 import { useConfiguracion } from '../hooks/useConfiguracion';
 import AdminCrudPanel from '../pages/AdminCrudPanel';
@@ -11,6 +11,7 @@ import { renderConRouter } from '../test-utils';
 import { ordenarCarreras } from '../utils/textos';
 
 vi.mock('../api/services/contenido.service');
+vi.mock('../api/services/configuracion.service');
 vi.mock('../api/services/admin.service', async (original) => ({
   ...(await original<typeof import('../api/services/admin.service')>()),
   listarAdmin: vi.fn(),
@@ -28,17 +29,45 @@ function envoltorio({ children }: { children: ReactNode }) {
   return <QueryClientProvider client={cliente}>{children}</QueryClientProvider>;
 }
 
-describe('Datos del sitio desde la API (/configuracion)', () => {
-  it('manda la API; vacío = a confirmar; sin la clave usa el respaldo', async () => {
+describe('Datos del sitio desde la API (/configuracion) · estados (revisión del 26/11)', () => {
+  async function montar() {
+    const { result } = renderHook(() => useConfiguracion(), { wrapper: envoltorio });
+    await waitFor(() => expect(result.current.cargando).toBe(false));
+    return result;
+  }
+
+  it('manda la API: valor publicado, vacío = a confirmar y dado de baja = retirado', async () => {
+    // Una clave dada de baja no viene en la respuesta pública (solo activos).
     vi.mocked(listarConfiguracion).mockResolvedValue([
       { id: 1, clave: 'horario_atencion', valor: 'Lunes a jueves de 19 a 22 h' },
       { id: 2, clave: 'tutoria_correo', valor: null },
     ]);
-    const { result } = renderHook(() => useConfiguracion(), { wrapper: envoltorio });
-    await waitFor(() => expect(result.current.cargando).toBe(false));
-    expect(result.current.dato('horario_atencion')).toBe('Lunes a jueves de 19 a 22 h');
-    expect(result.current.dato('tutoria_correo')).toBe('');
-    expect(result.current.dato('direccion_postal')).toBe('Misiones 26, C1083 ABB, CABA');
+    const r = await montar();
+    expect(r.current.origen).toBe('api');
+    expect(r.current.dato('horario_atencion')).toBe('Lunes a jueves de 19 a 22 h');
+    expect(r.current.estado('tutoria_correo')).toBe('a_confirmar');
+    expect(r.current.aConfirmar('tutoria_correo')).toBe(true);
+    // inicio_bajada no vino: está retirada y NO se reemplaza por el texto del código.
+    expect(r.current.estado('inicio_bajada')).toBe('retirado');
+    expect(r.current.dato('inicio_bajada')).toBe('');
+    expect(r.current.aConfirmar('inicio_bajada')).toBe(false);
+  });
+
+  it('solo un backend sin /configuracion (404) usa los textos de respaldo', async () => {
+    vi.mocked(listarConfiguracion).mockRejectedValue({ status: 404, mensaje: 'No encontrado' });
+    const r = await montar();
+    expect(r.current.origen).toBe('sin_endpoint');
+    expect(r.current.dato('inicio_bajada')).toBe(
+      'Formación técnica superior, pública y de calidad.',
+    );
+  });
+
+  it('un fallo de carga (red, 500) no republica textos: no muestra nada', async () => {
+    vi.mocked(listarConfiguracion).mockRejectedValue({ status: 500, mensaje: 'Error' });
+    const r = await montar();
+    expect(r.current.origen).toBe('error');
+    expect(r.current.dato('inicio_bajada')).toBe('');
+    expect(r.current.estado('inicio_bajada')).toBe('no_disponible');
   });
 });
 

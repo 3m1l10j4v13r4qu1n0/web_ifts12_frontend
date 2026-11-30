@@ -5,9 +5,9 @@ const etiquetasCategoria: Record<FaqItem['categoria'], string> = {
   ingresantes: 'Ingresantes',
   estudiantes: 'Alumnos',
   docentes: 'Docentes',
-  egresados: 'Egresados',
-  tramites: 'Trámites',
-  tramites_docentes: 'Trámites docentes',
+  egresados: 'Graduados',
+  tramites: 'Alumnos · Trámites',
+  tramites_docentes: 'Docentes · Trámites',
   institucional: 'Institucional',
   contacto: 'Contacto',
 };

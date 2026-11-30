@@ -142,6 +142,9 @@ describe('mapCarrerasApiACarreras', () => {
       planNombre: 'Plan 2023',
       planCodigo: 'AS-2023',
       apiId: 1,
+      // Sin los campos de la migración 0005: índice visible y cuerpo docente oculto.
+      mostrarIndice: true,
+      mostrarCuerpoDocente: false,
     });
   });
 

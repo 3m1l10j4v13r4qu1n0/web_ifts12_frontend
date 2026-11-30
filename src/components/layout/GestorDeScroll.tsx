@@ -9,7 +9,7 @@ function comportamiento(): ScrollBehavior {
 }
 
 /**
- * Al navegar, vuelve al inicio de la página; si la URL trae un ancla (`#calendario-academico`),
+ * Al navegar, vuelve al inicio de la página; si la URL trae un ancla (`#b-cal`),
  * la busca cuando el contenido termina de cargar (reintenta unos instantes).
  */
 function GestorDeScroll() {

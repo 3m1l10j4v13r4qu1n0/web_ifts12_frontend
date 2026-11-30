@@ -76,8 +76,14 @@ export const Flecha = ({ externo = false }: { externo?: boolean }) => (
   </span>
 );
 
-/** Estado pendiente honesto (“A confirmar”, “Próximamente”). */
-export const Pendiente = ({ children = 'A confirmar' }: { children?: ReactNode }) => (
+/**
+ * Aviso breve al visitante para un contenido que todavía falta cargar (28/11/2026). No se usa
+ * para lo que el administrador despublicó: eso simplemente no se muestra.
+ */
+export const PENDIENTE_CARGA = 'Información pendiente de carga.';
+
+/** Estado pendiente honesto: dato que falta cargar. */
+export const Pendiente = ({ children = 'Pendiente de carga' }: { children?: ReactNode }) => (
   <span className="tbd">{children}</span>
 );
 

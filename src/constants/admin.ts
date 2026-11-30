@@ -7,9 +7,9 @@ const CATEGORIAS_FAQ = opciones([
   ['ingresantes', 'Ingresantes'],
   ['estudiantes', 'Alumnos'],
   ['docentes', 'Docentes'],
-  ['egresados', 'Egresados'],
-  ['tramites', 'Trámites de Alumnos (bloque Trámites)'],
-  ['tramites_docentes', 'Trámites docentes (Apto Médico, DDJJ…)'],
+  ['egresados', 'Graduados'],
+  ['tramites', 'Alumnos · Trámites (bloque Trámites)'],
+  ['tramites_docentes', 'Docentes · Trámites (Apto Médico, DDJJ…)'],
   ['institucional', 'Institucional'],
   ['contacto', 'Contacto'],
 ]);
@@ -20,6 +20,7 @@ const SECCIONES_DOCUMENTO = opciones([
   ['tutorias', 'Tutorías (material de apoyo)'],
   ['docentes', 'Docentes'],
   ['tramites', 'Trámites de Alumnos (formularios)'],
+  ['tramites_docentes', 'Trámites docentes (instructivos, p. ej. Apto Médico)'],
   ['institucional', 'Institucional (normativa y enlaces de interés)'],
 ]);
 const TIPOS_DOCUMENTO = opciones([
@@ -67,7 +68,7 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
         clave: 'turno',
         etiqueta: 'Turno',
         maxLength: 40,
-        ayuda: 'Ej.: Vespertino o Matutino. Vacío = a confirmar.',
+        ayuda: 'Ej.: Vespertino o Matutino. Vacío = pendiente de carga.',
         columna: true,
       },
       {
@@ -87,6 +88,21 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
         columna: true,
       },
       { clave: 'descripcion', etiqueta: 'Presentación', tipo: 'textarea' },
+      {
+        clave: 'mostrar_indice',
+        etiqueta: 'Mostrar el índice «En esta carrera» en la ficha',
+        tipo: 'boolean',
+        porDefecto: true,
+        ayuda: 'Ocultarlo no oculta ningún apartado de la carrera.',
+      },
+      {
+        clave: 'mostrar_cuerpo_docente',
+        etiqueta: 'Mostrar el cuerpo docente en la ficha',
+        tipo: 'boolean',
+        porDefecto: false,
+        ayuda:
+          'Oculto por pedido del instituto. Ocultarlo no borra la nómina: se sigue editando en «Cuerpo docente por carrera» y vuelve a verse al activar esta opción.',
+      },
     ],
   },
   {
@@ -171,7 +187,14 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
       { clave: 'categoria', etiqueta: 'Categoría', maxLength: 60 },
       { clave: 'imagen_url', etiqueta: 'Foto', tipo: 'imagen' },
       { clave: 'imagen_alt', etiqueta: 'Texto alternativo de la foto', maxLength: 255 },
-      { clave: 'destacado', etiqueta: 'Destacada', tipo: 'boolean', porDefecto: false },
+      {
+        clave: 'destacado',
+        etiqueta: 'Destacada (aparece en el carrusel de Inicio)',
+        tipo: 'boolean',
+        porDefecto: false,
+        ayuda:
+          'Si además está publicada, la nota entra al carrusel de Inicio (hasta 3, las más recientes) y al hacer clic se abre la nota completa. Conviene que tenga foto.',
+      },
       { clave: 'publicada', etiqueta: 'Publicada', tipo: 'boolean', porDefecto: false },
     ],
   },
@@ -195,13 +218,13 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
     grupo: 'contenidos',
     estado: 'activo',
     descripcion:
-      'No se aceptan marcadores [INSERTAR…]: completá el dato o dejá la pregunta inactiva como borrador.',
+      'Fuente única de las preguntas: cada una se muestra en Preguntas frecuentes y en la sección de su público (Inicio muestra solo las de Ingresantes). «Público» define dónde aparece; «Orden» la ubica; «Dar de baja» la despublica y «Reactivar» la vuelve a publicar. No se aceptan marcadores [INSERTAR…].',
     campos: [
       { clave: 'pregunta', etiqueta: 'Pregunta', requerido: true, maxLength: 255, columna: true },
       { clave: 'respuesta', etiqueta: 'Respuesta', tipo: 'textarea', requerido: true },
       {
         clave: 'categoria',
-        etiqueta: 'Categoría',
+        etiqueta: 'Público (categoría)',
         tipo: 'select',
         opciones: CATEGORIAS_FAQ,
         requerido: true,
@@ -338,8 +361,9 @@ export const SECCIONES_ADMIN: SeccionAdmin[] = [
     etiqueta: 'Datos del sitio',
     grupo: 'sitio',
     estado: 'activo',
+    campoPendiente: 'valor',
     descripcion:
-      'Dirección, horario de atención, correos, enlaces oficiales (Campus, SIU, preinscripción) y textos de presentación. Dejá el valor vacío si el dato no está confirmado: el sitio muestra «a confirmar».',
+      'Dirección, horario de atención, correos, enlaces oficiales (Campus, SIU, preinscripción) y textos de presentación. «Pendiente de carga»: el valor está vacío y el sitio muestra que la información está pendiente. «Inactivo»: el dato se dio de baja y el sitio no lo muestra (no vuelve el texto anterior).',
     campos: [
       { clave: 'etiqueta', etiqueta: 'Dato', requerido: true, maxLength: 160, columna: true },
       { clave: 'valor', etiqueta: 'Valor', tipo: 'textarea', columna: true },

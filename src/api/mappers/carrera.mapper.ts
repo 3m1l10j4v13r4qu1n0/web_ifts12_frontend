@@ -97,6 +97,8 @@ export function mapCarreraApiACarrera(carrera: CarreraApi): Carrera {
     modalidad: carrera.modalidad ?? undefined,
     apiId: carrera.id,
     orden: carrera.orden ?? undefined,
+    mostrarIndice: carrera.mostrar_indice ?? true,
+    mostrarCuerpoDocente: carrera.mostrar_cuerpo_docente ?? false,
   };
 }
 

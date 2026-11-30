@@ -34,16 +34,14 @@ describe('CarrerasPage', () => {
     ).toBeInTheDocument();
   });
 
-  it('muestra una tarjeta por carrera y la tabla de turno, modalidad y horario', async () => {
+  it('muestra una tarjeta por carrera, sin la tabla repetida de turno y horario (28/11)', async () => {
     renderConRouter(<CarrerasPage />, { ruta: '/carreras' });
-    const tabla = await screen.findByRole('table', {
-      name: 'Turno, modalidad y horario por carrera',
-    });
-    expect(within(tabla).getAllByRole('row')).toHaveLength(3);
-    expect(within(tabla).getAllByText('A confirmar').length).toBeGreaterThan(0);
-    expect(
-      screen.getByRole('link', { name: /Tecnicatura Superior en Análisis de Sistemas/ }),
-    ).toHaveAttribute('href', '/carreras/analisis-de-sistemas');
+    expect(await screen.findByRole('link', { name: /Análisis de Sistemas/ })).toHaveAttribute(
+      'href',
+      '/carreras/analisis-de-sistemas',
+    );
+    expect(screen.queryByRole('table')).toBeNull();
+    expect(screen.queryByText(/Turno, modalidad/)).toBeNull();
   });
 
   it('distingue el error de carga', async () => {

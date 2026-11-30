@@ -39,6 +39,10 @@ export const zCarreraApi = z.object({
   // Orden de publicación editable (migración 0004). Ausente en un backend anterior.
   orden: z.number().int().nullable().optional(),
   activa: z.boolean(),
+  // Controles de publicación de la ficha (migración 0005, 28/11/2026). Ausentes en un backend
+  // anterior: el índice se muestra y el cuerpo docente queda oculto.
+  mostrar_indice: z.boolean().optional(),
+  mostrar_cuerpo_docente: z.boolean().optional(),
   created_at: z.string(),
   updated_at: z.string(),
   planes: z.array(zCarreraPlanSummaryApi),
