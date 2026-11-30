@@ -11,6 +11,7 @@
 01_global/devolucion_edith_2026_11_25.md                             · nivel 0 · borrador · 2026-11-25 · devolucion, edith, instituto, ux, ui, contenidos, pendientes, impacto
 01_global/figma_v2_contrato_visual.md                                · nivel 0 · vigente · 2026-10-13 · figma, contrato, visual, ux, ui
 01_global/mapa_sitio_ifts12_v3.md                                    · nivel 0 · borrador · 2026-11-13 · mapa, sitio, ifts12, v3
+01_global/matriz_cumplimiento_2026_11_28.md                          · nivel 0 · vigente · 2026-11-28 · matriz, cumplimiento, profesor, revision-20261128, hu-09
 01_global/plan_correcciones_uxui_frontend.md                         · nivel 0 · borrador · 2026-10-08 · plan, correcciones, ux, ui, frontend
 01_global/propuesta_frontend_uxui_2026_11_25.md                      · nivel 0 · borrador · 2026-11-25 · propuesta, edith, alcance, navegacion, ui, plan, entrega
 01_global/reglas_negocio.md                                          · nivel 0 · borrador · 2026-09-18 · reglas, negocio
@@ -52,7 +53,7 @@ project_state.md                                                     · nivel 0 
 04_user_stories/HU-08/hu_08_fichas.md                                · nivel 2 · en · 2026-11-20 · hu-08, hu, fichas
 04_user_stories/HU-08/hu_08_modelos_datos.md                         · nivel 2 · borrador · 2026-11-20 · hu-08, hu, modelos, datos
 04_user_stories/HU-08/hu_08_pruebas.md                               · nivel 2 · borrador · 2026-11-20 · hu-08, hu, pruebas
-04_user_stories/HU-09/README.md                                      · nivel 2 · borrador · 2026-11-26 · hu-09, integracion, entrega, administrable, profesor
+04_user_stories/HU-09/README.md                                      · nivel 2 · — · 2026-11-26 · hu-09, integracion, entrega, administrable, profesor
 04_user_stories/HU-09/hu_09_fichas.md                                · nivel 2 · borrador · 2026-11-26 · hu-09, hu, fichas
 04_user_stories/HU-09/hu_09_pruebas.md                               · nivel 2 · borrador · 2026-11-26 · hu-09, hu, pruebas
 03_process/definicion_listo.md                                       · nivel 3 · borrador · 2026-09-18 · definicion, listo

@@ -16,12 +16,13 @@ fase: fase-10
 - Base de ramas y destino de merge: `fix/integracion-test-20261031` (`d1afcf8`, remoto
   `infra`). Merge a `develop` solo con autorización escrita de Infra y aprobación del usuario.
 
-## Entrega HU-09 (26/11/2026): base de código y documentación
+## Entrega HU-09 (26/11/2026, actualizada 30/11 con la I1b): base de código y documentación
 
-- **Base elegida:** el código del paquete del 25/11 (`246f761`, `spike/profesor-25nov`),
-  aplicado como 17 commits sobre la test del servidor `d1afcf8`. Rama de entrega:
-  `feature/administrable-20261125`. El código queda idéntico al del profesor: el control
-  `git diff --stat spike/profesor-25nov HEAD` con las exclusiones de docs/proceso sale vacío.
+- **Base vigente:** el código de la revisión del 28/11 (`d1954df`, `spike/profesor-28nov`), en la
+  rama de entrega `feature/administrable-20261125`. Desciende del paquete del 25/11 (`246f761`),
+  aplicado originalmente como 17 commits sobre la test del servidor `d1afcf8`, y agrega 4 commits
+  del profesor. El control `git diff --stat spike/profesor-28nov HEAD` con las exclusiones de
+  docs/proceso da solo `src/styles/diseno.css` y el guard de espaciado (I6-1/I6-1b).
 - **I1 cerrada:** 17 commits conservados con autoría (`cherry-pick -x`), sin push y sin cambios
   en `src/`.
 - **I2 cerrada en este commit:** documentación vigente traída de
@@ -48,11 +49,21 @@ fase: fase-10
   tipografías cargadas (`document.fonts.ready`) en `/tmp/opencode/i6_1b_antes_despues.tar.gz`;
   el enlace «Contacto» se verificó visible en el DOM y no se corrigió. Verificación en verde:
   biome, tsc, 226 pruebas y build.
-- **Tablero al día (27/11/2026):** I1, I2, I3 e I6-1 hechas; I4 en curso. Actualizado en el commit
-  de documentación previo al push autorizado de `feature/administrable-20261125` a infra.
-- **Fuentes vigentes:** `docs/01_global/acuerdo_reunion_2026_11_25.md` y
-  `docs/01_global/consolidacion_feedback_2026_11_26.md`. Detalle y fichas pendientes en
-  `docs/04_user_stories/HU-09/`.
+- **I1b cerrada (30/11/2026):** revisión del 28/11 integrada en
+  `fix/hu09-i1b-revision-28nov` con 4 cherry-picks (`31a0e3d`..`23bbb4d`) sin conflictos. Biome,
+  tsc, build y 245 pruebas (236 del profesor + 9 del guard) en verde. Verificación local con
+  Backend `208e658` (migración 0005): lista de control §5 y pedidos extra OK; 22 capturas a
+  1440/375 en `/tmp/opencode/i1b_capturas.tar.gz`. Informe en
+  `docs/04_user_stories/HU-09/hu_09_pruebas.md` §4. Sin push, PR ni tag.
+- **Tablero al día (30/11/2026):** I1, I1b, I2, I3 e I6-1 hechas; I4 en curso esperando el ticket
+  Mantis 0000112 (Infra, despliegue en TEST) e I5 pendiente del 0000113 (Análisis, depende del
+  0000112), creados el 27/11. Actualizado en el commit de documentación previo al push autorizado
+  de `feature/administrable-20261125` a infra.
+- **Fuentes vigentes:** `docs/01_global/acuerdo_reunion_2026_11_25.md`,
+  `docs/01_global/consolidacion_feedback_2026_11_26.md` y
+  `docs/01_global/matriz_cumplimiento_2026_11_28.md` (reemplaza a las matrices anteriores; se copió
+  a Capa 1 con el header estándar desde el original de `inbox/`, que no se versiona). Detalle y
+  fichas pendientes en `docs/04_user_stories/HU-09/`.
 
 ## Fase actual del roadmap
 
@@ -750,10 +761,11 @@ al contrato `docs/01_global/figma_v2_contrato_visual.md`. El plan vive en
 
 ## Decisiones activas (últimas 3-5)
 
-- **HU-09: base de entrega y paquete documental (26/11/2026):** se entrega el código del
-  profesor del 25/11 sobre la test del servidor (`d1afcf8` + 17 commits = `246f761`); la
-  documentación se incorpora en un commit aparte y las HU-03…HU-08 quedan como referencia.
-  Sin push hasta el acuerdo con el profesor e Infra (CA-09-06).
+- **HU-09: base de entrega y paquete documental (26/11/2026, actualizada 30/11 con la I1b):** la
+  base vigente es la revisión del profesor del 28/11 (`d1954df`, que desciende de `246f761` y agrega
+  4 commits), integrada en `fix/hu09-i1b-revision-28nov` con cherry-picks `-x` sin conflictos. La
+  documentación se incorpora en un commit aparte y las HU-03…HU-08 quedan como referencia. Sin
+  push hasta el acuerdo con el profesor e Infra (CA-09-06).
 - **HU-07: flujo de ramas para D1–D6 (20/11/2026):** una rama por fase hija de
   `feature/hu-07-capa-decorativa`, commits atómicos por ficha y merge local `--no-ff` de vuelta
   a esa rama, sin PR ni push sin aprobación. Excepción registrada en
